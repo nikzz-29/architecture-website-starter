@@ -1,9 +1,12 @@
 import { WebGLRenderer } from "three";
 import { frameTime, Quality, sample, stroke } from "./controls";
-import { pavilion } from "./pavilion";
+import type { pavilion } from "./pavilion";
 import { simulation } from "./simulation";
 
-export function mount(canvas: HTMLCanvasElement) {
+export function mount(
+  canvas: HTMLCanvasElement,
+  model: ReturnType<typeof pavilion>,
+) {
   const context = canvas.getContext("webgl2", {
     alpha: false,
     antialias: false,
@@ -21,7 +24,6 @@ export function mount(canvas: HTMLCanvasElement) {
   renderer.debug.onShaderError = () => {
     shaderError = true;
   };
-  const model = pavilion(65536);
   const quality = new Quality();
   const events = new AbortController();
   const options = { signal: events.signal, passive: true };

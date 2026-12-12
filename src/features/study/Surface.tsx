@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import type { pavilion } from "../../graphics/pavilion";
 import styles from "./Study.module.css";
 
 function Live() {
@@ -13,16 +14,32 @@ function Live() {
     function restore() {
       restart((value) => value + 1);
     }
+    let worker: Worker;
+    try {
+      worker = new Worker(
+        new URL("../../graphics/origins.worker.ts", import.meta.url),
+        { type: "module" },
+      );
+    } catch {
+      return;
+    }
     canvas.addEventListener("webglcontextrestored", restore);
-    void import("../../graphics/scene")
-      .then(({ mount }) => {
-        if (!cancelled) dispose = mount(canvas);
-      })
-      .catch(() => {
-        delete canvas.dataset.quality;
-      });
+    worker.onerror = () => worker.terminate();
+    worker.onmessage = ({
+      data,
+    }: MessageEvent<ReturnType<typeof pavilion>>) => {
+      worker.terminate();
+      void import("../../graphics/scene")
+        .then(({ mount }) => {
+          if (!cancelled) dispose = mount(canvas, data);
+        })
+        .catch(() => {
+          delete canvas.dataset.quality;
+        });
+    };
     return () => {
       cancelled = true;
+      worker.terminate();
       canvas.removeEventListener("webglcontextrestored", restore);
       dispose?.();
     };

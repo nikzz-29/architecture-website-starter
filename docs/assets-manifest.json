@@ -1,0 +1,248 @@
+{
+  "root": "assets/originals",
+  "source": "Owner-supplied collection. Only hero.png is approved as AI-expanded. Other standalone images are candidates under the corresponding MEDIA_SOURCES.csv scope.",
+  "credit": null,
+  "originalSourceUrl": null,
+  "pinUrl": null,
+  "permission": "Owner attests website and public portfolio use for eligible items. No independent verification or Git redistribution clearance. Archive resources excluded.",
+  "heroSha256": "6c913561047c5d3886d32bae6c315085ff6f114af32265beeaa06db4efa68e61",
+  "images": [
+    {
+      "file": "exteriors/hero.png",
+      "width": 1672,
+      "height": 941,
+      "ratio": 1.7768,
+      "subject": "Frontal stone and timber facade",
+      "crop": "Keep roof, both wings and path. Use full width on narrow screens",
+      "permissionRow": "exteriors/hero.png",
+      "runtime": null
+    },
+    {
+      "file": "exteriors/house-01.jpg",
+      "width": 736,
+      "height": 1096,
+      "ratio": 0.6715,
+      "subject": "Offset upper volume",
+      "crop": "Retain sky above projecting corner and entry below",
+      "permissionRow": "exteriors/",
+      "runtime": null
+    },
+    {
+      "file": "exteriors/house-02.jpg",
+      "width": 825,
+      "height": 1024,
+      "ratio": 0.8057,
+      "subject": "Stone pier and dark glazing",
+      "crop": "Centre path and keep full parapet",
+      "permissionRow": "exteriors/",
+      "runtime": null
+    },
+    {
+      "file": "exteriors/house-03.png",
+      "width": 1152,
+      "height": 2048,
+      "ratio": 0.5625,
+      "subject": "Inset facade with broad bands",
+      "crop": "Check alpha and trim padding only",
+      "permissionRow": "exteriors/",
+      "runtime": null
+    },
+    {
+      "file": "exteriors/house-05.jpg",
+      "width": 236,
+      "height": 295,
+      "ratio": 0.8,
+      "subject": "Pale facade and garage",
+      "crop": "Keep full frame and bottom right mark",
+      "permissionRow": "exteriors/",
+      "runtime": null
+    },
+    {
+      "file": "exteriors/house-06.jpg",
+      "width": 236,
+      "height": 295,
+      "ratio": 0.8,
+      "subject": "Dark facade behind lawn",
+      "crop": "Keep full frame and bottom right mark",
+      "permissionRow": "exteriors/",
+      "runtime": null
+    },
+    {
+      "file": "exteriors/house-07.jpg",
+      "width": 736,
+      "height": 865,
+      "ratio": 0.8509,
+      "subject": "Brick corner and projecting window",
+      "crop": "Preserve corner and tree reflection",
+      "permissionRow": "exteriors/",
+      "runtime": null
+    },
+    {
+      "file": "exteriors/house-08.jpg",
+      "width": 1199,
+      "height": 901,
+      "ratio": 1.3307,
+      "subject": "Timber entry and stone wing",
+      "crop": "Keep both eaves and entry",
+      "permissionRow": "exteriors/",
+      "runtime": null
+    },
+    {
+      "file": "interiors/interior-1.jpg",
+      "width": 736,
+      "height": 1104,
+      "ratio": 0.6667,
+      "subject": "Grey sofa and open stair",
+      "crop": "Keep stair on right and rear window",
+      "permissionRow": "interiors/",
+      "runtime": null
+    },
+    {
+      "file": "interiors/interior-2.jpg",
+      "width": 736,
+      "height": 1104,
+      "ratio": 0.6667,
+      "subject": "Double height lounge",
+      "crop": "Keep pendants and stair above seating",
+      "permissionRow": "interiors/",
+      "runtime": null
+    },
+    {
+      "file": "interiors/interior-3.jpg",
+      "width": 564,
+      "height": 846,
+      "ratio": 0.6667,
+      "subject": "Kitchen framed in timber",
+      "crop": "Keep overhead frame and stools",
+      "permissionRow": "interiors/",
+      "runtime": null
+    },
+    {
+      "file": "interiors/interior-4.jpg",
+      "width": 736,
+      "height": 883,
+      "ratio": 0.8335,
+      "subject": "Corner kitchen",
+      "crop": "Keep warm worktop and peninsula",
+      "permissionRow": "interiors/",
+      "runtime": null
+    },
+    {
+      "file": "interiors/interior-5.jpg",
+      "width": 800,
+      "height": 1200,
+      "ratio": 0.6667,
+      "subject": "Axial lounge and kitchen",
+      "crop": "Retain ceiling lines and rear opening",
+      "permissionRow": "interiors/",
+      "runtime": null
+    },
+    {
+      "file": "interiors/interior-6.jpg",
+      "width": 736,
+      "height": 736,
+      "ratio": 1.0,
+      "subject": "Island and three stools",
+      "crop": "Keep pendants and left window",
+      "permissionRow": "interiors/",
+      "runtime": null
+    },
+    {
+      "file": "plans/plan-01.jpg",
+      "width": 1200,
+      "height": 1345,
+      "ratio": 0.8922,
+      "subject": "Plan with upper left terrace",
+      "crop": "Contain entire drawing with labels",
+      "permissionRow": "plans/",
+      "runtime": null
+    },
+    {
+      "file": "plans/plan-02.jpg",
+      "width": 1199,
+      "height": 1696,
+      "ratio": 0.707,
+      "subject": "Plan with paired car outlines",
+      "crop": "Contain all dimension strings",
+      "permissionRow": "plans/",
+      "runtime": null
+    },
+    {
+      "file": "plans/plan-04.jpg",
+      "width": 1200,
+      "height": 1722,
+      "ratio": 0.6969,
+      "subject": "Coloured plan with furniture",
+      "crop": "Contain full page with margins and attribution",
+      "permissionRow": "plans/",
+      "runtime": null
+    }
+  ],
+  "archives": [
+    {
+      "file": "exteriors/house-04.html",
+      "excluded": "Saved search, no confirmed original",
+      "runtime": null
+    },
+    {
+      "file": "interiors/interior-7.html",
+      "excluded": "Saved pin, board eligibility unconfirmed",
+      "runtime": null,
+      "pin": "https://ru.pinterest.com/pin/54958057949117397/",
+      "subject": "Dark kitchen with live edge counters",
+      "crop": "Retain full frame for review only",
+      "previews": [
+        {
+          "file": "interiors/interior-7_files/1bf2814dfae7f7896e35b696b4b35dd7(1).jpg",
+          "width": 736,
+          "height": 969,
+          "ratio": 0.7595
+        },
+        {
+          "file": "interiors/interior-7_files/1bf2814dfae7f7896e35b696b4b35dd7.jpg",
+          "width": 474,
+          "height": 624,
+          "ratio": 0.7596
+        }
+      ]
+    },
+    {
+      "file": "interiors/interior-8.html",
+      "excluded": "Saved pin, board eligibility unconfirmed",
+      "runtime": null,
+      "pin": "https://ru.pinterest.com/pin/260645897180394835/",
+      "subject": "Dark galley kitchen with lit backsplash",
+      "crop": "Retain full frame for review only",
+      "previews": [
+        {
+          "file": "interiors/interior-8_files/09ec16636401274de8ad581d4fc8d960(1).jpg",
+          "width": 736,
+          "height": 1150,
+          "ratio": 0.64
+        },
+        {
+          "file": "interiors/interior-8_files/09ec16636401274de8ad581d4fc8d960.jpg",
+          "width": 473,
+          "height": 740,
+          "ratio": 0.6392
+        }
+      ]
+    },
+    {
+      "file": "plans/plan-03.html",
+      "excluded": "Saved pin, board eligibility unconfirmed",
+      "runtime": null,
+      "pin": "https://ru.pinterest.com/pin/331929435041190636/",
+      "subject": "Small floor plan with attribution",
+      "crop": "Retain full frame for review only",
+      "previews": [
+        {
+          "file": "plans/plan-03_files/2b18642ca42919da09a37217486985ed.jpg",
+          "width": 236,
+          "height": 236,
+          "ratio": 1.0
+        }
+      ]
+    }
+  ]
+}

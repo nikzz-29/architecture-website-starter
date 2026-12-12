@@ -214,6 +214,7 @@
   .photo:after {
     position: absolute;
     content: "";
+    z-index: 2;
     inset: 0;
     background: linear-gradient(
       #101112b5,
@@ -276,16 +277,9 @@
       background-color 0.2s,
       opacity 0.2s;
   }
-  .photo img[aria-hidden="false"] {
-    animation: expose 0.42s ease-out;
-  }
+
   .strip button[aria-pressed="true"] {
     translate: 0 -4px;
-  }
-}
-@keyframes expose {
-  from {
-    opacity: 0.55;
   }
 }
 @media (scripting: none) {
@@ -329,13 +323,9 @@
       animation-range: entry 42% entry 90%;
     }
     .photo img[aria-hidden="false"] {
-      animation:
-        expose 0.42s ease-out,
-        focusRoom auto var(--settle) backwards;
-      animation-timeline: auto, --room;
-      animation-range:
-        normal,
-        entry 0% entry 98%;
+      animation: focusRoom auto var(--settle) backwards;
+      animation-timeline: --room;
+      animation-range: entry 0% entry 98%;
     }
   }
 }
@@ -386,5 +376,117 @@
   }
   .field {
     right: 45%;
+  }
+}
+.pan {
+  display: contents;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gallery header span,
+  .copy h3,
+  .copy p {
+    animation: turn 0.62s var(--settle) backwards;
+  }
+  .copy p {
+    animation-delay: 0.09s;
+  }
+  .strip button {
+    transition:
+      translate 0.36s var(--settle),
+      opacity 0.24s;
+  }
+  .strip img {
+    transition: scale 0.55s var(--settle);
+  }
+  .strip button:is(:hover, [aria-pressed="true"]) img {
+    scale: 1.13;
+  }
+  @supports (animation-timeline: view()) and (animation-range: contain 100%) {
+    @media (min-width: 901px) and (min-height: 650px) and (max-aspect-ratio: 2/1) and (scripting: enabled) {
+      .sequence {
+        view-timeline-name: --passage;
+        padding-bottom: 0;
+        min-height: 164svh;
+        margin-top: clamp(28px, 4vw, 85px);
+      }
+      .gallery {
+        position: sticky;
+        top: 0;
+        min-height: 100svh;
+        margin: 0;
+      }
+      .pan {
+        display: block;
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        animation: panorama auto cubic-bezier(0.45, 0, 0.18, 1) both;
+      }
+      .photo {
+        left: 0;
+      }
+      .pan::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        background: linear-gradient(
+          90deg,
+          rgba(8, 9, 10, 0.94),
+          rgba(8, 9, 10, 0.72) 30%,
+          transparent 66%
+        );
+        animation: shade auto linear both;
+      }
+      .copy h3 {
+        transform-origin: left bottom;
+        animation:
+          turn 0.62s var(--settle) backwards,
+          recede auto var(--settle) both;
+        animation-timeline: auto, --passage;
+        animation-range:
+          normal,
+          contain 0% contain 100%;
+      }
+      .pan,
+      .pan::after {
+        animation-timeline: --passage;
+        animation-range: contain 0% contain 100%;
+      }
+    }
+  }
+}
+@keyframes panorama {
+  from {
+    transform: translateX(21%);
+    clip-path: inset(0 0 0 21%);
+  }
+  to {
+    transform: translateX(0);
+    clip-path: inset(0);
+  }
+}
+@keyframes shade {
+  from {
+    opacity: 0;
+  }
+  32%,
+  to {
+    opacity: 1;
+  }
+}
+@keyframes recede {
+  to {
+    scale: 0.86;
+    translate: 0 10px;
+  }
+}
+@keyframes turn {
+  from {
+    transform: translateX(0.32em);
+    clip-path: inset(-8% 100% -10% -4%);
+  }
+  to {
+    clip-path: inset(-8% -4% -10% -4%);
   }
 }

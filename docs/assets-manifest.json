@@ -37,7 +37,8 @@
       "crop": "Centre path and keep full parapet",
       "permissionRow": "exteriors/",
       "runtime": "/media/house-02.webp",
-      "thumbnail": "/media/house-02-small.webp"
+      "thumbnail": "/media/house-02-small.webp",
+      "landscapeCrop": "Ground level, retaining the path, clipped shrubs and entrance steps."
     },
     {
       "file": "exteriors/house-03.png",
@@ -109,7 +110,8 @@
       "subject": "Grey sofa and open stair",
       "crop": "Keep stair on right and rear window",
       "permissionRow": "interiors/",
-      "runtime": null
+      "runtime": "/media/interior-1.webp",
+      "thumbnail": "/media/interior-1-small.webp"
     },
     {
       "file": "interiors/interior-2.jpg",
@@ -119,7 +121,8 @@
       "subject": "Double height lounge",
       "crop": "Keep pendants and stair above seating",
       "permissionRow": "interiors/",
-      "runtime": null
+      "runtime": "/media/interior-2.webp",
+      "thumbnail": "/media/interior-2-small.webp"
     },
     {
       "file": "interiors/interior-3.jpg",
@@ -129,7 +132,8 @@
       "subject": "Kitchen framed in timber",
       "crop": "Keep overhead frame and stools",
       "permissionRow": "interiors/",
-      "runtime": null
+      "runtime": "/media/interior-3.webp",
+      "thumbnail": "/media/interior-3-small.webp"
     },
     {
       "file": "interiors/interior-4.jpg",
@@ -139,7 +143,8 @@
       "subject": "Corner kitchen",
       "crop": "Keep warm worktop and peninsula",
       "permissionRow": "interiors/",
-      "runtime": null
+      "runtime": "/media/interior-4.webp",
+      "thumbnail": "/media/interior-4-small.webp"
     },
     {
       "file": "interiors/interior-5.jpg",
@@ -149,7 +154,8 @@
       "subject": "Axial lounge and kitchen",
       "crop": "Retain ceiling lines and rear opening",
       "permissionRow": "interiors/",
-      "runtime": null
+      "runtime": "/media/interior-5.webp",
+      "thumbnail": "/media/interior-5-small.webp"
     },
     {
       "file": "interiors/interior-6.jpg",
@@ -159,7 +165,8 @@
       "subject": "Island and three stools",
       "crop": "Keep pendants and left window",
       "permissionRow": "interiors/",
-      "runtime": null
+      "runtime": "/media/interior-6.webp",
+      "thumbnail": "/media/interior-6-small.webp"
     },
     {
       "file": "plans/plan-01.jpg",

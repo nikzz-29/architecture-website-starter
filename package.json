@@ -17,7 +17,8 @@
     "test:e2e": "playwright test",
     "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm test:e2e",
     "media:hero": "node scripts/prepare-hero.mjs",
-    "media:exteriors": "node scripts/prepare-exteriors.mjs"
+    "media:exteriors": "node scripts/prepare-photos.mjs exteriors",
+    "media:interiors": "node scripts/prepare-photos.mjs interiors"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "^5.3.2",

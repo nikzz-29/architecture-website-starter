@@ -1,6 +1,6 @@
-# Stage 03 · Awaiting user approval of omission
+# Stage 03 · Approved by the user
 
-User approved stages 00, 01 and 02. Preserve the Forma cover (5a07e4b) and four-residence explorer (e897168). Next proposed stage is 04 only after approval of this decision.
+User approved stages 00–03, including the omission of the map, floor plans and technical comparison. Preserve the Forma cover (5a07e4b) and four-residence explorer (e897168). Stage 04 authorized.
 
 - R1 PASS · Reviewed the lower display at 3.5–5.2 s, 7–8.7 s and 19.2–21 s. The reference links plots, named plans and detail views. Local evidence in `artifacts/qa/03/frames.jpg`.
 - R2 PASS · Inspected the drawings, manifest, owner attestation and explorer IDs. Plans 01 and 02 have no shared project identifier with the photographs. Plan 04 names Таёжный 275, absent from the exterior records. Plan 03 is a saved page with a 236 px preview. Visible marks recorded in the manifest. No verified sites, plan pairings or comparable property specifications. See `artifacts/qa/03/plans.jpg` and `inputs.log`.

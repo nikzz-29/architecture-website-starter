@@ -88,7 +88,15 @@ test("resize and fast gallery changes keep the last selection through a reversal
   await expect(
     page.getByRole("link", { name: "Back to top" }),
   ).toBeInViewport();
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () => document.documentElement.scrollHeight - innerHeight - scrollY,
+      ),
+    )
+    .toBeLessThanOrEqual(1);
   await page.keyboard.press("Home");
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
   await expect(page.getByRole("heading", { level: 1 })).toBeInViewport();
   expect(await pose(page, photo, 0.5)).toEqual(midway);
   await expect(image).toHaveJSProperty(
@@ -213,4 +221,71 @@ test("the opening releases into a usable explorer after resizing mid-scroll", as
   await page.keyboard.press("PageDown");
   await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(0);
   await expect(brick).toHaveAttribute("aria-pressed", "true");
+});
+
+test("the horizontal passage reverses without advancing the selected interior", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  await page.evaluate(() => document.fonts.ready);
+  const gallery = page.locator("#interiors");
+  const start = await gallery.evaluate(
+    (el) => el.getBoundingClientRect().top + scrollY,
+  );
+  async function sample(fraction: number) {
+    return gallery.evaluate(
+      async (el, y) => {
+        scrollTo(0, y);
+        await new Promise<void>((resolve) =>
+          requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+        );
+        return el.querySelector("[aria-busy]")?.getBoundingClientRect().left;
+      },
+      start + fraction * 550,
+    );
+  }
+  const early = await sample(0.15);
+  const middle = await sample(0.5);
+  const late = await sample(0.95);
+  expect(early).toBeGreaterThan(middle ?? 0);
+  expect(middle).toBeGreaterThan(late ?? 0);
+  await gallery.getByRole("button", { name: "Next interior" }).click();
+  await expect(gallery.getByRole("heading", { level: 3 })).toHaveText(
+    "Garden view",
+  );
+  expect(await sample(0.5)).toEqual(middle);
+  await expect(
+    gallery.getByRole("button", { pressed: true }),
+  ).toHaveAccessibleName("Garden view");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(gallery).toHaveCSS("position", "relative");
+  await expect(gallery.locator("[data-forward]")).toHaveCount(0);
+});
+
+test("photo displacement respects the pointer and releases its context", async ({
+  page,
+}, info) => {
+  await page.goto("/#facades");
+  const frame = page.locator("#facades [aria-busy]");
+  const canvas = frame.locator("canvas");
+  await expect(frame.getByRole("img")).toHaveJSProperty("complete", true);
+  await page.mouse.move(110, 300);
+  await page.mouse.move(300, 330, { steps: 10 });
+  if (info.project.use.hasTouch) {
+    await expect(canvas).toHaveCount(0);
+    return;
+  }
+  await expect(canvas).toHaveCount(1);
+  const handle = await canvas.elementHandle();
+  await expect(canvas).toHaveCSS("opacity", "0");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(canvas).toHaveCount(0);
+  expect(
+    await handle?.evaluate(
+      (el) =>
+        el instanceof HTMLCanvasElement &&
+        el.getContext("webgl2")?.isContextLost(),
+    ),
+  ).toBe(true);
 });

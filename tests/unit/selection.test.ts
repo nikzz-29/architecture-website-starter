@@ -29,3 +29,20 @@ test("wrap, cancel and retry distinguish separate requests for the same image", 
   expect(failure.current).toBe(initialSelection.current);
   expect(select(failure, { type: "step", by: -1 })).toEqual(last);
 });
+
+test("rapid reversals retain bounded outgoing layers and retire only their own request", () => {
+  let state = initialSelection;
+  for (const by of [-1, 1, 1, 1, 1] as const) {
+    const loading = select(state, { type: "step", by });
+    if (!loading.pending) throw Error("No photograph requested");
+    const next = select(loading, { type: "ready", request: loading.pending });
+    expect(next.outgoing[0]).toEqual({ target: state.current, direction: by });
+    expect(next.outgoing.length).toBeLessThanOrEqual(3);
+    state = next;
+  }
+  const layer = state.outgoing[1];
+  if (!layer) throw Error("No retained layer");
+  const retired = select(state, { type: "retire", layer });
+  expect(retired.current).toBe(state.current);
+  expect(retired.outgoing).toEqual([state.outgoing[0], state.outgoing[2]]);
+});

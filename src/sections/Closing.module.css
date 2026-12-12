@@ -90,6 +90,16 @@
 .back:focus-visible {
   outline-color: var(--graphite);
 }
+@media (761px <= width <= 1180px) {
+  .garden:after {
+    background: radial-gradient(
+      ellipse 760px 365px at bottom left,
+      #080a0af2,
+      #080a0ab8 48%,
+      transparent
+    );
+  }
+}
 @media (max-width: 760px) {
   .garden {
     min-height: max(350px, 88vw);

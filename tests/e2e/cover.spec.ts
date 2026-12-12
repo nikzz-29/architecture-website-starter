@@ -35,7 +35,7 @@ test("the root exposes a readable English document", async ({ page }, info) => {
     );
   });
   await page.screenshot({
-    path: `artifacts/qa/06/cover-${info.project.name}.png`,
+    path: `artifacts/qa/07/cover-${info.project.name}.png`,
     fullPage: false,
   });
   expect(errors).toEqual([]);
@@ -62,12 +62,20 @@ test("the full frame opens from the keyboard and returns focus", async ({
   await page.keyboard.press("Enter");
   await expect(viewer).toBeVisible();
   await expect(viewer.getByRole("img")).toBeVisible();
+  await expect(viewer.getByRole("button", { name: "Close" })).toBeFocused();
+  await expect(page.locator("html")).toHaveCSS("overflow", "hidden");
+  await page.keyboard.press("Tab");
+  await expect(
+    page.getByRole("link", { name: "Explore the facades" }),
+  ).not.toBeFocused();
   await page.keyboard.press("Escape");
   await expect(viewer).toBeHidden();
+  await expect(page.locator("html")).not.toHaveCSS("overflow", "hidden");
   await expect(open).toBeFocused();
   await open.click();
   await viewer.getByRole("button", { name: "Close" }).click();
   await expect(viewer).toBeHidden();
+  await expect(page.locator("html")).not.toHaveCSS("overflow", "hidden");
 });
 
 test("reduced motion is static and the heading clears the bar on resize", async ({

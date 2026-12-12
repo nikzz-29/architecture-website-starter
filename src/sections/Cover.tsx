@@ -1,3 +1,4 @@
+import { FullImageButton } from "./FullImageButton";
 import Image from "next/image";
 import styles from "./Cover.module.css";
 
@@ -33,7 +34,7 @@ export function Cover() {
           Forma
         </div>
         <span className={styles.subject}>A photographic journal</span>
-        <button className={styles.action} popoverTarget="photograph">
+        <FullImageButton>
           Full image
           <span>
             <svg
@@ -48,18 +49,12 @@ export function Cover() {
               <path d="M8 3H3v5m9-5h5v5M3 12v5h5m9-5v5h-5" />
             </svg>
           </span>
-        </button>
+        </FullImageButton>
       </nav>
       <p className={styles.caption}>
         Deep eaves draw a line of shade across pale stone and glass.
       </p>
-      <div
-        id="photograph"
-        popover="auto"
-        className={styles.viewer}
-        role="dialog"
-        aria-label="Full image"
-      >
+      <dialog id="photograph" className={styles.viewer} aria-label="Full image">
         <Image
           src="/media/cover.webp"
           alt="Full frontal view of the house framed by mature trees on both sides."
@@ -67,14 +62,12 @@ export function Cover() {
           unoptimized
           loading="eager"
         />
-        <button
-          className={styles.close}
-          popoverTarget="photograph"
-          popoverTargetAction="hide"
-        >
-          Close <span aria-hidden="true">×</span>
-        </button>
-      </div>
+        <form method="dialog">
+          <button className={styles.close}>
+            Close <span aria-hidden="true">×</span>
+          </button>
+        </form>
+      </dialog>
     </section>
   );
 }

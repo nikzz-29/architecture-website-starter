@@ -1,6 +1,8 @@
-# Stage 05 · Awaiting user approval
+# Stage 06 · In progress
 
-User approved 00–04, including the independent gallery and omission of the map, plans and technical comparison. Stage 04 handoff 52e489f. Stage 06 requires explicit approval and has not started.
+User approved 00–05, including the independent gallery and omission of the map, plans and technical comparison. Stage 05 handoff 37d36de. Stage 06 alone authorized.
+
+## Stage 05 · Approved
 
 - R1 PASS · Approval and Three.js 0.187.0 in 1cd067d. Revisited the lower display at 0 and 10.5 seconds and the existing analysis. The study follows the garden with one edge-aligned heading and a wide architectural silhouette.
 - R2 PASS · f54feca introduced the conceptual pavilion and build-time WebP still. Inspected rest states before physics. Reframed clipped steps, weighted slab edges and screens, shaded glazing. Fixed perspective preserves the facade during strokes. No claim of a scan.

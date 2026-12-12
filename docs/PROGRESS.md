@@ -1,6 +1,8 @@
-# Stage 04 · Awaiting user approval
+# Stage 05 · In progress
 
-User approved stages 00–03, including omission of the map, floor plans and technical comparison. Preserve the Forma cover and four-residence explorer. Stage 05 requires explicit approval.
+User approved stages 00–04, including omission of the map, floor plans and technical comparison. Preserve the Forma cover and four-residence explorer. Stage 05 alone authorized.
+
+## Stage 04 · Approved
 
 - R1 PASS · Compared the lower display at 10.5 and 21–24.5 seconds with the supplied photographs. Recorded approval and prepared six full WebPs and six thumbnails (d19363b). Both media scripts passed and all nine exterior output hashes were unchanged.
 - R2 PASS · 8a95ec3 adds an independent interior collection with separate selection state, compact thumbnails, keyboard navigation, full-frame viewing, retry and static links. No verified room-to-house associations. Refined the pendant crop and caption contrast.

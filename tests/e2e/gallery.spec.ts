@@ -206,3 +206,24 @@ test.describe("static gallery", () => {
     }
   });
 });
+
+test("short landscape keeps the photograph, caption and choices together", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.evaluate(() => document.fonts.ready);
+  for (const width of [720, 844]) {
+    await page.setViewportSize({ width, height: 390 });
+    for (const id of ["facades", "interiors"]) {
+      const section = page.locator("#" + id);
+      await section.evaluate((el) => el.scrollIntoView());
+      await expect(
+        section.getByRole("button", { pressed: true }),
+      ).toBeInViewport({ ratio: 1 });
+      await expect(
+        section.locator(id === "facades" ? "figcaption" : "h3"),
+      ).toBeInViewport({ ratio: 1 });
+      await expect(section.getByRole("img")).toBeInViewport({ ratio: 0.98 });
+    }
+  }
+});

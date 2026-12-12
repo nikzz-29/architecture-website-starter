@@ -201,7 +201,7 @@
 .staticLinks {
   display: none;
 }
-@media (max-width: 900px) {
+@media (width < 720px), (max-width: 900px) and (height > 520px) {
   .gallery {
     grid-template-columns: 1fr auto;
     min-height: clamp(540px, 96svh, 1150px);
@@ -300,7 +300,7 @@
     flex-wrap: wrap;
     gap: 10px 20px;
   }
-  @media (max-width: 900px) {
+  @media (width < 720px), (max-width: 900px) and (height > 520px) {
     .staticLinks {
       grid-column: 1/-1;
       background: rgb(16 17 18 / 0.8);
@@ -356,5 +356,35 @@
 @keyframes caption {
   from {
     transform: translateY(1.35em);
+  }
+}
+@media (720px <= width <= 1050px) and (max-height: 520px) {
+  .gallery {
+    min-height: max(350px, 100svh);
+    padding-block: 16px;
+  }
+  .copy {
+    margin: 24px 0;
+  }
+  .gallery h3 {
+    font-size: clamp(38px, 5vw, 50px);
+  }
+  .copy p {
+    margin-top: 14px;
+    font-size: 16px;
+  }
+  .strip {
+    gap: 4px;
+  }
+}
+@media (720px <= width <= 780px) and (max-height: 520px) {
+  .gallery {
+    grid-template-columns: 46% 1fr;
+  }
+  .photo {
+    left: 46%;
+  }
+  .field {
+    right: 45%;
   }
 }

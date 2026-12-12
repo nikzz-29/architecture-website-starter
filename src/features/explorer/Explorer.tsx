@@ -83,6 +83,9 @@ export function Explorer() {
               >
                 <Image
                   src={`/media/${item.id}-small.webp`}
+                  onError={({ currentTarget }) => {
+                    currentTarget.hidden = true;
+                  }}
                   alt=""
                   width={240}
                   height={192}

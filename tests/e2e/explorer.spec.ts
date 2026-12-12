@@ -152,3 +152,17 @@ test.describe("static access", () => {
     }
   });
 });
+
+test("failed exterior preview keeps its named selection usable", async ({
+  page,
+}) => {
+  await page.route("**/house-07-small.webp", (route) => route.abort());
+  await page.goto("/#facades");
+  const brick = page.getByRole("button", { name: /^Brick corner/ });
+  await expect(brick.locator("img")).toBeHidden();
+  await brick.click();
+  await expect(brick).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("#facades figcaption")).toContainText(
+    "Brick corner",
+  );
+});

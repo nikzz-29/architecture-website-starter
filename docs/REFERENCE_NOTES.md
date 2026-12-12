@@ -2,14 +2,14 @@
 
 The five numbered PNGs replace the expected single JPG. Compared them with FFmpeg stills from the 26.21 s recording in `artifacts/qa/00/` (seconds as filenames). The website occupies the lower screen between browser chrome and keyboard. The repeated facade above, playback overlay and camera perspective are external. These are frame comparisons only. Font, exact colours, input triggers, timing curves and implementation remain unknown.
 
-| Seconds / sheet | Visible on the laptop | Implication and limit |
-| --- | --- | --- |
-| 0 / 1 | Roof interrupts pale oversized type beneath a thin header. Warm controls sit low. | Give the building priority. Our flatter roof and framed trees leave different sky clearance. |
-| 1.7 | Narrow water image beside a much larger lead paragraph and fine rows | Pair one vertical photo with a short introduction. No factual property rows available. |
-| 4 / 5 | Forest diagram takes most of the width beside a tight thumbnail list. One plot is highlighted. | Keep selection and image in view together. No geographic basis for this map. |
-| 7 / 4 | Four aligned photo columns above line drawings | Alignment makes comparison easy. Our drawings have no verified matches. |
-| 10.5 | Wide water and trees interrupt the dark grid. Text occupies one edge. | Let a wide photograph reset the rhythm. No standalone landscape supplied. |
-| 19.2, 24.5 | Courtyard overlaps the list, later a bright room fills the screen with a low caption and small controls. | Preserve selection context and keep captions off key details. Sequence does not establish how navigation works. |
+| Seconds / sheet | Visible on the laptop                                                                                    | Implication and limit                                                                                           |
+| --------------- | -------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| 0 / 1           | Roof interrupts pale oversized type beneath a thin header. Warm controls sit low.                        | Give the building priority. Our flatter roof and framed trees leave different sky clearance.                    |
+| 1.7             | Narrow water image beside a much larger lead paragraph and fine rows                                     | Pair one vertical photo with a short introduction. No factual property rows available.                          |
+| 4 / 5           | Forest diagram takes most of the width beside a tight thumbnail list. One plot is highlighted.           | Keep selection and image in view together. No geographic basis for this map.                                    |
+| 7 / 4           | Four aligned photo columns above line drawings                                                           | Alignment makes comparison easy. Our drawings have no verified matches.                                         |
+| 10.5            | Wide water and trees interrupt the dark grid. Text occupies one edge.                                    | Let a wide photograph reset the rhythm. No standalone landscape supplied.                                       |
+| 19.2, 24.5      | Courtyard overlaps the list, later a bright room fills the screen with a low caption and small controls. | Preserve selection context and keep captions off key details. Sequence does not establish how navigation works. |
 
 Sheets 2 and 3 show a form beside a photograph and fine ruled disclosure rows. Borrow the spacing, omit the booking content.
 

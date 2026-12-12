@@ -1,0 +1,10 @@
+.agents/
+tasks/
+AGENTS.md
+STAGE_COMMANDS.md
+START_HERE.md
+LAUNCH_PROMPT.md
+docs/ARCHITECTURE.md
+docs/DESIGN_SYSTEM.md
+docs/VISION.md
+pnpm-lock.yaml

@@ -1,6 +1,7 @@
 "use client";
 
 import { usePhotoMotion } from "../../components/usePhotoMotion";
+import { openPhoto } from "../../components/openPhoto";
 import Image from "next/image";
 import { useReducer, useRef } from "react";
 import { initialSelection, residences, select } from "./selection";
@@ -55,7 +56,7 @@ export function Explorer() {
               aria-haspopup="dialog"
               onClick={() => {
                 dispatch({ type: "select", target: current });
-                dialog.current?.showModal();
+                openPhoto(dialog.current, photograph.current);
               }}
             >
               <svg

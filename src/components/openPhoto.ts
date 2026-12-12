@@ -3,6 +3,8 @@ export function openPhoto(
   source: HTMLElement | null,
 ) {
   if (!viewer) return;
+  viewer.style.removeProperty("--photo-from");
+  viewer.style.removeProperty("--frame-from");
   viewer.showModal();
   const image = source?.querySelector('img[aria-hidden="false"]');
   const full = viewer.querySelector("img");
@@ -27,34 +29,12 @@ export function openPhoto(
     box.x + box.width * x + image.naturalWidth * cover * (0.5 - x) - w / 2;
   const dy =
     box.y + box.height * y + image.naturalHeight * cover * (0.5 - y) - h / 2;
-  const timing = { duration: 680, easing: "cubic-bezier(.22,.72,.16,1)" };
-  full.animate(
-    [
-      {
-        transform:
-          "translate(" + dx + "px," + dy + "px) scale(" + cover / fit + ")",
-      },
-      { transform: "none" },
-    ],
-    timing,
-  );
-  const left = Math.max(0, box.left);
-  viewer.animate(
-    [
-      {
-        clipPath:
-          "inset(" +
-          Math.max(0, box.top) +
-          "px " +
-          Math.max(0, w - box.right) +
-          "px " +
-          Math.max(0, h - box.bottom) +
-          "px " +
-          left +
-          "px round 12px)",
-      },
-      { clipPath: "inset(0 round 0px)" },
-    ],
-    timing,
+  const edges = [box.top, w - box.right, h - box.bottom, box.left]
+    .map((value) => Math.max(0, value) + "px")
+    .join(" ");
+  viewer.style.setProperty("--frame-from", `inset(${edges} round 12px)`);
+  viewer.style.setProperty(
+    "--photo-from",
+    `translate(${dx}px,${dy}px) scale(${cover / fit})`,
   );
 }

@@ -2,6 +2,12 @@
   color-scheme: dark;
   --graphite: #101112;
   --settle: cubic-bezier(0.24, 0.08, 0.22, 1);
+  --feedback: 180ms;
+  --control: 320ms;
+  --label: 620ms;
+  --shutter-time: 760ms;
+  --stagger: 90ms;
+  --camera: cubic-bezier(0.22, 0.72, 0.16, 1);
   --panel: #181a1b;
   --paper: #f1efe9;
   --muted: #a6a7a3;
@@ -36,4 +42,70 @@ h1 {
 }
 html:has(dialog:modal) {
   overflow: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  button:active {
+    scale: 0.96;
+  }
+  :is(button, a) svg {
+    transition:
+      translate var(--control) var(--settle),
+      scale var(--control) var(--settle),
+      color var(--feedback),
+      background-color var(--feedback);
+  }
+  button[aria-haspopup="dialog"]:is(:hover, :focus-visible) svg {
+    scale: 1.16;
+  }
+  button[aria-label^="Previous"]:is(:hover, :focus-visible) svg {
+    translate: -3px 0;
+  }
+  button[aria-label^="Next"]:is(:hover, :focus-visible) svg {
+    translate: 3px 0;
+  }
+  a[href="#top"]:is(:hover, :focus-visible) svg {
+    translate: 0 -4px;
+  }
+  a[href="#facades"] {
+    background: linear-gradient(var(--accent), var(--accent)) no-repeat left
+      top/0 1px;
+    transition: background-size var(--control) var(--settle);
+  }
+  a[href="#facades"]:is(:hover, :focus-visible) {
+    background-size: 100% 1px;
+  }
+  a[href="#facades"]:is(:hover, :focus-visible) svg {
+    translate: 0 4px;
+  }
+  dialog[open] {
+    animation: openFrame var(--shutter-time) var(--camera);
+  }
+  dialog[open] img {
+    animation: fitPhoto var(--shutter-time) var(--camera);
+  }
+  dialog button {
+    transition:
+      background-color var(--feedback),
+      color var(--feedback);
+  }
+  dialog button:is(:hover, :focus-visible) {
+    background: var(--paper);
+    color: var(--graphite);
+  }
+}
+@keyframes openFrame {
+  from {
+    clip-path: var(--frame-from, inset(4% 7% round 14px));
+  }
+  to {
+    clip-path: inset(0 round 0);
+  }
+}
+@keyframes fitPhoto {
+  from {
+    transform: var(--photo-from, scale(1.09));
+  }
+  to {
+    transform: none;
+  }
 }

@@ -271,11 +271,10 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .strip button,
   .arrows button {
     transition:
-      background-color 0.2s,
-      opacity 0.2s;
+      background-color var(--feedback),
+      opacity var(--feedback);
   }
 
   .strip button[aria-pressed="true"] {
@@ -385,14 +384,14 @@
   .gallery header span,
   .copy h3,
   .copy p {
-    animation: turn 0.62s var(--settle) backwards;
+    animation: turn var(--label) var(--settle) backwards;
   }
   .copy p {
-    animation-delay: 0.09s;
+    animation-delay: var(--stagger);
   }
   .strip button {
     transition:
-      translate 0.36s var(--settle),
+      translate var(--control) var(--settle),
       opacity 0.24s;
   }
   .strip img {
@@ -405,7 +404,7 @@
     @media (min-width: 901px) and (min-height: 650px) and (max-aspect-ratio: 2/1) and (scripting: enabled) {
       .sequence {
         view-timeline-name: --passage;
-        padding-bottom: 0;
+
         min-height: 164svh;
         margin-top: clamp(28px, 4vw, 85px);
       }
@@ -442,7 +441,7 @@
       .copy h3 {
         transform-origin: left bottom;
         animation:
-          turn 0.62s var(--settle) backwards,
+          turn var(--label) var(--settle) backwards,
           recede auto var(--settle) both;
         animation-timeline: auto, --passage;
         animation-range:

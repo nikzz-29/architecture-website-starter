@@ -9,7 +9,8 @@
     background-size: cover;
     pointer-events: none;
     z-index: 1;
-    animation: depart 0.76s cubic-bezier(0.58, 0.04, 0.18, 1) forwards;
+    animation: depart var(--shutter-time) cubic-bezier(0.58, 0.04, 0.18, 1)
+      forwards;
   }
   .previous[data-forward="false"] {
     animation-name: returnPhoto;

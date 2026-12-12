@@ -1,3 +1,4 @@
+import { Study } from "../features/study/Study";
 import { Explorer } from "../features/explorer/Explorer";
 import { Gallery } from "../features/gallery/Gallery";
 import { Closing, Garden } from "../sections/Closing";
@@ -13,6 +14,7 @@ export default function Home() {
         <Explorer />
         <Gallery />
         <Garden />
+        <Study />
       </main>
       <Closing />
     </>

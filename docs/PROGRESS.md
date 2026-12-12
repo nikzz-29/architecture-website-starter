@@ -1,10 +1,9 @@
-# Stage 01 · Approved by the user
+# Stage 02 · Awaiting user approval
 
-Stage 00 approved by the user after verification of the recorded foundation results (b3b8fdc, artifacts/qa/00/check.log and dev.log). Stage 01 approved by the user. Stage 02 authorized.
+User approved 00 and 01. Preserve the Forma cover (5a07e4b). No implementation blocker. Stage 03 may be considered only after explicit approval. No reliable site geography has been supplied.
 
-- R1 PASS · Compared the lower screen at 0 and 0.38 s and sheet 1 with the full 1672×941 original. Used the stepped eaves for depth. No later scenes implemented.
-- R2 PASS · Implementation 5a07e4b uses one semantic title, a compact glass strip, caption and native Full image action. Proposed identity is Forma. Mobile favours the entrance and crops both wings until opened.
-- R3 PASS · `pnpm media:hero` verified the original hash and generated the shared WebP and alpha mask locally. Inspected full-scale roof crops after adjusting title clearance, sky contrast and caption shading. See [setup](../README.md) for private inputs.
-- R4 PASS · CSS entrance with 1.5 s shared scale and clipped lettering. Inspected frames of a Chromium recording. Photo and foreground bounds matched across 277 animation-frame samples at three sizes. No hardware frame-rate claim.
-- R5 PASS · `pnpm install --frozen-lockfile` and `pnpm check` passed (format, lint, typegen/tsc, 3 unit tests, production build and 8 Chromium tests). Covered resize, horizontal overflow, keyboard, Escape, reduced motion and JS-off mobile. Also exercised touch emulation. No physical-device or other browser verification.
-- R6 PASS · Local evidence under `artifacts/qa/01/` includes check.log, first-_.png, revised hero-1440.png (900 high), hero-1920.png (1080 high), hero-390.png (844 high), hero-_-roof.png, entry.mp4 and motion-*.json. No implementation blocker.
+- R1 PASS · Approval recorded in 8f0ffe9. Compared frames at 1.7, 3.5, 4.3 and 5.2 seconds with the approved hero and exterior files. Desktop and mobile cover PNGs matched stage 01 byte for byte with `cmp`.
+- R2 PASS · `pnpm media:exteriors` produced five local WebPs and four thumbnails. Reviewed the crops and retained the Brickland Architecture mark as visible text only. Credits remain unverified. Setup in README.
+- R3–R4 PASS · e897168 adds an offset introduction, a four-item rail, paired image and caption updates, failure feedback and full-view dialog. Refined the approach and roof crops and aligned the rail with the image at desktop widths. No map or gallery.
+- R5 PASS · `pnpm check` passed formatting, lint, type generation, TypeScript, 5 unit tests, production build and 18 Chromium tests. Covered delayed A→B→C, retry, arrow buttons, keyboard, touch emulation, focus return, reduced motion and JS-off links. Corrected initial test assumptions about lazy images and absolute URLs. No physical device or cross-browser verification.
+- R6 PASS · Local evidence in `artifacts/qa/02/` includes `final-check.log`, `interaction.log`, `ref-*.jpg`, `encoded.jpg`, `initial-*.png`, inspected `final-intro*.png` and `final-rail*.png` at 1440×900, 1920×1080 and 390×844, `viewer.png`, `brick-mobile.png` and `retry.png`. Sampled the switch animation and checked horizontal overflow at eight widths from 320 to 1920.

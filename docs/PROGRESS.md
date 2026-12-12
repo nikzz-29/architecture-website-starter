@@ -1,6 +1,8 @@
-# Stage 06 · Awaiting user approval
+# Stage 07 · In progress
 
-User approved 00–05, including the independent gallery and omission of the map, plans and technical comparison. Stage 05 handoff 37d36de. Stage 07 requires explicit approval and has not started.
+User approved 00–06, including the independent gallery and omission of the map, plans and technical comparison. Stage 06 approved at d643518. Final acceptance pending.
+
+## Stage 06 · Approved
 
 - R1 PASS · 9419a3b records approval and lower-screen observations. Reviewed the full reduced-motion page, architectural sequences and Embers timing and masking principles.
 - R2–R3 PASS · b6eb947 keeps the cover and facade mask together, eases the title behind the roof, opens the portrait toward its heading and expands the interior from the caption panel. Native CSS view timelines reverse with scroll. No input interception, pinning or extra animation loop. Unsupported timelines retain the static layouts. Reduced the heading crop on reversal and slowed the initial gallery expansion after reviewing both recordings.

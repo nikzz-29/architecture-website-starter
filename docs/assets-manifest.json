@@ -26,7 +26,7 @@
       "subject": "Offset upper volume",
       "crop": "Retain sky above projecting corner and entry below",
       "permissionRow": "exteriors/",
-      "runtime": null
+      "runtime": "/media/house-01.webp"
     },
     {
       "file": "exteriors/house-02.jpg",
@@ -36,7 +36,8 @@
       "subject": "Stone pier and dark glazing",
       "crop": "Centre path and keep full parapet",
       "permissionRow": "exteriors/",
-      "runtime": null
+      "runtime": "/media/house-02.webp",
+      "thumbnail": "/media/house-02-small.webp"
     },
     {
       "file": "exteriors/house-03.png",
@@ -44,9 +45,16 @@
       "height": 2048,
       "ratio": 0.5625,
       "subject": "Inset facade with broad bands",
-      "crop": "Check alpha and trim padding only",
+      "crop": "Remove uniform grey padding above and below the facade",
       "permissionRow": "exteriors/",
-      "runtime": null
+      "runtime": "/media/house-03.webp",
+      "thumbnail": "/media/house-03-small.webp",
+      "extract": {
+        "top": 368,
+        "left": 0,
+        "width": 1152,
+        "height": 1160
+      }
     },
     {
       "file": "exteriors/house-05.jpg",
@@ -76,7 +84,8 @@
       "subject": "Brick corner and projecting window",
       "crop": "Preserve corner and tree reflection",
       "permissionRow": "exteriors/",
-      "runtime": null
+      "runtime": "/media/house-07.webp",
+      "thumbnail": "/media/house-07-small.webp"
     },
     {
       "file": "exteriors/house-08.jpg",
@@ -86,7 +95,8 @@
       "subject": "Timber entry and stone wing",
       "crop": "Keep both eaves and entry",
       "permissionRow": "exteriors/",
-      "runtime": null
+      "runtime": "/media/house-08.webp",
+      "thumbnail": "/media/house-08-small.webp"
     },
     {
       "file": "interiors/interior-1.jpg",

@@ -1,6 +1,6 @@
-# Stage 01 · Awaiting user approval
+# Stage 01 · Approved by the user
 
-Stage 00 approved by the user after verification of the recorded foundation results (b3b8fdc, artifacts/qa/00/check.log and dev.log). Next proposed stage is 02 (explorer), only after explicit approval of 01.
+Stage 00 approved by the user after verification of the recorded foundation results (b3b8fdc, artifacts/qa/00/check.log and dev.log). Stage 01 approved by the user. Stage 02 authorized.
 
 - R1 PASS · Compared the lower screen at 0 and 0.38 s and sheet 1 with the full 1672×941 original. Used the stepped eaves for depth. No later scenes implemented.
 - R2 PASS · Implementation 5a07e4b uses one semantic title, a compact glass strip, caption and native Full image action. Proposed identity is Forma. Mobile favours the entrance and crops both wings until opened.

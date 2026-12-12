@@ -16,7 +16,8 @@
     "test": "vitest run tests/unit",
     "test:e2e": "playwright test",
     "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm test:e2e",
-    "media:hero": "node scripts/prepare-hero.mjs"
+    "media:hero": "node scripts/prepare-hero.mjs",
+    "media:exteriors": "node scripts/prepare-exteriors.mjs"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "^5.3.2",

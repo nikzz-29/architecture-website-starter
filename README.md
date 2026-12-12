@@ -9,6 +9,7 @@ Select Node 24.24.0 from `.node-version` and pnpm 11.17.0 from `package.json` in
 ```sh
 pnpm install --frozen-lockfile
 pnpm media:hero
+pnpm media:exteriors
 pnpm exec playwright install --only-shell chromium
 pnpm dev
 ```
@@ -19,7 +20,7 @@ Run `pnpm check` for `format:check`, `lint`, `typecheck` (route generation and T
 
 ## Local inputs
 
-Before running the media command, restore the owner's private `assets/originals/` tree including MEDIA_SOURCES.csv and the exact exteriors/hero.png using [the manifest](docs/assets-manifest.json). Restore reference.mp4 and contact-sheet-1.png through contact-sheet-5.png under `references/architecture/` for local analysis. Never serve the archives or reference files. Only the exact hero PNG is required for this stage. `pnpm media:hero` checks its SHA-256, then Sharp 0.35.6 writes a quality-95 WebP and a transparent PNG traced at source resolution. The scene uses the same WebP twice under a shared transform. Keep both generated files local under `public/media/` pending redistribution clearance.
+Before running the media command, restore the owner's private `assets/originals/` tree including MEDIA_SOURCES.csv and the exact exteriors/hero.png using [the manifest](docs/assets-manifest.json). Restore reference.mp4 and contact-sheet-1.png through contact-sheet-5.png under `references/architecture/` for local analysis. Never serve the archives or reference files. The introduction and selector also require exteriors/house-01.jpg, house-02.jpg, house-03.png, house-07.jpg and house-08.jpg. `pnpm media:exteriors` checks source dimensions, removes the uniform padding on house-03 and prepares local WebPs and list thumbnails. `pnpm media:hero` checks its SHA-256, then Sharp 0.35.6 writes a quality-95 WebP and a transparent PNG traced at source resolution. The scene uses the same WebP twice under a shared transform. Keep both generated files local under `public/media/` pending redistribution clearance.
 
 ## Resolved toolchain
 

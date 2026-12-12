@@ -20,11 +20,9 @@ body {
   background: var(--graphite);
   color: var(--paper);
   font:
-    var(--body)/1.5 system-ui,
+    var(--body)/1.5 "Manrope Variable",
+    Arial,
     sans-serif;
-}
-main {
-  padding: var(--gutter);
 }
 h1 {
   margin: 0;

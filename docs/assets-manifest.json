@@ -13,9 +13,10 @@
       "height": 941,
       "ratio": 1.7768,
       "subject": "Frontal stone and timber facade",
-      "crop": "Keep roof, both wings and path. Use full width on narrow screens",
+      "crop": "Keep roof and path centred. On narrow screens prioritise the entrance and offer the full frame separately.",
       "permissionRow": "exteriors/hero.png",
-      "runtime": null
+      "runtime": "/media/cover.webp",
+      "mask": "/media/facade.png"
     },
     {
       "file": "exteriors/house-01.jpg",
@@ -141,7 +142,7 @@
       "file": "interiors/interior-6.jpg",
       "width": 736,
       "height": 736,
-      "ratio": 1.0,
+      "ratio": 1,
       "subject": "Island and three stools",
       "crop": "Keep pendants and left window",
       "permissionRow": "interiors/",
@@ -240,7 +241,7 @@
           "file": "plans/plan-03_files/2b18642ca42919da09a37217486985ed.jpg",
           "width": 236,
           "height": 236,
-          "ratio": 1.0
+          "ratio": 1
         }
       ]
     }

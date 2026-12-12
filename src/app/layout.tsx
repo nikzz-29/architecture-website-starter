@@ -1,9 +1,10 @@
+import "@fontsource-variable/manrope";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import "../styles/global.css";
 
 export const metadata: Metadata = {
-  title: "Residential Studies",
+  title: "Residences — Forma",
   description:
     "A photographic study of contemporary homes, interiors and their surroundings.",
 };

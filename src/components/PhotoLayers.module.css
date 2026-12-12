@@ -1,0 +1,45 @@
+.previous {
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .previous {
+    visibility: visible;
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    pointer-events: none;
+    z-index: 1;
+    animation: depart 0.76s cubic-bezier(0.58, 0.04, 0.18, 1) forwards;
+  }
+  .previous[data-forward="false"] {
+    animation-name: returnPhoto;
+  }
+  .incoming {
+    animation: inspect 0.9s var(--settle);
+  }
+}
+@keyframes depart {
+  from {
+    clip-path: inset(0);
+  }
+  to {
+    clip-path: inset(0 100% 0 0);
+    scale: 1.055;
+    visibility: hidden;
+  }
+}
+@keyframes returnPhoto {
+  from {
+    clip-path: inset(0);
+  }
+  to {
+    clip-path: inset(0 0 0 100%);
+    scale: 1.055;
+    visibility: hidden;
+  }
+}
+@keyframes inspect {
+  from {
+    scale: 1.08;
+  }
+}

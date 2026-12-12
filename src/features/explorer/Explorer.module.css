@@ -224,14 +224,33 @@
       background-color 0.18s,
       border-color 0.18s;
   }
-  .frame img[aria-hidden="false"] {
-    animation: develop 0.23s ease-out;
+  .explorer figcaption span {
+    display: block;
+    animation: describe 0.55s var(--settle) both;
+  }
+  .rail button img {
+    transition: scale 0.4s var(--settle);
+  }
+  .rail button:is(:hover, [aria-pressed="true"]) img {
+    scale: 1.04;
+  }
+  .rail button[aria-pressed="true"] svg {
+    animation: confirm 0.32s var(--settle);
   }
 }
-@keyframes develop {
+@keyframes confirm {
   from {
-    opacity: 0.7;
-    transform: scale(1.012);
+    scale: 0.5;
+    rotate: -24deg;
+  }
+}
+@keyframes describe {
+  from {
+    clip-path: inset(0 100% 0 0);
+    translate: 1em 0;
+  }
+  to {
+    clip-path: inset(0);
   }
 }
 @media (scripting: none) {
@@ -289,4 +308,8 @@
   to {
     clip-path: inset(0 round 14px);
   }
+}
+.frame .enlarge,
+.frame [role="status"] {
+  z-index: 2;
 }

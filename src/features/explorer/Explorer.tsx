@@ -70,7 +70,9 @@ export function Explorer() {
           )}
         </div>
         <figcaption aria-live="polite" aria-atomic="true">
-          <strong>{current.name}</strong> {current.caption}
+          <span key={current.id}>
+            <strong>{current.name}</strong> {current.caption}
+          </span>
         </figcaption>
       </figure>
       <div className={styles.rail}>

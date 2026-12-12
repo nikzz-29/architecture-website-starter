@@ -14,7 +14,7 @@ for (const image of manifest.images) {
   if (image.thumbnail)
     await source
       .clone()
-      .resize(240, 192)
+      .resize(240, 192, { position: image.thumbnailPosition ?? "centre" })
       .webp({ quality: 84 })
       .toFile(`public${image.thumbnail}`);
 }

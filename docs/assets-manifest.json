@@ -85,7 +85,10 @@
       "crop": "Preserve corner and tree reflection",
       "permissionRow": "exteriors/",
       "runtime": "/media/house-07.webp",
-      "thumbnail": "/media/house-07-small.webp"
+      "thumbnail": "/media/house-07-small.webp",
+      "thumbnailPosition": "north",
+      "visibleMark": "Brickland Architecture",
+      "credit": null
     },
     {
       "file": "exteriors/house-08.jpg",

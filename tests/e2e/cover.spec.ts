@@ -22,11 +22,18 @@ test("the root exposes a readable English document", async ({ page }, info) => {
     await Promise.all(
       document.getAnimations().map((animation) => animation.finished),
     );
-    await Promise.all(Array.from(document.images, (image) => image.decode()));
+    await Promise.all(
+      Array.from(
+        document.querySelectorAll<HTMLImageElement>(
+          "section[aria-labelledby=title] img",
+        ),
+        (image) => image.decode(),
+      ),
+    );
   });
   await page.screenshot({
-    path: `artifacts/qa/01/cover-${info.project.name}.png`,
-    fullPage: true,
+    path: `artifacts/qa/02/cover-${info.project.name}.png`,
+    fullPage: false,
   });
   expect(errors).toEqual([]);
 });

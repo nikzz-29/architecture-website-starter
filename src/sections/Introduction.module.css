@@ -134,7 +134,10 @@
       animation: focus auto cubic-bezier(0.22, 0.6, 0.28, 1);
     }
     .intro h2 {
-      animation: none;
+      transform-origin: left center;
+      animation: resolveTitle auto var(--settle) backwards;
+      animation-timeline: --opening;
+      animation-range: contain 45svh contain 82svh;
     }
     .intro div {
       animation:
@@ -190,5 +193,11 @@
   96%,
   100% {
     clip-path: inset(0 round 14px);
+  }
+}
+
+@keyframes resolveTitle {
+  from {
+    transform: translateX(4vw) scale(0.93);
   }
 }

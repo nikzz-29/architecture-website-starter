@@ -52,7 +52,9 @@ export function Cover() {
         </FullImageButton>
       </nav>
       <p className={styles.caption}>
-        Deep eaves draw a line of shade across pale stone and glass.
+        <span>
+          Deep eaves draw a line of shade across pale stone and glass.
+        </span>
       </p>
       <dialog id="photograph" className={styles.viewer} aria-label="Full image">
         <Image

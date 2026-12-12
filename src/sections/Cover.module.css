@@ -239,11 +239,19 @@
   .title {
     animation: rise 950ms 130ms cubic-bezier(0.2, 0.72, 0.19, 1) backwards;
   }
-  .bar {
-    animation: settle 600ms 510ms ease-out backwards;
+  .bar > :not(:focus-visible),
+  .caption span {
+    animation: settle 640ms 160ms var(--settle) backwards;
   }
-  .caption {
-    animation: settle 680ms 720ms ease-out backwards;
+  .bar .subject {
+    animation-delay: 250ms;
+  }
+  .bar .action {
+    animation-delay: 340ms;
+  }
+  .caption span {
+    display: block;
+    animation-delay: 490ms;
   }
   .action span,
   .close {
@@ -263,7 +271,7 @@
 @keyframes rise {
   from {
     clip-path: inset(-12% 0 115%);
-    transform: translateY(0.78em);
+    transform: translateY(0.78em) scaleX(0.9);
   }
   to {
     clip-path: inset(-12% 0 -12%);
@@ -272,12 +280,12 @@
 }
 @keyframes settle {
   from {
-    transform: translateY(7px);
-    opacity: 0.78;
+    clip-path: inset(0 -8% 100%);
+    translate: 0 0.7em;
   }
   to {
-    transform: translateY(0);
-    opacity: 1;
+    clip-path: inset(-8% -8% -8%);
+    translate: 0;
   }
 }
 @media (prefers-reduced-motion: no-preference) and (min-height: 560px) and (max-aspect-ratio: 2/1) and (scripting: enabled) {
@@ -360,7 +368,7 @@
   }
   44%,
   100% {
-    transform: translateY(120%);
+    transform: translateY(120%) scaleX(0.88);
     opacity: 0;
   }
 }

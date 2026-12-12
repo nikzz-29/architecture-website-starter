@@ -1,0 +1,137 @@
+import { WebGLRenderer } from "three";
+import { frameTime, Quality, sample, stroke } from "./controls";
+import { pavilion } from "./pavilion";
+import { simulation } from "./simulation";
+
+export function mount(canvas: HTMLCanvasElement) {
+  const context = canvas.getContext("webgl2", {
+    alpha: false,
+    antialias: false,
+    depth: false,
+  });
+  if (!context) return;
+  if (!context.getExtension("EXT_color_buffer_float")) {
+    context.getExtension("WEBGL_lose_context")?.loseContext();
+    return;
+  }
+  const renderer = new WebGLRenderer({ canvas, context });
+  renderer.setClearColor(0, 0);
+  const gl = renderer.getContext();
+  let shaderError = false;
+  renderer.debug.onShaderError = () => {
+    shaderError = true;
+  };
+  const model = pavilion(65536);
+  const quality = new Quality();
+  const events = new AbortController();
+  const options = { signal: events.signal, passive: true };
+  let sim: ReturnType<typeof simulation> | undefined;
+  let frame = 0,
+    last = 0,
+    remaining = 0,
+    visible = false,
+    disposed = false;
+  let previous: ReturnType<typeof sample>, latest: ReturnType<typeof sample>;
+  function reset() {
+    previous = latest = undefined;
+  }
+  function pause() {
+    reset();
+    cancelAnimationFrame(frame);
+    frame = last = remaining = 0;
+  }
+  function dispose() {
+    if (disposed) return;
+    disposed = true;
+    pause();
+    delete canvas.dataset.quality;
+    events.abort();
+    resize.disconnect();
+    observer.disconnect();
+    sim?.dispose();
+    renderer.dispose();
+    if (!gl.isContextLost()) renderer.forceContextLoss();
+  }
+  function active() {
+    return visible && !document.hidden && !disposed;
+  }
+  function refresh() {
+    pause();
+    if (!active()) return;
+    try {
+      sim ??= simulation(renderer, model, quality.low);
+      const width = Math.min(
+        quality.low ? 1280 : 2560,
+        Math.round(
+          quality.low
+            ? canvas.clientWidth
+            : canvas.clientWidth * Math.max(1.5, Math.min(devicePixelRatio, 2)),
+        ),
+      );
+      renderer.setSize(width, Math.round(width / 2), false);
+      sim.clear();
+      sim.step(1 / 60);
+      sim.draw();
+      if (shaderError || gl.isContextLost() || gl.getError() !== gl.NO_ERROR) {
+        dispose();
+        return;
+      }
+      canvas.dataset.quality = quality.low ? "low" : "medium";
+    } catch {
+      dispose();
+    }
+  }
+  function tick(time: number) {
+    frame = 0;
+    if (!active() || !sim) return;
+    const ms = last ? time - last : 1000 / 60;
+    last = time;
+    const move = previous && latest ? stroke(previous, latest) : undefined;
+    previous = latest;
+    if (move) remaining = 2;
+    if (remaining <= 0) {
+      last = 0;
+      return;
+    }
+    const dt = frameTime(ms);
+    const steps = dt > 1 / 48 ? 2 : 1;
+    for (let i = 0; i < steps; i++) sim.step(dt / steps, move);
+    remaining -= dt;
+    if (remaining <= 0) sim.clear();
+    sim.draw();
+    if (quality.measure(ms)) {
+      sim.dispose();
+      sim = undefined;
+      refresh();
+      return;
+    }
+    if (remaining > 0) frame = requestAnimationFrame(tick);
+    else last = 0;
+  }
+  function pointer(event: PointerEvent) {
+    if (!active() || !event.isPrimary) return;
+    latest = sample(event, canvas.getBoundingClientRect());
+    if (!latest || !previous) {
+      previous = latest;
+      return;
+    }
+    if (!frame) frame = requestAnimationFrame(tick);
+  }
+  const resize = new ResizeObserver(refresh);
+  const observer = new IntersectionObserver(([entry]) => {
+    visible = !!entry?.isIntersecting;
+    refresh();
+  });
+  resize.observe(canvas);
+  observer.observe(canvas);
+  canvas.addEventListener("pointermove", pointer, options);
+  canvas.addEventListener("pointerdown", pointer, options);
+  canvas.addEventListener("pointerenter", pointer, options);
+  canvas.addEventListener("pointercancel", reset, options);
+  canvas.addEventListener("pointerleave", reset, options);
+  canvas.addEventListener("pointerup", reset, options);
+  canvas.addEventListener("webglcontextlost", dispose, options);
+  document.addEventListener("visibilitychange", refresh, options);
+  window.addEventListener("resize", refresh, options);
+  return dispose;
+}

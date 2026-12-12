@@ -1,3 +1,4 @@
+import { Surface } from "./Surface";
 import Image from "next/image";
 import styles from "./Study.module.css";
 export function Study() {
@@ -10,10 +11,12 @@ export function Study() {
       <div className={styles.stage}>
         <Image
           unoptimized
-          fill
+          width={1800}
+          height={900}
           src="/pavilion.webp"
           alt="A stepped pavilion with a tall stone spine, two cantilevered roofs and amber screens."
         />
+        <Surface />
       </div>
     </section>
   );

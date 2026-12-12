@@ -59,6 +59,7 @@ function model() {
 const eye: Triple = [12, 7.2, 23];
 function visible(p: Triple, blocks: Block[]) {
   for (const { min, max } of blocks) {
+    if (max[0] <= p[0] || max[1] <= p[1] || max[2] <= p[2]) continue;
     let start = 0.00001,
       end = 1;
     for (const i of [0, 1, 2] as const) {
@@ -112,8 +113,17 @@ export function pavilion(count: number) {
     const depth = 27 - along * 0.984 - (y - 1.72) * 0.205;
     const up = (y - 1.72) * 0.984 - along * 0.205;
     origins.set([(side + 0.16) / 18.8, up / 20.5, depth / 27, random()], i * 4);
+    const level = y > 3 ? 5.14 : 2.77;
+    const shade =
+      axis === 1
+        ? 1
+        : tint === glass
+          ? 0.46 + 1.25 * Math.pow(Math.sin(x * 1.52 + z * 0.5), 4)
+          : 0.6 + 0.58 * Math.min(1, Math.abs(y - level) * 1.5);
     const light =
-      (axis === 0 ? 0.47 : axis === 1 ? 0.77 : 1.55) * (0.48 + random() * 0.72);
+      shade *
+      (axis === 0 ? 0.47 : axis === 1 ? 0.77 : 1.55) *
+      (0.53 + random() * 0.62);
     for (const k of [0, 1, 2] as const) colors[i * 3 + k] = light * tint[k];
     i++;
   }

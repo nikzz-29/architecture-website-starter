@@ -280,34 +280,152 @@
     opacity: 1;
   }
 }
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) and (animation-range: exit 50%) {
+@media (prefers-reduced-motion: no-preference) and (min-height: 560px) and (max-aspect-ratio: 2/1) and (scripting: enabled) {
+  @supports (animation-timeline: view()) and (animation-range: contain 100svh) {
+    .opening {
+      view-timeline-name: --opening;
+      --shutter: cubic-bezier(0.48, 0, 0.23, 1);
+      --column: calc((100vw - 2 * var(--gutter) + var(--gap)) / 12);
+      --portrait: calc(5 * var(--column) - var(--gap));
+      --inset: max(12svh, (100svh - var(--portrait) * 1.05) / 2);
+    }
     .cover {
-      view-timeline-name: --cover;
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      animation: lift auto linear both;
     }
     .depth {
-      animation: recede auto cubic-bezier(0.36, 0.08, 0.56, 1) both;
-      animation-timeline: --cover;
-      animation-range: exit 0% exit 100%;
+      animation: push auto cubic-bezier(0.42, 0, 0.32, 1) both;
     }
     .title span {
-      position: relative;
-      animation: sink auto ease-in both;
-      animation-timeline: --cover;
-      animation-range: exit 0% exit 27%;
+      display: block;
+      animation: sink auto cubic-bezier(0.32, 0, 0.67, 1) both;
+    }
+    .facade {
+      animation: release auto ease-out both;
+    }
+    .bar {
+      animation: withdraw auto ease-in both;
+    }
+    .caption,
+    .cover::before {
+      animation: lower auto ease-in both;
+    }
+    @media (min-width: 851px) {
+      .cover {
+        animation-name: aperture;
+        animation-timing-function: var(--shutter);
+      }
+      .depth {
+        animation-name: frame;
+        animation-timing-function: var(--shutter);
+      }
+    }
+    .cover,
+    .depth,
+    .title span,
+    .facade,
+    .bar,
+    .caption,
+    .cover::before {
+      animation-timeline: --opening;
+      animation-range: contain 0px contain 100svh;
     }
   }
 }
-@keyframes recede {
+@keyframes lift {
+  0%,
+  16% {
+    clip-path: inset(0);
+  }
+  42% {
+    clip-path: inset(0 0 calc(42% - 36px));
+  }
   to {
-    transform: translateY(min(10%, 9svh));
+    clip-path: inset(0 0 100%);
+  }
+}
+@keyframes push {
+  to {
+    transform: translateY(-4%) scale(1.095);
   }
 }
 @keyframes sink {
-  from {
-    top: 0;
+  0% {
+    transform: translateY(0);
   }
-  to {
-    top: 0.42em;
+  29% {
+    opacity: 1;
+  }
+  44%,
+  100% {
+    transform: translateY(120%);
+    opacity: 0;
+  }
+}
+@keyframes withdraw {
+  12% {
+    transform: none;
+  }
+  36%,
+  100% {
+    transform: translateY(calc(-100% - var(--edge) - 2px));
+  }
+}
+@keyframes lower {
+  0% {
+    translate: 0;
+    opacity: 1;
+  }
+  18%,
+  100% {
+    translate: 0 24%;
+    opacity: 0;
+  }
+}
+@keyframes aperture {
+  0%,
+  24% {
+    clip-path: inset(0 round 0);
+  }
+  65% {
+    clip-path: inset(
+      var(--inset) calc(100% - var(--gutter) - var(--portrait)) var(--inset)
+        var(--gutter) round 14px
+    );
+  }
+  96%,
+  100% {
+    clip-path: inset(
+      var(--inset) calc(100% - var(--gutter) - var(--portrait))
+        calc(100svh - var(--inset) + var(--gap)) var(--gutter) round 14px
+    );
+  }
+}
+@keyframes frame {
+  0% {
+    transform: none;
+  }
+  24% {
+    transform: scale(1.045);
+  }
+  65% {
+    transform: translateX(calc(var(--gutter) + var(--portrait) / 2 - 50%))
+      scale(1.12);
+  }
+  100% {
+    transform: translate(calc(var(--gutter) + var(--portrait) / 2 - 50%), -9%)
+      scale(1.12);
+  }
+}
+@keyframes release {
+  0%,
+  44% {
+    opacity: 1;
+  }
+  65%,
+  100% {
+    opacity: 0;
   }
 }

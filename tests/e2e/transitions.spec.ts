@@ -6,7 +6,15 @@ async function pose(page: Page, selector: string, progress: number) {
   return page.locator(selector).evaluate(async (el, fraction) => {
     const rect = el.getBoundingClientRect();
     const start = scrollY + rect.top - innerHeight;
-    scrollTo(0, start + Math.min(innerHeight, rect.height) * fraction);
+    const pinnedPortrait =
+      el.closest("section")?.getAttribute("aria-labelledby") === "approach" &&
+      getComputedStyle(document.querySelector("main section") ?? el)
+        .position === "sticky" &&
+      innerWidth >= 851;
+    const offset = pinnedPortrait
+      ? innerHeight * (0.65 + 0.35 * fraction)
+      : start + Math.min(innerHeight, rect.height) * fraction;
+    scrollTo(0, offset);
     await new Promise<void>((resolve) =>
       requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
     );
@@ -114,4 +122,95 @@ test("the pavilion still survives blocked worker creation", async ({
   );
   await expect(page.locator("#study img")).toHaveCSS("opacity", "1");
   await expect(page.getByRole("link", { name: "Back to top" })).toBeVisible();
+});
+
+test("the pinned cover holds an interrupted pose and retraces it on reverse", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    await Promise.all(
+      document
+        .getAnimations()
+        .filter((a) => a.timeline === document.timeline)
+        .map((a) => a.finished),
+    );
+  });
+  const cover = page.locator("section[aria-labelledby=title]");
+  const sample = (progress?: number) =>
+    cover.evaluate(async (el, position) => {
+      if (position !== undefined)
+        scrollTo(0, Math.round(innerHeight * position));
+      await new Promise<void>((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+      );
+      const photo = el.querySelector("img");
+      const title = el.querySelector("h1 span");
+      if (!photo || !title) throw Error("Missing cover layers");
+      return {
+        top: el.getBoundingClientRect().top,
+        clip: getComputedStyle(el).clipPath,
+        width: photo.getBoundingClientRect().width,
+        type: getComputedStyle(title).transform,
+      };
+    }, progress);
+  const early = await sample(0.18);
+  const middle = await sample(0.5);
+  expect(middle.top).toBe(0);
+  expect(middle.width).toBeGreaterThan(early.width);
+  expect(middle.type).not.toEqual(early.type);
+  expect(middle.clip).not.toEqual(early.clip);
+  await page.waitForTimeout(300);
+  expect(await sample()).toEqual(middle);
+  expect((await sample(0.8)).clip).not.toEqual(middle.clip);
+  expect(await sample(0.5)).toEqual(middle);
+  expect((await sample(1.2)).top).toBeLessThan(0);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(cover).toHaveCSS("position", "relative");
+  await expect(cover).toHaveCSS("clip-path", "none");
+});
+
+test("Tab and Shift+Tab reveal the focused opening controls", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const full = page.getByRole("button", { name: "Full image" });
+  const link = page.getByRole("link", { name: "Explore the facades" });
+  await page.keyboard.press("Tab");
+  await expect(full).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(link).toBeFocused();
+  await expect(link).toBeInViewport();
+  await expect(link.locator("..")).toHaveCSS("opacity", "1");
+  await page.keyboard.press("Shift+Tab");
+  await expect(full).toBeFocused();
+  await expect(full).toBeInViewport();
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
+});
+
+test("the opening releases into a usable explorer after resizing mid-scroll", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.evaluate(() => scrollTo(0, innerHeight * 0.54));
+  const cover = page.locator("section[aria-labelledby=title]");
+  await expect(cover).toHaveCSS("position", "sticky");
+  await page.setViewportSize({ width: 844, height: 390 });
+  await expect(cover).toHaveCSS("position", "relative");
+  await expect(cover).toHaveCSS("clip-path", "none");
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.evaluate(() => scrollTo(0, innerHeight));
+  const jump = page.getByRole("link", { name: "Explore the facades" });
+  await expect(jump).toBeInViewport();
+  await jump.click();
+  await expect(page).toHaveURL(/#facades$/);
+  const brick = page.getByRole("button", { name: /^Brick corner/ });
+  await brick.click();
+  await expect(brick).toHaveAttribute("aria-pressed", "true");
+  await page.keyboard.press("Home");
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
+  await page.keyboard.press("PageDown");
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(0);
+  await expect(brick).toHaveAttribute("aria-pressed", "true");
 });

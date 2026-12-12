@@ -3,14 +3,17 @@ import { Explorer } from "../features/explorer/Explorer";
 import { Gallery } from "../features/gallery/Gallery";
 import { Closing, Garden } from "../sections/Closing";
 import { Introduction } from "../sections/Introduction";
+import { Opening } from "../sections/Opening";
 import { Cover } from "../sections/Cover";
 
 export default function Home() {
   return (
     <>
       <main id="top">
-        <Cover />
-        <Introduction />
+        <Opening>
+          <Cover />
+          <Introduction />
+        </Opening>
         <Explorer />
         <Gallery />
         <Garden />

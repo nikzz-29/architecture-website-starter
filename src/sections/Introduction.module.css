@@ -117,3 +117,78 @@
     transform: none;
   }
 }
+@media (prefers-reduced-motion: no-preference) and (min-height: 560px) and (min-width: 851px) and (max-aspect-ratio: 2/1) and (scripting: enabled) {
+  @supports (animation-timeline: view()) and (animation-range: contain 100svh) {
+    .intro {
+      min-height: 100svh;
+      margin-block: 0;
+    }
+    .intro figure {
+      height: calc(100svh - var(--inset) * 2);
+      aspect-ratio: auto;
+      animation:
+        register auto linear,
+        replacePhoto auto var(--shutter);
+    }
+    .intro img {
+      animation: focus auto cubic-bezier(0.22, 0.6, 0.28, 1);
+    }
+    .intro h2 {
+      animation: none;
+    }
+    .intro div {
+      animation:
+        register auto linear,
+        editorial auto cubic-bezier(0.22, 0.55, 0.3, 1);
+    }
+    .intro figure,
+    .intro img,
+    .intro div {
+      animation-fill-mode: backwards;
+      animation-timeline: --opening;
+      animation-range: contain 0px contain 100svh;
+    }
+  }
+}
+@keyframes register {
+  from {
+    transform: translateY(-100svh);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes focus {
+  0%,
+  65% {
+    transform: translateY(6%) scale(1.14);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes editorial {
+  0%,
+  45% {
+    translate: 5vw 12svh;
+    opacity: 0;
+  }
+  62% {
+    opacity: 1;
+  }
+  95%,
+  100% {
+    translate: 0 0;
+    opacity: 1;
+  }
+}
+@keyframes replacePhoto {
+  0%,
+  65% {
+    clip-path: inset(calc(100% + var(--gap)) 0 0 round 14px);
+  }
+  96%,
+  100% {
+    clip-path: inset(0 round 14px);
+  }
+}

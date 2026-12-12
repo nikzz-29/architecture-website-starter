@@ -35,7 +35,7 @@ test("the root exposes a readable English document", async ({ page }, info) => {
     );
   });
   await page.screenshot({
-    path: `artifacts/qa/07/cover-${info.project.name}.png`,
+    path: `artifacts/qa/08/cover-${info.project.name}.png`,
     fullPage: false,
   });
   expect(errors).toEqual([]);

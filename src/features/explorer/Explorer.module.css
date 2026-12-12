@@ -273,3 +273,20 @@
     margin-top: 10px;
   }
 }
+@media (prefers-reduced-motion: no-preference) and (min-width: 851px) and (min-height: 560px) {
+  @supports (animation-timeline: view()) and (animation-range: entry 50%) {
+    .frame:not(:focus-within) {
+      animation: widen auto var(--settle) backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 72%;
+    }
+  }
+}
+@keyframes widen {
+  from {
+    clip-path: inset(0 31% 0 0 round 14px);
+  }
+  to {
+    clip-path: inset(0 round 14px);
+  }
+}

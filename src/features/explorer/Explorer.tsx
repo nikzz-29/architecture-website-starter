@@ -1,5 +1,6 @@
 "use client";
 
+import { usePhotoMotion } from "../../components/usePhotoMotion";
 import Image from "next/image";
 import { useReducer, useRef } from "react";
 import { initialSelection, residences, select } from "./selection";
@@ -10,6 +11,8 @@ import styles from "./Explorer.module.css";
 export function Explorer() {
   const [state, dispatch] = useReducer(select, initialSelection);
   const { current, pending, failed, missing } = state;
+  const photograph = useRef<HTMLDivElement>(null);
+  usePhotoMotion(photograph, current.id, "lens");
   const dialog = useRef<HTMLDialogElement>(null);
   return (
     <section
@@ -36,7 +39,7 @@ export function Explorer() {
         </div>
       </header>
       <figure>
-        <div className={styles.frame} aria-busy={!!pending}>
+        <div ref={photograph} className={styles.frame} aria-busy={!!pending}>
           <PhotoLayers state={state} dispatch={dispatch} />
           <div role="status">
             {failed

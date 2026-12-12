@@ -1,5 +1,6 @@
 "use client";
 
+import { usePhotoMotion } from "../../components/usePhotoMotion";
 import Image from "next/image";
 import { useReducer, useRef, useState } from "react";
 import { openPhoto } from "../../components/openPhoto";
@@ -27,6 +28,7 @@ export function Gallery() {
   const [state, dispatch] = useReducer(select, initialSelection);
   const { current, failed, pending, missing } = state;
   const photograph = useRef<HTMLDivElement>(null);
+  usePhotoMotion(photograph, current.id, "pan");
   const strip = useRef<HTMLDivElement>(null);
   const viewer = useRef<HTMLDialogElement>(null);
   const step = (by: 1 | -1) => dispatch({ type: "step", by });

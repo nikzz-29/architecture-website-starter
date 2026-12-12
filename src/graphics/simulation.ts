@@ -74,6 +74,7 @@ export function simulation(
       impulse: { value: new T.Vector2() },
       path: { value: new T.Vector4() },
       dt: { value: 0 },
+      gaze: { value: new T.Vector2() },
       pointSize: { value: 1 },
     };
     function material(fragmentShader: string, vertexShader = shaders.quad) {
@@ -120,6 +121,10 @@ export function simulation(
     const cloud = new T.Points(geometry, dots);
     cloud.frustumCulled = false;
     function step(dt: number, move?: Movement) {
+      const gaze = uniforms.gaze.value;
+      const response = 1 - Math.exp(-dt * (move ? 10 : 4));
+      gaze.x += ((move ? move.to.x - 0.5 : 0) - gaze.x) * response;
+      gaze.y += ((move ? move.to.y - 0.5 : 0) - gaze.y) * response;
       uniforms.dt.value = dt;
       uniforms.impulse.value.set(move?.x ?? 0, move?.y ?? 0);
       if (move)
@@ -151,6 +156,7 @@ export function simulation(
       renderer.render(cloud, camera);
     }
     function clear() {
+      uniforms.gaze.value.set(0, 0);
       for (const field of [velocity, density, pressure, points]) {
         renderer.setRenderTarget(field.read);
         renderer.clear();

@@ -86,7 +86,9 @@ void main(){
 }`;
 
 const projection = `
+uniform vec2 gaze;
 vec2 screen(vec3 p){
+ p.xy+=gaze*(1.-p.z)*.085;
  return .5+p.xy*vec2(1.,2.)/max(.35,p.z);
 }`;
 
@@ -133,7 +135,7 @@ void main(){
  gl_Position=vec4(2.*screen(p)-1.,0.,1.);
  float size=pointSize*(.84+.32*position.w)*inversesqrt(p.z);
  gl_PointSize=max(1.45,size);
- light=tint*min(1.,size*size/2.1)*(.69+.51*state.w);
+ light=tint*min(1.,size*size/2.1)*(.75+.56*state.w)*clamp(1.05-.38*(p.z-1.),.92,1.14);
 }`;
 export const fragment = `
 precision highp float;

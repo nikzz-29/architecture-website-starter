@@ -426,6 +426,7 @@
         left: 0;
       }
       .pan::after {
+        pointer-events: none;
         content: "";
         position: absolute;
         inset: 0;
@@ -489,4 +490,8 @@
   to {
     clip-path: inset(-8% -4% -10% -4%);
   }
+}
+.status:empty {
+  pointer-events: none;
+  position: absolute;
 }

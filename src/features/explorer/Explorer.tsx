@@ -3,32 +3,13 @@
 import Image from "next/image";
 import { useReducer, useRef } from "react";
 import { initialSelection, residences, select } from "./selection";
+import { PhotoLayers } from "../../components/PhotoLayers";
+import { Arrow } from "../../components/Arrow";
 import styles from "./Explorer.module.css";
 
-function Arrow({ back = false }: { back?: boolean }) {
-  return (
-    <svg
-      aria-hidden="true"
-      width="22"
-      height="22"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-    >
-      <path
-        transform={back ? "rotate(180 12 12)" : undefined}
-        d="M3 12h17m-7-7 7 7-7 7"
-      />
-    </svg>
-  );
-}
-
 export function Explorer() {
-  const [{ current, pending, failed, missing }, dispatch] = useReducer(
-    select,
-    initialSelection,
-  );
+  const [state, dispatch] = useReducer(select, initialSelection);
+  const { current, pending, failed, missing } = state;
   const dialog = useRef<HTMLDialogElement>(null);
   return (
     <section
@@ -56,31 +37,7 @@ export function Explorer() {
       </header>
       <figure>
         <div className={styles.frame} aria-busy={!!pending}>
-          {[missing ? null : current, pending?.target].map(
-            (item) =>
-              item && (
-                <Image
-                  fill
-                  unoptimized
-                  key={item.id}
-                  src={`/media/${item.id}.webp`}
-                  alt={item.alt}
-                  style={{ objectPosition: item.position }}
-                  aria-hidden={item === pending?.target}
-                  loading={item === pending?.target ? "eager" : "lazy"}
-                  onLoad={
-                    pending && item === pending.target
-                      ? () => dispatch({ type: "ready", request: pending })
-                      : undefined
-                  }
-                  onError={
-                    pending && item === pending.target
-                      ? () => dispatch({ type: "failed", request: pending })
-                      : () => dispatch({ type: "missing", target: item })
-                  }
-                />
-              ),
-          )}
+          <PhotoLayers state={state} dispatch={dispatch} />
           <div role="status">
             {failed
               ? `Couldn’t load ${failed.name}. Select it again to retry.`

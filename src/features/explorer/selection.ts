@@ -1,3 +1,5 @@
+import { createSelection } from "../../lib/selection";
+
 export const residences = [
   {
     id: "house-08",
@@ -35,66 +37,5 @@ export const residences = [
     alt: "A house at dusk with stacked horizontal overhangs and warm lights.",
   },
 ] as const;
-type Residence = (typeof residences)[number];
-type Request = Readonly<{ target: Residence }>;
-type Selection = Readonly<{
-  current: Residence;
-  pending: Request | null;
-  failed: Residence | null;
-  missing: boolean;
-}>;
-type Action =
-  | { type: "missing"; target: Residence }
-  | { type: "select"; target: Residence }
-  | { type: "step"; by: 1 | -1 }
-  | { type: "ready" | "failed"; request: Request };
-export const initialSelection: Selection = {
-  current: residences[0],
-  missing: false,
-  pending: null,
-  failed: null,
-};
-
-export function select(state: Selection, action: Action): Selection {
-  switch (action.type) {
-    case "step": {
-      const from = state.pending?.target ?? state.current;
-      const index =
-        (residences.indexOf(from) + action.by + residences.length) %
-        residences.length;
-      return select(state, {
-        type: "select",
-        target: residences[index] ?? state.current,
-      });
-    }
-    case "missing":
-      return state.current === action.target
-        ? { ...state, missing: true, failed: action.target }
-        : state;
-    case "select":
-      if (state.pending?.target === action.target) return state;
-      return {
-        ...state,
-        pending:
-          action.target === state.current && !state.missing
-            ? null
-            : { target: action.target },
-        failed: null,
-      };
-    case "ready":
-    case "failed":
-      if (state.pending !== action.request) return state;
-      return action.type === "ready"
-        ? {
-            missing: false,
-            current: action.request.target,
-            pending: null,
-            failed: null,
-          }
-        : {
-            ...state,
-            pending: null,
-            failed: action.request.target,
-          };
-  }
-}
+export const { initialSelection, select } =
+  createSelection<(typeof residences)[number]>(residences);

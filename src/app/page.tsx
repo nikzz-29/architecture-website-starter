@@ -1,13 +1,20 @@
 import { Explorer } from "../features/explorer/Explorer";
+import { Gallery } from "../features/gallery/Gallery";
+import { Closing, Garden } from "../sections/Closing";
 import { Introduction } from "../sections/Introduction";
 import { Cover } from "../sections/Cover";
 
 export default function Home() {
   return (
-    <main>
-      <Cover />
-      <Introduction />
-      <Explorer />
-    </main>
+    <>
+      <main id="top">
+        <Cover />
+        <Introduction />
+        <Explorer />
+        <Gallery />
+        <Garden />
+      </main>
+      <Closing />
+    </>
   );
 }

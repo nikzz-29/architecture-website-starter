@@ -11,6 +11,11 @@
   justify-content: space-between;
   padding: var(--edge);
 }
+.depth {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
 .scene {
   position: absolute;
   z-index: -2;
@@ -279,5 +284,36 @@
   to {
     transform: translateY(0);
     opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: exit 50%) {
+    .cover {
+      view-timeline-name: --cover;
+    }
+    .depth {
+      animation: recede auto cubic-bezier(0.36, 0.08, 0.56, 1) both;
+      animation-timeline: --cover;
+      animation-range: exit 0% exit 100%;
+    }
+    .title span {
+      position: relative;
+      animation: sink auto ease-in both;
+      animation-timeline: --cover;
+      animation-range: exit 0% exit 27%;
+    }
+  }
+}
+@keyframes recede {
+  to {
+    transform: translateY(min(10%, 9svh));
+  }
+}
+@keyframes sink {
+  from {
+    top: 0;
+  }
+  to {
+    top: 0.42em;
   }
 }

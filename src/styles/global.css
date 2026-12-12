@@ -1,6 +1,7 @@
 :root {
   color-scheme: dark;
   --graphite: #101112;
+  --settle: cubic-bezier(0.24, 0.08, 0.22, 1);
   --panel: #181a1b;
   --paper: #f1efe9;
   --muted: #a6a7a3;

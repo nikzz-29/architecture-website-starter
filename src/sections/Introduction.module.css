@@ -5,11 +5,16 @@
   gap: var(--gap);
   align-items: center;
 }
-.intro img {
+.intro figure {
+  margin: 0;
   grid-column: 1/6;
   width: 100%;
-  height: auto;
   aspect-ratio: 1/1.05;
+}
+.intro img {
+  display: block;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   object-position: 50% 74%;
   border-radius: 14px;
@@ -54,16 +59,61 @@
     display: block;
     margin-block: 56px 24px;
   }
-  .intro img {
+  .intro figure {
     aspect-ratio: 1.12;
-    object-position: 50% 62%;
     display: block;
     margin-bottom: 28px;
+  }
+  .intro img {
+    object-position: 50% 62%;
   }
   .intro h2 {
     font-size: clamp(36px, 9vw, 54px);
   }
   .intro p {
     margin: 18px 0 24px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: entry 50%) {
+    .intro figure {
+      view-timeline-name: --portrait;
+      animation: unfold auto var(--settle) backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+    .intro img {
+      animation: approach auto var(--settle) backwards;
+      animation-timeline: --portrait;
+      animation-range: entry 0% entry 100%;
+    }
+    .intro h2 {
+      animation: read auto cubic-bezier(0.18, 0.48, 0.26, 1) backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+@keyframes unfold {
+  from {
+    clip-path: inset(0 43% 0 0 round 14px);
+  }
+  to {
+    clip-path: inset(0 round 14px);
+  }
+}
+@keyframes approach {
+  from {
+    transform: scale(1.09) translateY(-3%);
+  }
+}
+@keyframes read {
+  from {
+    clip-path: inset(-8% -5% 28%);
+    transform: translateY(0.38em);
+  }
+  to {
+    clip-path: inset(-8% -5% -8%);
+    transform: none;
   }
 }

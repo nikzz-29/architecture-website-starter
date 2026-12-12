@@ -4,18 +4,20 @@ import styles from "./Cover.module.css";
 export function Cover() {
   return (
     <section className={styles.cover} aria-labelledby="title">
-      <div className={styles.scene}>
-        <Image
-          src="/media/cover.webp"
-          alt="Sunlit stone facade with stepped dark eaves and a garden path leading to the central entrance."
-          fill
-          unoptimized
-          preload
-        />
-        <h1 id="title" className={styles.title}>
-          Residences
-        </h1>
-        <div aria-hidden="true" className={styles.facade} />
+      <div className={styles.depth}>
+        <div className={styles.scene}>
+          <Image
+            src="/media/cover.webp"
+            alt="Sunlit stone facade with stepped dark eaves and a garden path leading to the central entrance."
+            fill
+            unoptimized
+            preload
+          />
+          <h1 id="title" className={styles.title}>
+            <span>Residences</span>
+          </h1>
+          <div aria-hidden="true" className={styles.facade} />
+        </div>
       </div>
       <nav className={styles.bar} aria-label="Cover">
         <div className={styles.identity}>

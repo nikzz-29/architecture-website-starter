@@ -4,13 +4,15 @@ import styles from "./Introduction.module.css";
 export function Introduction() {
   return (
     <section className={styles.intro} aria-labelledby="approach">
-      <Image
-        unoptimized
-        src="/media/house-01.webp"
-        alt="A pale house with a high timber-lined canopy above the steps."
-        width={736}
-        height={1096}
-      />
+      <figure>
+        <Image
+          unoptimized
+          src="/media/house-01.webp"
+          alt="A pale house with a high timber-lined canopy above the steps."
+          width={736}
+          height={1096}
+        />
+      </figure>
       <div>
         <h2 id="approach">
           The entrance begins <span>at the street.</span>

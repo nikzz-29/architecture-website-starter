@@ -20,7 +20,10 @@ test("the root exposes a readable English document", async ({ page }, info) => {
   await page.evaluate(async () => {
     await document.fonts.ready;
     await Promise.all(
-      document.getAnimations().map((animation) => animation.finished),
+      document
+        .getAnimations()
+        .filter((animation) => animation.timeline === document.timeline)
+        .map((animation) => animation.finished),
     );
     await Promise.all(
       Array.from(
@@ -32,7 +35,7 @@ test("the root exposes a readable English document", async ({ page }, info) => {
     );
   });
   await page.screenshot({
-    path: `artifacts/qa/05/cover-${info.project.name}.png`,
+    path: `artifacts/qa/06/cover-${info.project.name}.png`,
     fullPage: false,
   });
   expect(errors).toEqual([]);

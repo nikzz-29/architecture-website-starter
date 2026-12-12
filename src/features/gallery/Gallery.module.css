@@ -312,3 +312,49 @@
     padding-block: 10px;
   }
 }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: entry 50%) {
+    .gallery {
+      view-timeline-name: --room;
+    }
+    .photo {
+      animation: openRoom auto cubic-bezier(0.38, 0.04, 0.22, 1) backwards;
+      animation-timeline: --room;
+      animation-range: entry 4% entry 86%;
+    }
+
+    .copy {
+      animation: caption auto var(--settle) backwards;
+      animation-timeline: --room;
+      animation-range: entry 42% entry 90%;
+    }
+    .photo img[aria-hidden="false"] {
+      animation:
+        expose 0.42s ease-out,
+        focusRoom auto var(--settle) backwards;
+      animation-timeline: auto, --room;
+      animation-range:
+        normal,
+        entry 0% entry 98%;
+    }
+  }
+}
+@keyframes openRoom {
+  from {
+    clip-path: inset(0 0 0 15.4%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes focusRoom {
+  from {
+    transform: scale(1.12) translate(-3%, -4%);
+  }
+}
+
+@keyframes caption {
+  from {
+    transform: translateY(1.35em);
+  }
+}

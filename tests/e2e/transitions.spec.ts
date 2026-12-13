@@ -6,13 +6,15 @@ async function pose(page: Page, selector: string, progress: number) {
   return page.locator(selector).evaluate(async (el, fraction) => {
     const rect = el.getBoundingClientRect();
     const start = scrollY + rect.top - innerHeight;
+    const reading = document.getElementById("reading");
     const pinnedPortrait =
+      reading &&
       el.closest("section")?.getAttribute("aria-labelledby") === "approach" &&
       getComputedStyle(document.querySelector("main section") ?? el)
-        .position === "sticky" &&
-      innerWidth >= 851;
+        .position === "sticky";
     const offset = pinnedPortrait
-      ? innerHeight * (0.65 + 0.35 * fraction)
+      ? (scrollY + reading.getBoundingClientRect().top) *
+        (fraction >= 1 ? fraction : 0.26 + 0.24 * fraction)
       : start + Math.min(innerHeight, rect.height) * fraction;
     scrollTo(0, offset);
     await new Promise<void>((resolve) =>
@@ -148,8 +150,15 @@ test("the pinned cover holds an interrupted pose and retraces it on reverse", as
   const cover = page.locator("section[aria-labelledby=title]");
   const sample = (progress?: number) =>
     cover.evaluate(async (el, position) => {
+      const reading = document.getElementById("reading");
+      if (!reading) throw Error("Missing editorial");
       if (position !== undefined)
-        scrollTo(0, Math.round(innerHeight * position));
+        scrollTo(
+          0,
+          Math.round(
+            (scrollY + reading.getBoundingClientRect().top) * position,
+          ),
+        );
       await new Promise<void>((resolve) =>
         requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
       );
@@ -187,13 +196,25 @@ test("Tab and Shift+Tab reveal the focused opening controls", async ({
   const link = page.getByRole("link", { name: "Explore the facades" });
   await page.keyboard.press("Tab");
   await expect(full).toBeFocused();
+  const nav = page.getByRole("navigation");
+  const controls = await nav
+    .locator("a:visible,button[popovertarget]:visible")
+    .all();
+  expect(controls.length).toBeGreaterThan(0);
+  for (const control of controls) {
+    await page.keyboard.press("Tab");
+    await expect(control).toBeFocused();
+  }
+  const start = page.getByRole("link", { name: /Start the study/ });
+  await page.keyboard.press("Tab");
+  await expect(start).toBeFocused();
   await page.keyboard.press("Tab");
   await expect(link).toBeFocused();
   await expect(link).toBeInViewport();
   await expect(link.locator("..")).toHaveCSS("opacity", "1");
   await page.keyboard.press("Shift+Tab");
-  await expect(full).toBeFocused();
-  await expect(full).toBeInViewport();
+  await expect(start).toBeFocused();
+  await expect(start).toBeInViewport();
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
 });
 
@@ -208,7 +229,7 @@ test("the opening releases into a usable explorer after resizing mid-scroll", as
   await expect(cover).toHaveCSS("position", "relative");
   await expect(cover).toHaveCSS("clip-path", "none");
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.evaluate(() => scrollTo(0, innerHeight));
+  await page.locator("#reading").evaluate((el) => el.scrollIntoView());
   const jump = page.getByRole("link", { name: "Explore the facades" });
   await expect(jump).toBeInViewport();
   await jump.click();
@@ -288,4 +309,29 @@ test("photo displacement respects the pointer and releases its context", async (
         el.getContext("webgl2")?.isContextLost(),
     ),
   ).toBe(true);
+});
+
+test("chapter navigation tracks each destination and returns to the cover", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const nav = page.getByRole("navigation");
+  for (const id of [
+    "reading",
+    "facades",
+    "interiors",
+    "garden",
+    "study",
+    "top",
+  ]) {
+    const index = nav.getByRole("button", { name: "Chapter index" });
+    if (await index.isVisible()) await index.click();
+    await nav.locator('a[href="#' + id + '"]:visible').click();
+    await expect(page).toHaveURL(new RegExp("#" + id + "$"));
+    await expect(
+      nav.locator('a[aria-current="location"]').first(),
+    ).toHaveAttribute("href", "#" + id);
+    await expect(page.locator("#" + id)).toBeInViewport();
+  }
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
 });

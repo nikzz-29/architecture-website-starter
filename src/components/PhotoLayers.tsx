@@ -8,8 +8,10 @@ type Photo = Readonly<{ id: string; alt: string; position: string }>;
 export function PhotoLayers<Item extends Photo>({
   state,
   dispatch,
+  source = (id) => `/media/${id}.webp`,
 }: {
   state: Selection<Item>;
+  source?: (id: string) => string;
   dispatch: Dispatch<Action<Item>>;
 }) {
   const { missing, current, pending } = state;
@@ -37,7 +39,7 @@ export function PhotoLayers<Item extends Photo>({
             aria-hidden="true"
             data-forward={layer.direction === 1}
             style={{
-              backgroundImage: "url(/media/" + layer.target.id + ".webp)",
+              backgroundImage: `url(${source(layer.target.id)})`,
               backgroundPosition: layer.target.position,
             }}
           />
@@ -54,7 +56,7 @@ export function PhotoLayers<Item extends Photo>({
               fill
               unoptimized
               key={item.id}
-              src={`/media/${item.id}.webp`}
+              src={source(item.id)}
               alt={item.alt}
               style={{ objectPosition: item.position }}
               aria-hidden={item === pending?.target}

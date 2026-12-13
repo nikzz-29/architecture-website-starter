@@ -110,7 +110,7 @@
       "subject": "Grey sofa and open stair",
       "crop": "Keep stair on right and rear window",
       "permissionRow": "interiors/",
-      "runtime": "/media/interior-1.webp",
+      "runtime": "/media/interior-1.jpg",
       "thumbnail": "/media/interior-1-small.webp"
     },
     {
@@ -121,7 +121,7 @@
       "subject": "Double height lounge",
       "crop": "Keep pendants and stair above seating",
       "permissionRow": "interiors/",
-      "runtime": "/media/interior-2.webp",
+      "runtime": "/media/interior-2.jpg",
       "thumbnail": "/media/interior-2-small.webp"
     },
     {
@@ -132,7 +132,7 @@
       "subject": "Kitchen framed in timber",
       "crop": "Keep overhead frame and stools",
       "permissionRow": "interiors/",
-      "runtime": "/media/interior-3.webp",
+      "runtime": "/media/interior-3.jpg",
       "thumbnail": "/media/interior-3-small.webp"
     },
     {
@@ -143,7 +143,7 @@
       "subject": "Corner kitchen",
       "crop": "Keep warm worktop and peninsula",
       "permissionRow": "interiors/",
-      "runtime": "/media/interior-4.webp",
+      "runtime": "/media/interior-4.jpg",
       "thumbnail": "/media/interior-4-small.webp"
     },
     {
@@ -154,7 +154,7 @@
       "subject": "Axial lounge and kitchen",
       "crop": "Retain ceiling lines and rear opening",
       "permissionRow": "interiors/",
-      "runtime": "/media/interior-5.webp",
+      "runtime": "/media/interior-5.jpg",
       "thumbnail": "/media/interior-5-small.webp"
     },
     {
@@ -165,7 +165,7 @@
       "subject": "Island and three stools",
       "crop": "Keep pendants and left window",
       "permissionRow": "interiors/",
-      "runtime": "/media/interior-6.webp",
+      "runtime": "/media/interior-6.jpg",
       "thumbnail": "/media/interior-6-small.webp"
     },
     {

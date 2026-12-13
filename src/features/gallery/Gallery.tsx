@@ -10,18 +10,27 @@ import { PhotoLayers } from "../../components/PhotoLayers";
 import { initialSelection, interiors, select } from "./interiors";
 import styles from "./Gallery.module.css";
 
+function interiorSource(id: string) {
+  return `/media/${id}.jpg`;
+}
+
 function Thumbnail({ id, index }: { id: string; index: number }) {
   const [broken, setBroken] = useState(false);
   if (broken) return <span>{index + 1}</span>;
   return (
-    <Image
-      alt=""
-      width={144}
-      height={192}
-      unoptimized
-      src={`/media/${id}-small.webp`}
-      onError={() => setBroken(true)}
-    />
+    <picture>
+      <source
+        srcSet={`/media/${id}-small.webp 1x, /media/${id}-small@2x.webp 2x`}
+      />
+      <Image
+        alt=""
+        width={144}
+        height={192}
+        unoptimized
+        src={`/media/${id}-small.webp`}
+        onError={() => setBroken(true)}
+      />
+    </picture>
   );
 }
 
@@ -93,7 +102,11 @@ export function Gallery() {
               className={styles.photo}
               aria-busy={!!pending}
             >
-              <PhotoLayers state={state} dispatch={dispatch} />
+              <PhotoLayers
+                source={interiorSource}
+                state={state}
+                dispatch={dispatch}
+              />
             </div>
           </div>
         </div>
@@ -104,7 +117,7 @@ export function Gallery() {
               key={current.id}
               className={styles.crop}
               style={{
-                backgroundImage: `url(/media/${current.id}.webp)`,
+                backgroundImage: `url(${interiorSource(current.id)})`,
                 backgroundPosition: current.crop,
               }}
             />
@@ -140,8 +153,8 @@ export function Gallery() {
                   }}
                   style={{
                     backgroundImage: ribbonReady
-                      ? `url(/media/${item.id}.webp), url(/media/${item.id}-small.webp)`
-                      : `url(/media/${item.id}-small.webp)`,
+                      ? `url(${interiorSource(item.id)})`
+                      : undefined,
                   }}
                 />
                 <strong>{String(index + 1).padStart(2, "0")}</strong>
@@ -233,7 +246,7 @@ export function Gallery() {
         <dialog ref={viewer} aria-label={current.title}>
           <Image
             alt={current.alt}
-            src={`/media/${current.id}.webp`}
+            src={interiorSource(current.id)}
             fill
             unoptimized
           />
@@ -246,7 +259,7 @@ export function Gallery() {
         </dialog>
         <div className={styles.staticLinks}>
           {interiors.map((item) => (
-            <a key={item.id} href={`/media/${item.id}.webp`}>
+            <a key={item.id} href={interiorSource(item.id)}>
               {item.title}
             </a>
           ))}

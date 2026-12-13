@@ -41,7 +41,7 @@ test("all six interiors keep the image, caption and active thumbnail together", 
     const image = gallery.getByRole("img", { name: item.alt });
     await expect(image).toHaveJSProperty(
       "src",
-      new URL(`/media/${item.id}.webp`, page.url()).href,
+      new URL(`/media/${item.id}.jpg`, page.url()).href,
     );
     await image.evaluate((img) => {
       if (img instanceof HTMLImageElement) return img.decode();
@@ -86,7 +86,7 @@ test("arrow keys move thumbnail focus and the viewer returns it on dismissal", a
   await expect(close).toBeFocused();
   await expect(dialog.getByRole("img")).toHaveAttribute(
     "src",
-    "/media/interior-2.webp",
+    "/media/interior-2.jpg",
   );
   await page.keyboard.press("Escape");
   await expect(open).toBeFocused();
@@ -101,7 +101,7 @@ test("a delayed interior cannot replace a newer selection", async ({
 }) => {
   const hold = Promise.withResolvers<void>();
   const released = Promise.withResolvers<void>();
-  await page.route("**/interior-1.webp", async (route) => {
+  await page.route("**/interior-1.jpg", async (route) => {
     await hold.promise;
     try {
       await route.continue();
@@ -124,7 +124,7 @@ test("a delayed interior cannot replace a newer selection", async ({
   ).toHaveAccessibleName("Low light");
   await expect(gallery.getByRole("img")).toHaveJSProperty(
     "src",
-    new URL("/media/interior-5.webp", page.url()).href,
+    new URL("/media/interior-5.jpg", page.url()).href,
   );
 });
 
@@ -132,7 +132,7 @@ test("missing thumbnails remain selectable and a failed switch retains the last 
   page,
 }) => {
   await page.route("**/interior-4-small.webp", (route) => route.abort());
-  await page.route("**/interior-4.webp", (route) => route.abort(), {
+  await page.route("**/interior-4.jpg", (route) => route.abort(), {
     times: 1,
   });
   const gallery = await visit(page);
@@ -145,7 +145,7 @@ test("missing thumbnails remain selectable and a failed switch retains the last 
   await expect(gallery.getByRole("status")).toContainText("Couldn’t load");
   await expect(gallery.getByRole("img")).toHaveJSProperty(
     "src",
-    new URL("/media/interior-2.webp", page.url()).href,
+    new URL("/media/interior-2.jpg", page.url()).href,
   );
   await gallery.getByRole("button", { name: "Retry" }).press("Enter");
   await expect(last).toBeFocused();
@@ -154,7 +154,7 @@ test("missing thumbnails remain selectable and a failed switch retains the last 
 });
 
 test("an unavailable opening photograph can be replaced", async ({ page }) => {
-  await page.route("**/interior-2.webp", (route) => route.abort());
+  await page.route("**/interior-2.jpg", (route) => route.abort());
   const gallery = await visit(page);
   await expect(gallery.getByRole("status")).toContainText("Couldn’t load");
   await expect(
@@ -198,7 +198,7 @@ test.describe("static gallery", () => {
     const gallery = await visit(page);
     await expect(gallery.getByRole("link")).toHaveCount(6);
     for (const item of interiors) {
-      const path = `/media/${item.id}.webp`;
+      const path = `/media/${item.id}.jpg`;
       await expect(
         gallery.getByRole("link", { name: item.title }),
       ).toHaveAttribute("href", path);

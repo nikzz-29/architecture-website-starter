@@ -1,6 +1,12 @@
 # Stage 09C · Not approved · Replacement interiors awaiting visual approval
 
-The user approved 09A at c349ded as the current visual baseline. The 09B atlas is c081429 with chapter anchoring and regressions at ba49577. The user approved 09B and its motion pacing refinement at ac862e4 (documented in a7cc06c). Only 09C is authorized.
+The user approved 09A at c349ded as the current visual baseline. The 09B atlas is c081429 with chapter anchoring and regressions at ba49577. The user approved 09B and its motion pacing refinement at ac862e4 (documented in a7cc06c). The subsequent Facade Studies timing pass is awaiting review. Stage 09C remains unapproved.
+
+## Facade Studies pacing · f2b94ad · awaiting user approval
+
+- R1–R3 · Only the atlas timing changed. Effective desktop travel is 480svh, up from 280svh. The existing damping now uses 0.50s locally. Framing opens through 18%, the information panel settles by 21%, and the main photograph holds full width at 42–49% while the strip and crop move. The panel, crop and strip reframe by 72%, 73% and 76%. The photograph pulls back through 78% and the gallery label opens across 79–97%. An earlier trial started the strip at 44%. Moving it to 41% and softening the pullback reduced peak width changes from 27.5 to 24.6px per sampled frame. All masks, content, controls and native input remain intact.
+- R4 · At 1440×900, 120px wheel steps every 125ms gave 2520 → 4320px of sticky travel, 2.73 → 4.62s sampled inside the pin and 184 → 617ms at ≥98% image width. Largest sampled width step fell from 47.3 to 24.6px and strip movement from 37.4 to 17.4px. At 1920×1080 and 1120×750 travel was 5184px and 3600px. At 390×844 it remained zero. Replayed slow and fast bursts, reversal, interruptions and accelerating deltas. Three rapid manual changes retained Evening light through reversal. All five layer rectangles returned to their starting pixels at scroll Y 7020. A 22px advance and 10px reversal held their exact positions.
+- R5 · Local evidence in `artifacts/qa/facade-tempo/`. Reviewed samples from `before.mp4`, `trial.mp4`, `after.mp4`, `comparison.mp4` (before left, revised right, each reverses after clearing its own pin) and `final{1120,1440,1920,390}.jpg`. See `metrics.log`, `pulse.log`, `final-geometry.log` and `check.log`. Chromium emulation only. Fast 300px steps can still skip intermediate poses. Used saved 09B reference frames because the original video remains unavailable. `pnpm check` passed formatting, lint, types, 10 unit tests, production build and 74 browser tests. No 09D work.
 
 ## Licensed interior replacements · 452a390 and 3ca75ba
 

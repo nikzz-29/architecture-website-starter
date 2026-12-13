@@ -1,3 +1,4 @@
+import { Chapters } from "../sections/Chapters";
 import { Study } from "../features/study/Study";
 import { Explorer } from "../features/explorer/Explorer";
 import { Gallery } from "../features/gallery/Gallery";
@@ -10,6 +11,7 @@ export default function Home() {
   return (
     <>
       <main id="top">
+        <Chapters />
         <Opening>
           <Cover />
           <Introduction />

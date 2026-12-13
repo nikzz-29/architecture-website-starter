@@ -4,7 +4,7 @@ import styles from "./Closing.module.css";
 
 export function Garden() {
   return (
-    <figure className={styles.garden}>
+    <figure id="garden" className={styles.garden}>
       <Image
         fill
         unoptimized

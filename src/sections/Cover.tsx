@@ -1,4 +1,5 @@
-import { FullImageButton } from "./FullImageButton";
+import { residences } from "../features/explorer/selection";
+import { interiors } from "../features/gallery/interiors";
 import Image from "next/image";
 import styles from "./Cover.module.css";
 
@@ -20,56 +21,28 @@ export function Cover() {
           <div aria-hidden="true" className={styles.facade} />
         </div>
       </div>
-      <nav className={styles.bar} aria-label="Cover">
-        <div className={styles.identity}>
-          <svg
-            viewBox="0 0 36 32"
-            width="32"
-            height="30"
-            fill="currentColor"
-            aria-hidden="true"
-          >
-            <path d="M1 30V10L15 2v28h-5V10l-4 2.4V30zm17 0V10l14-8v6l-9 5v4l9-5v6l-9 5v7z" />
-          </svg>
-          Forma
+      <div className={styles.caption}>
+        <div>
+          <p>Forma photographic journal</p>
+          <p>Follow the line of the roof, from the street to the front door.</p>
         </div>
-        <span className={styles.subject}>A photographic journal</span>
-        <FullImageButton>
-          Full image
+        <a href="#reading">
+          <Image
+            unoptimized
+            src="/media/house-01.webp"
+            alt=""
+            width={100}
+            height={100}
+          />
           <span>
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 20 20"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.6"
-              aria-hidden="true"
-            >
-              <path d="M8 3H3v5m9-5h5v5M3 12v5h5m9-5v5h-5" />
-            </svg>
+            Start the study
+            <small>
+              {residences.length} facades · {interiors.length} interiors
+            </small>
           </span>
-        </FullImageButton>
-      </nav>
-      <p className={styles.caption}>
-        <span>
-          Deep eaves draw a line of shade across pale stone and glass.
-        </span>
-      </p>
-      <dialog id="photograph" className={styles.viewer} aria-label="Full image">
-        <Image
-          src="/media/cover.webp"
-          alt="Full frontal view of the house framed by mature trees on both sides."
-          fill
-          unoptimized
-          loading="eager"
-        />
-        <form method="dialog">
-          <button className={styles.close}>
-            Close <span aria-hidden="true">×</span>
-          </button>
-        </form>
-      </dialog>
+          <span aria-hidden="true">↓</span>
+        </a>
+      </div>
     </section>
   );
 }

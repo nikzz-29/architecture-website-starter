@@ -66,15 +66,15 @@ html:has(dialog:modal) {
   a[href="#top"]:is(:hover, :focus-visible) svg {
     translate: 0 -4px;
   }
-  a[href="#facades"] {
+  #reading a[href="#facades"] {
     background: linear-gradient(var(--accent), var(--accent)) no-repeat left
       top/0 1px;
     transition: background-size var(--control) var(--settle);
   }
-  a[href="#facades"]:is(:hover, :focus-visible) {
+  #reading a[href="#facades"]:is(:hover, :focus-visible) {
     background-size: 100% 1px;
   }
-  a[href="#facades"]:is(:hover, :focus-visible) svg {
+  #reading a[href="#facades"]:is(:hover, :focus-visible) svg {
     translate: 0 4px;
   }
   dialog[open] {
@@ -107,5 +107,16 @@ html:has(dialog:modal) {
   }
   to {
     transform: none;
+  }
+}
+
+@media (width < 720px) {
+  #facades {
+    padding-top: 66px;
+  }
+  #interiors,
+  #garden,
+  #study {
+    scroll-margin-top: 56px;
   }
 }

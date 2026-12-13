@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import styles from "./Cover.module.css";
+import styles from "./Chapters.module.css";
 
 const command = { commandfor: "photograph", command: "show-modal" };
 

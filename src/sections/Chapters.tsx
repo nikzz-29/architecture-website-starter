@@ -1,0 +1,127 @@
+"use client";
+
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
+import { FullImageButton } from "./FullImageButton";
+import styles from "./Chapters.module.css";
+
+const chapters = [
+  ["top", "Cover"],
+  ["reading", "Approach"],
+  ["facades", "Facades"],
+  ["interiors", "Interiors"],
+  ["garden", "Garden"],
+  ["study", "Pavilion"],
+] as const;
+
+export function Chapters() {
+  const [chapter, setChapter] = useState(0);
+  const [compact, setCompact] = useState(false);
+  const menu = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const targets = chapters.map(([id]) => document.getElementById(id));
+    const cover = document.querySelector("section[aria-labelledby=title]");
+    let pinned = false;
+    function resize() {
+      pinned = !!cover && getComputedStyle(cover).position === "sticky";
+      update();
+    }
+    function update() {
+      let index = 0;
+      targets.forEach((element, i) => {
+        if (
+          element &&
+          element.getBoundingClientRect().top <=
+            innerHeight * (i === 1 && pinned ? 0.9 : 0.34)
+        )
+          index = i;
+      });
+      setChapter(index);
+      setCompact(
+        (targets[1]?.getBoundingClientRect().top ?? 0) < -innerHeight * 0.06,
+      );
+    }
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    motion.addEventListener("change", resize);
+    resize();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", resize);
+    return () => {
+      motion.removeEventListener("change", resize);
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", resize);
+    };
+  }, []);
+  const links = chapters.map(([id, label], i) => (
+    <a
+      key={id}
+      href={"#" + id}
+      aria-current={i === chapter ? "location" : undefined}
+      onClick={() => menu.current?.hidePopover?.()}
+    >
+      {label}
+    </a>
+  ));
+  return (
+    <>
+      <nav aria-label="Chapters" className={styles.bar} data-compact={compact}>
+        <div className={styles.identity}>
+          <svg
+            viewBox="0 0 36 32"
+            width="32"
+            height="30"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M1 30V10L15 2v28h-5V10l-4 2.4V30zm17 0V10l14-8v6l-9 5v4l9-5v6l-9 5v7z" />
+          </svg>
+          Forma
+        </div>
+        <FullImageButton>
+          Full image
+          <span>
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 20 20"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              aria-hidden="true"
+            >
+              <path d="M8 3H3v5m9-5h5v5M3 12v5h5m9-5v5h-5" />
+            </svg>
+          </span>
+        </FullImageButton>
+        <div className={styles.links}>{links}</div>
+        <button
+          className={styles.index}
+          popoverTarget="chapters"
+          aria-label="Chapter index"
+        >
+          {chapters[chapter]?.[1]}
+          <svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true">
+            <path stroke="currentColor" d="M0 4h18M0 10h18" />
+          </svg>
+        </button>
+        <div ref={menu} className={styles.menu} popover="auto" id="chapters">
+          {links}
+        </div>
+      </nav>
+      <dialog id="photograph" className={styles.viewer} aria-label="Full image">
+        <Image
+          src="/media/cover.webp"
+          alt="Full frontal view of the house framed by mature trees on both sides."
+          fill
+          unoptimized
+          loading="eager"
+        />
+        <form method="dialog">
+          <button className={styles.close}>
+            Close <span aria-hidden="true">×</span>
+          </button>
+        </form>
+      </dialog>
+    </>
+  );
+}

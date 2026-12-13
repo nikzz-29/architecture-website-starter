@@ -1,203 +1,374 @@
 .intro {
-  margin: clamp(60px, 8vw, 150px) var(--gutter);
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: var(--gap);
+  color: #20211f;
+  position: relative;
+}
+.spread {
+  position: relative;
+  min-height: max(100svh, 690px);
+  display: flex;
   align-items: center;
+  padding: clamp(96px, 12svh, 150px) var(--gutter) 6svh 56%;
+}
+.primary,
+.intro figure {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 12px;
+}
+.primary {
+  inset: 13% 56% 12% var(--gutter);
 }
 .intro figure {
   margin: 0;
-  grid-column: 1/6;
-  width: 100%;
-  aspect-ratio: 1/1.05;
+  inset: 46% 48% 7% 32%;
+  border: 7px solid #eae7df;
+  border-radius: 17px;
 }
-.intro img {
-  display: block;
-  width: 100%;
-  height: 100%;
+.primary img,
+.intro figure img {
   object-fit: cover;
-  object-position: 50% 74%;
-  border-radius: 14px;
+  object-position: 50% 63%;
 }
-.intro div {
-  grid-column: 7/12;
-}
-.intro h2 {
-  margin: 0;
-  font-size: clamp(40px, 4.4vw, 85px);
-  font-weight: 450;
-  line-height: 1.04;
-  letter-spacing: -0.06em;
-  text-wrap: balance;
-}
-.intro span {
-  color: var(--muted);
-}
-.intro p {
-  max-width: 37ch;
-  margin: 1.8em 0 2.4em;
-  font-size: clamp(17px, 1.42vw, 26px);
-  color: #cccdc8;
+.primary span,
+.intro figcaption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  color: white;
+  font-size: 14px;
+  font-weight: 550;
   letter-spacing: -0.02em;
+  padding: 52px 18px 15px;
+  background: linear-gradient(transparent, #0a0a0af0);
 }
-.intro a {
+.copy {
+  width: 100%;
+  max-width: 860px;
+}
+.copy p {
+  font-size: clamp(14px, 1.08vw, 20px);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 2.4svh;
+}
+.copy p:before {
+  content: "";
+  height: 2px;
+  width: 32px;
+  background: #b24520;
+}
+.copy h2 {
+  margin: 0;
+  font-size: clamp(48px, min(5.8vw, 9.3svh), 120px);
+  line-height: 0.98;
+  font-weight: 480;
+  letter-spacing: -0.07em;
+}
+.copy em {
+  display: block;
+  color: #736f64;
+  font-style: normal;
+}
+.copy dl {
+  margin: 4svh 0 3svh;
+}
+.copy dl div:last-child {
+  border-bottom: 1px solid #27282252;
+}
+.copy dl div {
+  border-top: 1px solid #27282252;
+  display: grid;
+  grid-template-columns: 26% 1fr;
+  padding: clamp(12px, 1.9svh, 32px) 0;
+}
+.copy dt {
+  font-weight: 620;
+  font-size: clamp(14px, 1.07vw, 20px);
+}
+.copy dd {
+  margin: 0;
+  font-size: clamp(15px, min(1.3vw, 2.1svh), 24px);
+  letter-spacing: -0.022em;
+  line-height: 1.38;
+  color: #484942;
+}
+.copy a {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-top: 1px solid var(--hairline);
-  min-height: 60px;
-  color: inherit;
   text-decoration: none;
-  font-weight: 550;
+  color: inherit;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  font-size: clamp(19px, 1.7vw, 32px);
+  width: 100%;
 }
-.intro svg,
-.intro a:hover {
-  color: var(--accent);
+.copy a span {
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  border-radius: 50%;
+  width: clamp(48px, 4vw, 70px);
+  aspect-ratio: 1;
+  font-size: 1.22em;
+  font-weight: 400;
 }
-@media (max-width: 780px) {
-  .intro {
-    display: block;
-    margin-block: 56px 24px;
+.copy a:is(:hover, :focus-visible) span {
+  color: white;
+  background: #20211f;
+}
+.copy a:focus-visible {
+  outline-color: #91381b;
+  outline-offset: 4px;
+}
+@media (max-width: 900px) {
+  .spread {
+    padding: 48svh var(--gutter) 3svh;
+    min-height: 100svh;
+    align-items: start;
+  }
+  .primary {
+    inset: 11% 32% 56% var(--gutter);
   }
   .intro figure {
-    aspect-ratio: 1.12;
-    display: block;
-    margin-bottom: 28px;
+    inset: 17% var(--gutter) 53% 58%;
+    border-width: 5px;
   }
-  .intro img {
-    object-position: 50% 62%;
+  .primary span,
+  .intro figcaption {
+    font-size: 12px;
+    padding: 32px 10px 9px;
   }
-  .intro h2 {
-    font-size: clamp(36px, 9vw, 54px);
+  .copy p {
+    margin: 0 0 1.25svh;
+    font-size: 13px;
   }
-  .intro p {
-    margin: 18px 0 24px;
+  .copy h2 {
+    font-size: clamp(32px, min(10vw, 5.4svh), 60px);
+  }
+  .copy dl {
+    margin: 2svh 0;
+  }
+  .copy dl div {
+    padding: 1svh 0;
+    grid-template-columns: 27% 1fr;
+  }
+  .copy dt,
+  .copy dd {
+    font-size: clamp(13px, 1.74svh, 18px);
+  }
+  .copy a span {
+    width: 44px;
+  }
+}
+@media (max-width: 900px) and (max-height: 679px) {
+  .spread {
+    padding-top: 340px;
+  }
+  .primary {
+    top: 60px;
+    height: 244px;
+  }
+  .intro figure {
+    top: 96px;
+    height: 222px;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) and (animation-range: entry 50%) {
+  .copy a span {
+    transition:
+      background-color var(--control),
+      color var(--control);
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (min-height: 680px) and (max-aspect-ratio: 2/1) and (scripting: enabled) {
+  @supports (animation-timeline: view()) and (animation-range: contain 100%) {
+    .intro {
+      margin-top: calc(var(--travel) - 100svh);
+      pointer-events: none;
+    }
+    .spread {
+      min-height: 0;
+      height: 100svh;
+      animation: hold auto linear backwards;
+    }
+    .primary img {
+      display: none;
+    }
+    .primary {
+      animation: label auto var(--sweep) backwards;
+    }
     .intro figure {
-      view-timeline-name: --portrait;
-      animation: unfold auto var(--settle) backwards;
-      animation-timeline: view();
-      animation-range: entry 0% entry 100%;
+      animation: exchange auto var(--sweep) backwards;
     }
-    .intro img {
-      animation: approach auto var(--settle) backwards;
-      animation-timeline: --portrait;
-      animation-range: entry 0% entry 100%;
+    .intro figure img {
+      animation: approach auto var(--sweep) backwards;
     }
-    .intro h2 {
-      animation: read auto cubic-bezier(0.18, 0.48, 0.26, 1) backwards;
-      animation-timeline: view();
-      animation-range: entry 0% entry 100%;
+    .copy {
+      animation: open auto var(--camera) backwards;
+    }
+    .copy dl div,
+    .copy a {
+      animation: row auto var(--camera) backwards;
+    }
+    .copy a {
+      pointer-events: auto;
+    }
+    .spread,
+    .primary,
+    .intro figure,
+    .intro figure img,
+    .copy,
+    .copy dl div,
+    .copy a {
+      animation-timeline: --opening;
+      animation-range: contain 0% contain 100%;
+    }
+    .intro figcaption {
+      animation: caption auto linear backwards;
+      animation-timeline: --opening;
+      animation-range: contain 42% contain 50%;
+    }
+    .copy {
+      animation-range: contain 64% contain 79%;
+    }
+    .copy dl div:first-child {
+      animation-range: contain 68% contain 83%;
+    }
+    .copy dl div:nth-child(2) {
+      animation-range: contain 73% contain 88%;
+    }
+    .copy dl div:nth-child(3) {
+      animation-range: contain 78% contain 93%;
+    }
+    .copy a {
+      animation-range: contain 85% contain 100%;
+    }
+    @media (max-width: 900px) {
+      .copy {
+        animation-range: contain 63% contain 79%;
+      }
+      .primary {
+        animation-name: mobileLabel;
+      }
+      .intro figure {
+        animation-name: mobileExchange;
+      }
     }
   }
 }
-@keyframes unfold {
+@keyframes hold {
   from {
-    clip-path: inset(0 43% 0 0 round 14px);
+    transform: translateY(calc(-1 * var(--travel)));
   }
   to {
-    clip-path: inset(0 round 14px);
+    transform: none;
+  }
+}
+@keyframes label {
+  0%,
+  32% {
+    inset: 14% 51% 9% var(--gutter);
+    opacity: 0;
+  }
+  50% {
+    inset: 14% 51% 9% var(--gutter);
+    opacity: 1;
+  }
+  100% {
+    inset: 13% 56% 12% var(--gutter);
+    opacity: 1;
+  }
+}
+@keyframes exchange {
+  0%,
+  26% {
+    inset: 14% var(--gutter) 9% 51%;
+    clip-path: inset(0 0 0 100% round 12px);
+  }
+  50% {
+    inset: 14% var(--gutter) 9% 51%;
+    clip-path: inset(0 round 12px);
+  }
+  72%,
+  100% {
+    inset: 46% 48% 7% 32%;
+    clip-path: inset(0 round 12px);
   }
 }
 @keyframes approach {
-  from {
-    transform: scale(1.09) translateY(-3%);
-  }
-}
-@keyframes read {
-  from {
-    clip-path: inset(-8% -5% 28%);
-    transform: translateY(0.38em);
-  }
-  to {
-    clip-path: inset(-8% -5% -8%);
-    transform: none;
-  }
-}
-@media (prefers-reduced-motion: no-preference) and (min-height: 560px) and (min-width: 851px) and (max-aspect-ratio: 2/1) and (scripting: enabled) {
-  @supports (animation-timeline: view()) and (animation-range: contain 100svh) {
-    .intro {
-      min-height: 100svh;
-      margin-block: 0;
-    }
-    .intro figure {
-      height: calc(100svh - var(--inset) * 2);
-      aspect-ratio: auto;
-      animation:
-        register auto linear,
-        replacePhoto auto var(--shutter);
-    }
-    .intro img {
-      animation: focus auto cubic-bezier(0.22, 0.6, 0.28, 1);
-    }
-    .intro h2 {
-      transform-origin: left center;
-      animation: resolveTitle auto var(--settle) backwards;
-      animation-timeline: --opening;
-      animation-range: contain 45svh contain 82svh;
-    }
-    .intro div {
-      animation:
-        register auto linear,
-        editorial auto cubic-bezier(0.22, 0.55, 0.3, 1);
-    }
-    .intro figure,
-    .intro img,
-    .intro div {
-      animation-fill-mode: backwards;
-      animation-timeline: --opening;
-      animation-range: contain 0px contain 100svh;
-    }
-  }
-}
-@keyframes register {
-  from {
-    transform: translateY(-100svh);
-  }
-  to {
-    transform: translateY(0);
-  }
-}
-@keyframes focus {
   0%,
-  65% {
-    transform: translateY(6%) scale(1.14);
+  26% {
+    transform: scale(1.25) translateX(6%);
+  }
+  50% {
+    transform: scale(1.09);
   }
   100% {
     transform: none;
   }
 }
-@keyframes editorial {
+@keyframes mobileLabel {
   0%,
-  45% {
-    translate: 5vw 12svh;
+  32% {
+    inset: 14% 51% 12% var(--gutter);
     opacity: 0;
   }
-  62% {
+  50% {
+    inset: 14% 51% 12% var(--gutter);
     opacity: 1;
   }
-  95%,
+  69%,
   100% {
-    translate: 0 0;
+    inset: 11% 32% 56% var(--gutter);
     opacity: 1;
   }
 }
-@keyframes replacePhoto {
+@keyframes mobileExchange {
   0%,
-  65% {
-    clip-path: inset(calc(100% + var(--gap)) 0 0 round 14px);
+  26% {
+    inset: 14% var(--gutter) 12% 51%;
+    clip-path: inset(0 0 0 100% round 12px);
   }
-  96%,
+  50% {
+    inset: 14% var(--gutter) 12% 51%;
+    clip-path: inset(0 round 12px);
+  }
+  69%,
   100% {
-    clip-path: inset(0 round 14px);
+    inset: 17% var(--gutter) 53% 58%;
+    clip-path: inset(0 round 12px);
+  }
+}
+@keyframes open {
+  from {
+    transform: translateY(3svh);
+    clip-path: inset(-5% -5% 100%);
+  }
+  to {
+    transform: none;
+    clip-path: inset(-5%);
+  }
+}
+@keyframes row {
+  from {
+    transform: translateY(12px);
+    clip-path: inset(0 0 100%);
+  }
+  to {
+    transform: none;
+    clip-path: inset(-10%);
   }
 }
 
-@keyframes resolveTitle {
+@keyframes caption {
   from {
-    transform: translateX(4vw) scale(0.93);
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
   }
 }

@@ -3,38 +3,46 @@ import styles from "./Introduction.module.css";
 
 export function Introduction() {
   return (
-    <section className={styles.intro} aria-labelledby="approach">
-      <figure>
-        <Image
-          unoptimized
-          src="/media/house-01.webp"
-          alt="A pale house with a high timber-lined canopy above the steps."
-          width={736}
-          height={1096}
-        />
-      </figure>
-      <div>
-        <h2 id="approach">
-          The entrance begins <span>at the street.</span>
-        </h2>
-        <p>
-          Wide slabs cross the lawn. At the steps, a thin canopy repeats the
-          line of the roof, bringing it down to the scale of the doorway.
-        </p>
-        <a href="#facades">
-          Explore the facades{" "}
-          <svg
-            aria-hidden="true"
-            width="21"
-            height="21"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.6"
-          >
-            <path d="M12 3v17m-7-7 7 7 7-7" />
-          </svg>
-        </a>
+    <section id="reading" className={styles.intro} aria-labelledby="approach">
+      <div className={styles.spread}>
+        <div className={styles.primary}>
+          <Image unoptimized src="/media/cover.webp" alt="" fill />
+          <span>Cover house</span>
+        </div>
+        <figure>
+          <Image
+            unoptimized
+            src="/media/house-01.webp"
+            alt="A second house with a high canopy above a narrow porch roof and steps across the lawn."
+            fill
+          />
+          <figcaption>Second house</figcaption>
+        </figure>
+        <div className={styles.copy}>
+          <p>Two entrances</p>
+          <h2 id="approach">
+            Shelter starts <em>at the street.</em>
+          </h2>
+          <dl>
+            <div>
+              <dt>Overhang</dt>
+              <dd>On the cover, a deep roof shades the upstairs windows.</dd>
+            </div>
+            <div>
+              <dt>Canopy</dt>
+              <dd>
+                At the second house, a thin canopy echoes the high roofline.
+              </dd>
+            </div>
+            <div>
+              <dt>Approach</dt>
+              <dd>Pale slabs cross both lawns, drawing the eye to the door.</dd>
+            </div>
+          </dl>
+          <a href="#facades">
+            Explore the facades <span aria-hidden="true">↘</span>
+          </a>
+        </div>
       </div>
     </section>
   );

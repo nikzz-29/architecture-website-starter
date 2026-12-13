@@ -23,10 +23,19 @@ export function Chapters() {
     const cover = document.querySelector("section[aria-labelledby=title]");
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let reduced = motion.matches;
+    let openingProgress = 0;
+    let resume: { position: number; progress: number } | undefined;
     let anchor: { element: HTMLElement; top: number } | undefined;
     function changeMotion() {
       reduced = motion.matches;
-      if (anchor) {
+      const reading = targets[1];
+      if (!anchor && reading && pinned && reduced) {
+        const position = openingProgress < 0.5 ? 0 : reading.offsetTop;
+        resume = { position, progress: openingProgress };
+        window.scrollTo(0, position);
+      } else if (!reduced && resume && reading) {
+        window.scrollTo(0, resume.progress * reading.offsetTop);
+      } else if (anchor) {
         const { element, top } = anchor;
         const offset = Math.max(
           top,
@@ -34,6 +43,7 @@ export function Chapters() {
         );
         window.scrollBy(0, element.getBoundingClientRect().top - offset);
       }
+      if (!reduced) resume = undefined;
       resize();
     }
     let pinned = false;
@@ -43,24 +53,35 @@ export function Chapters() {
     }
     function update() {
       if (motion.matches !== reduced) return;
+      if (resume && Math.abs(scrollY - resume.position) >= 1)
+        resume = undefined;
       let index = 0;
       anchor = undefined;
       targets.forEach((element, i) => {
         if (!element) return;
         const top = element.getBoundingClientRect().top;
         if (i >= 2 && top < innerHeight) anchor = { element, top };
-        if (top <= innerHeight * (i === 1 && pinned ? 0.9 : 0.34)) index = i;
+        if (i === 1 && pinned) {
+          openingProgress = scrollY / (top + scrollY);
+          if (openingProgress >= 0.5) index = i;
+        } else if (top <= innerHeight * 0.34) index = i;
       });
       setChapter(index);
       setCompact(
         (targets[1]?.getBoundingClientRect().top ?? 0) < -innerHeight * 0.06,
       );
     }
+    const layout = new ResizeObserver(() => {
+      if (reduced !== motion.matches) changeMotion();
+    });
+    if (cover?.parentElement) layout.observe(cover.parentElement);
+    if (targets[2]) layout.observe(targets[2]);
     motion.addEventListener("change", changeMotion);
     resize();
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", resize);
     return () => {
+      layout.disconnect();
       motion.removeEventListener("change", changeMotion);
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", resize);

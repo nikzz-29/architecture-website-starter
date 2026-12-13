@@ -4,7 +4,7 @@ import styles from "./Introduction.module.css";
 export function Introduction() {
   return (
     <section id="reading" className={styles.intro} aria-labelledby="approach">
-      <div className={styles.spread}>
+      <div className={styles.spread} data-pin-lock="">
         <div className={styles.primary}>
           <Image unoptimized src="/media/cover.webp" alt="" fill />
           <span>Cover house</span>

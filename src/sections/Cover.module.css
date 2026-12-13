@@ -69,8 +69,8 @@
 }
 .opening {
   background: #eae7df;
-  --travel: 170svh;
-  --sweep: cubic-bezier(0.5, 0.04, 0.32, 1);
+  --travel: 440svh;
+  --sweep: cubic-bezier(0.37, 0.15, 0.54, 1);
 }
 .caption {
   position: relative;
@@ -321,7 +321,7 @@
     }
     @media (max-width: 900px) {
       .opening {
-        --travel: 150svh;
+        --travel: 400svh;
       }
       .cover {
         animation-name: mobileFrame;
@@ -363,7 +363,7 @@
     opacity: 1;
     transform: none;
   }
-  18%,
+  23%,
   100% {
     opacity: 0;
     transform: translateY(45%);
@@ -372,7 +372,7 @@
 }
 @keyframes frame {
   0%,
-  16% {
+  14% {
     clip-path: inset(0 round 0);
   }
   50% {
@@ -398,13 +398,13 @@
 }
 @keyframes mobileFrame {
   0%,
-  16% {
+  14% {
     clip-path: inset(0 round 0);
   }
   50% {
     clip-path: inset(14% 51% 12% var(--gutter) round 10px);
   }
-  69%,
+  70%,
   100% {
     clip-path: inset(11% 32% 56% var(--gutter) round 10px);
   }
@@ -419,7 +419,7 @@
   50% {
     transform: translateX(-23%) scale(1.1);
   }
-  69%,
+  70%,
   100% {
     transform: translate(-14%, -22%) scale(0.49);
   }

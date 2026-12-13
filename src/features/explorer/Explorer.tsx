@@ -1,5 +1,6 @@
 "use client";
 
+import { usePinProgress } from "../../components/usePinProgress";
 import { usePhotoMotion } from "../../components/usePhotoMotion";
 import { openPhoto } from "../../components/openPhoto";
 import Image from "next/image";
@@ -61,12 +62,14 @@ function Details({ house }: { house: Residence }) {
 export function Explorer() {
   const [state, dispatch] = useReducer(select, initialSelection);
   const { current, pending, failed, missing } = state;
+  const atlas = usePinProgress<HTMLElement>(0.48);
   const photograph = useRef<HTMLDivElement>(null);
   usePhotoMotion(photograph, current.id, "lens");
   const dialog = useRef<HTMLDialogElement>(null);
   return (
     <section
       className={styles.explorer}
+      ref={atlas}
       id="facades"
       tabIndex={-1}
       aria-labelledby="collection"

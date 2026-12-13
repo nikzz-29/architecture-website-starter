@@ -208,11 +208,11 @@
       animation: approach auto var(--sweep) backwards;
     }
     .copy {
-      animation: open auto var(--camera) backwards;
+      animation: open auto cubic-bezier(0.27, 0.2, 0.39, 1) backwards;
     }
     .copy dl div,
     .copy a {
-      animation: row auto var(--camera) backwards;
+      animation: row auto cubic-bezier(0.27, 0.2, 0.39, 1) backwards;
     }
     .copy a {
       pointer-events: auto;
@@ -227,29 +227,30 @@
       animation-timeline: --opening;
       animation-range: contain 0% contain 100%;
     }
+
     .intro figcaption {
       animation: caption auto linear backwards;
       animation-timeline: --opening;
-      animation-range: contain 42% contain 50%;
+      animation-range: contain 38% contain 50%;
     }
     .copy {
-      animation-range: contain 64% contain 79%;
+      animation-range: contain 65% contain 80%;
     }
     .copy dl div:first-child {
-      animation-range: contain 68% contain 83%;
+      animation-range: contain 69% contain 81%;
     }
     .copy dl div:nth-child(2) {
-      animation-range: contain 73% contain 88%;
+      animation-range: contain 73% contain 85%;
     }
     .copy dl div:nth-child(3) {
-      animation-range: contain 78% contain 93%;
+      animation-range: contain 77% contain 89%;
     }
     .copy a {
-      animation-range: contain 85% contain 100%;
+      animation-range: contain 82% contain 95%;
     }
     @media (max-width: 900px) {
       .copy {
-        animation-range: contain 63% contain 79%;
+        animation-range: contain 68% contain 80%;
       }
       .primary {
         animation-name: mobileLabel;
@@ -285,7 +286,7 @@
 }
 @keyframes exchange {
   0%,
-  26% {
+  21% {
     inset: 14% var(--gutter) 9% 51%;
     clip-path: inset(0 0 0 100% round 12px);
   }
@@ -301,7 +302,7 @@
 }
 @keyframes approach {
   0%,
-  26% {
+  21% {
     transform: scale(1.25) translateX(6%);
   }
   50% {
@@ -321,7 +322,7 @@
     inset: 14% 51% 12% var(--gutter);
     opacity: 1;
   }
-  69%,
+  70%,
   100% {
     inset: 11% 32% 56% var(--gutter);
     opacity: 1;
@@ -329,7 +330,7 @@
 }
 @keyframes mobileExchange {
   0%,
-  26% {
+  21% {
     inset: 14% var(--gutter) 12% 51%;
     clip-path: inset(0 0 0 100% round 12px);
   }
@@ -337,7 +338,7 @@
     inset: 14% var(--gutter) 12% 51%;
     clip-path: inset(0 round 12px);
   }
-  69%,
+  70%,
   100% {
     inset: 17% var(--gutter) 53% 58%;
     clip-path: inset(0 round 12px);

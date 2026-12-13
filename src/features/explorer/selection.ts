@@ -3,6 +3,18 @@ import { createSelection } from "../../lib/selection";
 export const residences = [
   {
     id: "house-08",
+    studies: [
+      [
+        "Screen",
+        "43% 24%",
+        "Vertical fins break up the band of wood between the upper windows.",
+      ],
+      [
+        "Porch",
+        "20% 65%",
+        "The porch ceiling casts a deep shadow over the glazed doors.",
+      ],
+    ],
     position: "50% 50%",
     name: "Timber canopy",
     detail: "Deep porch",
@@ -12,6 +24,18 @@ export const residences = [
   },
   {
     id: "house-07",
+    studies: [
+      [
+        "Bay",
+        "92% 34%",
+        "The deep surround catches sunlight along its inner edge.",
+      ],
+      [
+        "Entry",
+        "23% 68%",
+        "A shaft of sunlight falls across the recessed timber door.",
+      ],
+    ],
     position: "50% 14%",
     name: "Brick corner",
     detail: "Projecting bay",
@@ -21,6 +45,18 @@ export const residences = [
   },
   {
     id: "house-02",
+    studies: [
+      [
+        "Pier",
+        "30% 37%",
+        "Thin courses of stone catch the light beside a dark wall lamp.",
+      ],
+      [
+        "Garden",
+        "18% 83%",
+        "Rounded shrubs repeat along the base of the straight wall.",
+      ],
+    ],
     position: "50% 40%",
     name: "Stone spine",
     detail: "Recessed doorway",
@@ -30,6 +66,18 @@ export const residences = [
   },
   {
     id: "house-03",
+    studies: [
+      [
+        "Eaves",
+        "85% 19%",
+        "Warm light fills the narrow gap between two roof planes.",
+      ],
+      [
+        "Balcony",
+        "36% 48%",
+        "The window frames remain visible through the glass railing.",
+      ],
+    ],
     position: "50% 50%",
     name: "Evening light",
     detail: "Glazed balcony",

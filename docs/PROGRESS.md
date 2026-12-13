@@ -1,14 +1,32 @@
-# Stage 09B · Awaiting user visual approval
+# Stage 09C · Awaiting user visual approval
 
-The user approved 09A at c349ded as the current visual baseline. The 09B atlas is c081429 with chapter anchoring and regressions at ba49577. Next decision is user review. No work on 09C.
+The user approved 09A at c349ded as the current visual baseline. The 09B atlas is c081429 with chapter anchoring and regressions at ba49577. The user approved 09B and its motion pacing refinement at ac862e4 (documented in a7cc06c). Only 09C is authorized.
 
-## Motion pacing revision · ac862e4 · awaiting user review
+## Interior sequence and landscape · 0c1c8ab
+
+Prior chapters and the pavilion are unchanged. Stage 09D is proposed only after approval.
+
+- Reference · The original recording remains unavailable. Used the committed design and reference notes and inspected saved frames at 10.5, 22, 23, 23.8 and 24.5 seconds, both Stage 08 review sheets and the local photos. The courtyard expands over the reference index and the interior keeps its caption low. Adapted those relationships and the wide landscape reset to independent photographs. No new associations or property data.
+- R1 · PASS locally. All six selections retain their own framing, caption, observed detail and full view. The persistent thumbnail controls also work outside the ribbon. Reviewed `rooms.jpg`, `roomsPhone.jpg`, `shortNew0.jpg` and `pointer.log`. Corrected a collapsed ribbon image and a blank panel during switching.
+- R2 · PASS locally. Desktop expansion through 24%, ribbon reveal from 21%, horizontal travel from 31–65%, selection and inset return through 88%, then the right edge opens into the garden. CSS subtracts the rendered track width from its container width, including both gutters. Confirmed alignment after resizing. Native scroll never changes the selected interior. Reused the 0.48s response for both chapters. Narrow screens use shorter vertical pins. Short, reduced-motion and unsupported views stay in flow.
+- R3 · PASS locally. The entrance expands across the gallery seam, pulls back from the path and reframes the whole facade against graphite. The main note opens over 8–36%, planting study over 32–69%. Corrected incomplete opening text and a mobile crop that repeated the entire photograph.
+- R4 · PASS locally. In `artifacts/qa/09C/`, reviewed 0/25/50/75/100% at `beats1440.jpg`, `beats1920.jpg`, `beats390.jpg` and sampled motion from `trial.mp4`, `wide.mp4`, `phone.mp4`. Replayed 120px wheel steps every 125ms forward and back, fast reversal, interrupted bursts, smaller accelerating deltas, slow movement, rapid selection and viewer dismissal. Widening the ribbon interval reduced the maximum forward step from 41.3 to 29.6 CSS px. No reversed steps during steady input. See `measurements.log`. At these dimensions the recordings reflect the final motion. A later short-landscape adjustment exposes the associated note at 720×390.
+- Final `pnpm check` passed formatting, lint, types, 10 unit tests, production build and 72 browser tests including error recovery, keyboard focus, touch emulation and GPU fallback (`final.log`). New alignment tests initially sampled the earlier tuning positions. Corrected the sampled endpoints to 31/65% and kept the equality check. No existing assertions changed.
+- Limits · Chromium emulation only. Longest sampled animation-frame interval within either pin was 17ms on these recorded passes. After garden release, the first forward pass into the pavilion included a 316ms desktop gap and a 267ms mobile gap. Cause unconfirmed. No physical GPU, trackpad or handset validation. Earlier rapid End → Home timing remains open.
+
+| Viewport    | Interior travel | Garden travel |
+| ----------- | --------------: | ------------: |
+| 1440 × 900  |          3060px |        1980px |
+| 1920 × 1080 |          3672px |        2376px |
+| 390 × 844   |          1182px |        1097px |
+
+## Motion pacing revision · ac862e4 · approved
 
 - R1–R2 · Measured sticky travel as container height minus stage height. At 1440×900 the shared opening formerly had 1,530px total. It now has 3,960px, divided at the paired photographs into 220svh each for Hero and Editorial. The atlas has 2,520px (280svh), up from 1,485px. At 390×844 the opening grew from 1,266px to 3,376px (200svh each). The narrow atlas remains in normal flow.
 - R3 · Native CSS view timelines had no scrub. A 0.75s trial left a long tail and a backward frame. Use a single exponential offset on visual layers with 0.48s to decay by 99%, capped at 19% of viewport height and tapered at both boundaries. Release below 1px and bypass jumps over 30vh. The sticky lock stays tied to actual scroll. No GSAP, wheel interception or snapping. Unsupported interpolation leaves CSS in control.
 - R4–R5 · Opening framing starts at 14%, second image at 21%, comparison at 50%, inset by 72%. Copy opens at 65% (68% narrow), rows stagger from 69–89%, link from 82–95%. Atlas overview, spread, full frame, comparison and gallery handoff land at 0/20/46/75/100%. Photography eases through the midpoint while text settles earlier. Selection remains independent. Corrected chapter tracking and position restoration after reduced-motion changes, including coalesced events that initially failed the gallery regression.
 - R6 · Local Chromium evidence in `artifacts/qa/pacing/`. Reviewed samples from `before.mp4` → `desktop.mp4` and `beforeMobile.mp4` → `mobile.mp4`. At 120px per 125ms the largest sampled desktop secondary-image step fell from 187 to 18px and atlas width step from 381 to 46px. Time from first row fully revealed to pin release grew from 250 to 733ms desktop and 250 to 600ms mobile (`measurements.log`). Also exercised slow, fast, interrupted and accelerating wheel bursts. Five atlas widths matched on reversal across release (`sweeps.log`). See `pulse5.log` and `final-resize.log`.
-- Final `pnpm check` passed formatting, lint, types, 10 unit tests, production build and 68 browser tests including keyboard, gallery, pointer displacement, renderer lifecycle and fallback (`final.log`). Focused motion and renderer repeats passed 24/24 (`rerun.log`). Mobile and trackpad-like inputs were emulated. No physical device or hardware GPU performance claim. Compared against saved reference frames, as the original recording remains unavailable. The earlier rapid End → Home timing limitation remains open. Await approval before 09C.
+- Final `pnpm check` passed formatting, lint, types, 10 unit tests, production build and 68 browser tests including keyboard, gallery, pointer displacement, renderer lifecycle and fallback (`final.log`). Focused motion and renderer repeats passed 24/24 (`rerun.log`). Mobile and trackpad-like inputs were emulated. No physical device or hardware GPU performance claim. Compared against saved reference frames, as the original recording remains unavailable. The earlier rapid End → Home timing limitation remains open.
 
 ## Earlier 09B evidence
 

@@ -17,6 +17,7 @@
     "test:e2e": "playwright test",
     "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm test:e2e",
     "media:hero": "node scripts/prepare-hero.mjs",
+    "media:landscape": "node scripts/prepare-photos.mjs landscape",
     "media:exteriors": "node scripts/prepare-photos.mjs exteriors",
     "media:interiors": "node scripts/prepare-photos.mjs interiors"
   },

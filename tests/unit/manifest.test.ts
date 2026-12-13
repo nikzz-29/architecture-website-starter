@@ -11,7 +11,7 @@ test("image crops have consistent source geometry and exclude saved pages", () =
   expect(new Set(images.map((image) => image.file)).size).toBe(images.length);
   for (const image of images) {
     expect(image.file).toMatch(
-      /^(exteriors|interiors|plans)\/[\w-]+\.(jpg|png)$/,
+      /^(exteriors|interiors|landscape|plans)\/[\w-]+\.(jpg|png)$/,
     );
     expect(image.ratio).toBeCloseTo(image.width / image.height, 4);
     expect(image.crop.trim()).not.toBe("");

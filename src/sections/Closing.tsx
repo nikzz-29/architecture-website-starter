@@ -19,6 +19,10 @@ export function Closing() {
           Interior photography by Lotus Design N Print, Franco Debartolo and
           Peter Muniz via Unsplash.
         </p>
+        <p>
+          Landscape photography by Amar Preciado and Max Vakhtbovych via Pexels,
+          and Nhi Ly via Unsplash.
+        </p>
       </div>
       <a href="#top" className={styles.back}>
         Back to top <Arrow />

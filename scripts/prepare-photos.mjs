@@ -5,8 +5,12 @@ import sharp from "sharp";
 import manifest from "../docs/assets-manifest.json" with { type: "json" };
 
 const collection = process.argv[2];
-if (collection !== "interiors" && collection !== "exteriors") {
-  throw new Error("Choose interiors or exteriors.");
+if (
+  collection !== "interiors" &&
+  collection !== "exteriors" &&
+  collection !== "landscape"
+) {
+  throw new Error("Choose interiors, exteriors or landscape.");
 }
 
 await mkdir("public/media", { recursive: true });
@@ -18,6 +22,32 @@ for (const image of manifest.images) {
   const { width, height } = await source.metadata();
   if (width !== image.width || height !== image.height)
     throw new Error(`Unexpected dimensions for ${image.file}`);
+  if (collection === "landscape") {
+    const hash = createHash("sha256")
+      .update(await readFile(input))
+      .digest("hex");
+    if (hash !== image.sourceSha256 || !image.runtime.endsWith(".jpg"))
+      throw new Error(`Invalid landscape source ${image.file}`);
+    const output = `public${image.runtime}`;
+    await mkdir(dirname(output), { recursive: true });
+    await copyFile(input, output);
+    for (const width of [1440, 2560]) {
+      await source
+        .clone()
+        .resize({ width, withoutEnlargement: true })
+        .jpeg({ quality: 94, chromaSubsampling: "4:4:4", mozjpeg: true })
+        .toFile(output.replace(".jpg", `-${width}.jpg`));
+    }
+    if (image.file === "landscape/canopy.jpg") {
+      await source
+        .clone()
+        .extract({ left: 1950, top: 2940, width: 2520, height: 840 })
+        .resize({ width: 1440, withoutEnlargement: true })
+        .jpeg({ quality: 94, chromaSubsampling: "4:4:4", mozjpeg: true })
+        .toFile("public/media/landscape/deck.jpg");
+    }
+    continue;
+  }
   if (collection === "interiors") {
     if (
       image.extract ||

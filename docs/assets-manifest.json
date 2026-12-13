@@ -1,10 +1,10 @@
 {
   "root": "assets/originals",
-  "source": "Owner-supplied exteriors and plans. Only hero.png is approved as AI-expanded. The six current interiors are separately licensed Unsplash photographs.",
+  "source": "Owner-supplied exteriors and plans. Only hero.png is approved as AI-expanded. The interiors and landscape studies have separate source licenses.",
   "credit": null,
   "originalSourceUrl": null,
   "pinUrl": null,
-  "permission": "Owner attestation applies only to eligible supplied items. Interior photographs use the individual license and credit records below. Archive resources excluded.",
+  "permission": "Owner attestation applies only to eligible supplied items. Interior and landscape photographs use the individual license and credit records below. Archive resources excluded.",
   "heroSha256": "6c913561047c5d3886d32bae6c315085ff6f114af32265beeaa06db4efa68e61",
   "images": [
     {
@@ -253,6 +253,54 @@
       "crop": "Contain full page with margins and attribution",
       "permissionRow": "plans/",
       "runtime": null
+    },
+    {
+      "file": "landscape/canopy.jpg",
+      "width": 6000,
+      "height": 4000,
+      "ratio": 1.5,
+      "subject": "Glazed forest house and timber deck",
+      "crop": "Keep the deck and the full height of the glazed volume in the composition.",
+      "permissionRow": "Pexels License",
+      "runtime": "/media/landscape/canopy.jpg",
+      "originalSourceUrl": "https://www.pexels.com/photo/modern-glass-treehouse-in-lush-forest-setting-35072704/",
+      "downloadUrl": "https://images.pexels.com/photos/35072704/pexels-photo-35072704.jpeg",
+      "credit": "Amar Preciado",
+      "camera": "Canon EOS R6m2",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "sourceSha256": "5f2d7aeb26e657b70d167942d55e260509ee84ba67b8362fb1a1c68c143be1c6"
+    },
+    {
+      "file": "landscape/steps.jpg",
+      "width": 7360,
+      "height": 4912,
+      "ratio": 1.4984,
+      "subject": "Pale stair against a planted bank",
+      "crop": "Keep both the stair edge and the planted bank.",
+      "permissionRow": "Pexels License",
+      "runtime": "/media/landscape/steps.jpg",
+      "originalSourceUrl": "https://www.pexels.com/photo/green-shrubs-and-trees-near-gray-steps-of-building-7045706/",
+      "downloadUrl": "https://images.pexels.com/photos/7045706/pexels-photo-7045706.jpeg",
+      "credit": "Max Vakhtbovych",
+      "camera": "Nikon D800",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "sourceSha256": "d3457b21aa6a4bada8cbb8af31b1f1b75fe4a6008fe44a44cfd7a95ac07d0522"
+    },
+    {
+      "file": "landscape/roof.jpg",
+      "width": 5472,
+      "height": 3648,
+      "ratio": 1.5,
+      "subject": "Glazed cabin against the forest edge",
+      "crop": "Retain the roof diagonal and glazing against the trees.",
+      "permissionRow": "Unsplash License",
+      "runtime": "/media/landscape/roof.jpg",
+      "originalSourceUrl": "https://unsplash.com/photos/modern-cabin-with-large-windows-surrounded-by-trees-y6Dcrae8FNs",
+      "downloadUrl": "https://images.unsplash.com/photo-1775547081703-1472317fe554",
+      "credit": "Nhi Ly",
+      "camera": "Fujifilm X-E5",
+      "licenseUrl": "https://unsplash.com/license",
+      "sourceSha256": "3b49cd80385efae6ccae45811a48ef72785fae199e5a39ae5e20eab006332622"
     }
   ],
   "archives": [

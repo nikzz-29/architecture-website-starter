@@ -17,8 +17,11 @@ async function pose(section: Locator, progress: number) {
       travel,
       top: stage.getBoundingClientRect().top,
       width: photo.getBoundingClientRect().width,
-      mask: getComputedStyle(stage.querySelector("aside,figure") ?? stage)
-        .clipPath,
+      mask: getComputedStyle(
+        stage.querySelector("[data-landscape=roof]") ??
+          stage.querySelector("aside,figure") ??
+          stage,
+      ).clipPath,
     };
   }, progress);
 }
@@ -59,22 +62,29 @@ test("the interior ribbon reaches both edges after resizing and leaves selection
   }
 });
 
-test("garden reframes the entrance reversibly and drops its pin under reduced motion", async ({
+test("landscape reframes all three photographs reversibly and drops its pin under reduced motion", async ({
   page,
 }) => {
   await page.goto("/#garden");
   await page.evaluate(() => document.fonts.ready);
   const garden = page.locator("#garden");
   const start = await pose(garden, 0);
-  expect(start.travel).toBeGreaterThan(900);
-  const mid = await pose(garden, 0.5);
-  expect(Math.abs(mid.top)).toBeLessThan(1);
-  const end = await pose(garden, 1);
-  expect(end.width).toBeLessThan(start.width);
-  expect(end.mask).not.toBe(start.mask);
-  expect(await pose(garden, 0.5)).toEqual(mid);
+  if ((page.viewportSize()?.width ?? 0) > 900) {
+    expect(start.travel).toBeGreaterThanOrEqual(
+      (page.viewportSize()?.height ?? 0) * 3.8 - 1,
+    );
+    const mid = await pose(garden, 0.5);
+    expect(Math.abs(mid.top)).toBeLessThan(1);
+    const end = await pose(garden, 1);
+    expect(end.width).toBeLessThan(start.width);
+    expect(end.mask).not.toBe(start.mask);
+    expect(await pose(garden, 0.5)).toEqual(mid);
+  } else {
+    expect(start.travel).toBe(0);
+  }
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(garden.locator("figure")).toBeInViewport();
+  await expect(garden.locator("[data-landscape=canopy]")).toBeInViewport();
+  await expect(garden.locator("figure")).toHaveCount(3);
   expect((await pose(garden, 0)).travel).toBe(0);
   expect(
     await garden.evaluate((e) => e.getAnimations({ subtree: true }).length),

@@ -2,6 +2,13 @@
 
 The user approved 09A at c349ded as the current visual baseline. The 09B atlas is c081429 with chapter anchoring and regressions at ba49577. The user approved 09B and its motion pacing refinement at ac862e4 (documented in a7cc06c). Only 09C is authorized.
 
+## Source recovery · 340df16 · blocked pending user review
+
+- Recovered six Pinterest CDN download URLs from the JPEGs’ macOS metadata. Recorded these, the corresponding Pinterest originals, dimensions and SHA-256 digests in the manifest. The CDN originals matched visually and by asset identifier. This establishes image identity only. The original publishers and pin pages used for download remain unconfirmed.
+- No verified 2560px-wide source. Pinterest originals for files 1–6 respectively were 1024×1536 PNG, 736×1104 JPEG, 564×846 JPEG, 1145×1374 PNG, 800×1200 JPEG and 736×736 JPEG. Only 1 and 4 were larger. Reverse searches and publisher checks found other uploads including a soft 1000×1500 kitchen for 3 and a differently cropped [1800×942 image](https://archatrina.net/wp-content/uploads/2026/06/gallery5_5_11zon.webp) for 6. A 2560px living room showed different stairs and furnishings. Google reverse search was challenged. Search coverage is incomplete.
+- The interiors permission row covers eligible user-supplied board photos. No independent coverage for alternate downloads was established. No replacements adopted. All six still need higher-resolution authorized sources. No design, motion or 09D changes.
+- Evidence in `artifacts/qa/09C-recovery/`: `pairs.png` compares supplied files with same-ID originals, `review.png` shows alternate leads, `detail.png` shows native crops. After `pnpm media:interiors` all 24 pre-existing runtime file hashes matched. Six Chromium 1920×1080 DPR 2 captures at the isolated 1.12× entry scale matched the previous PNG hashes exactly (`live/`, `verified.log`, `runtime.png`). Existing softness remains. Formatting, types, 10 unit tests and two targeted Playwright media tests passed.
+
 ## Interior image quality · 3485de7
 
 - R1 and R3 · Diagnosed the six JPEGs and browser resources in [the source audit](INTERIOR_QUALITY.md). The previous quality-91 WebPs retained dimensions but introduced another lossy encode. Full-width crops magnify originals only 564–800px wide. All six need larger authorized copies for native desktop detail. The largest shortfall is `interior-3.jpg` at 564×846.

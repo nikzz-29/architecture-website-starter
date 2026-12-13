@@ -1,4 +1,6 @@
-# 09C · Interior source audit
+# 09C · Archived board photography audit
+
+This audit predates the licensed replacements. See [current progress](PROGRESS.md) and [the media manifest](assets-manifest.json) for the active collection.
 
 Stage 09C remains unapproved. No change to layout, photo positions, filters, control behavior, pin travel or motion timings.
 

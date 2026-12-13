@@ -62,7 +62,7 @@ function Details({ house }: { house: Residence }) {
 export function Explorer() {
   const [state, dispatch] = useReducer(select, initialSelection);
   const { current, pending, failed, missing } = state;
-  const atlas = usePinProgress<HTMLElement>(0.48);
+  const atlas = usePinProgress<HTMLElement>(0.5);
   const photograph = useRef<HTMLDivElement>(null);
   usePhotoMotion(photograph, current.id, "lens");
   const dialog = useRef<HTMLDialogElement>(null);

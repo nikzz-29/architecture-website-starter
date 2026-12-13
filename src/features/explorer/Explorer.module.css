@@ -571,7 +571,7 @@
 @media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (min-width: 1101px) and (min-height: 740px) and (max-aspect-ratio: 21/10) {
   @supports (animation-timeline: view()) and (animation-range: contain 100%) {
     .explorer {
-      height: 380svh;
+      height: 580svh;
       view-timeline-name: --atlas;
     }
     .stage {
@@ -613,7 +613,7 @@
     .detail:not(:hover, :focus-within) .notes p {
       animation: readDetail auto var(--settle) backwards;
       animation-timeline: --atlas;
-      animation-range: entry 60% entry 97%;
+      animation-range: entry 49% entry 98%;
     }
     .detail {
       animation-name: slide;
@@ -634,7 +634,7 @@
       font-size: clamp(16px, 1.4vw, 25px);
       animation: reveal auto var(--settle) backwards;
       animation-timeline: --atlas;
-      animation-range: contain 80% contain 98%;
+      animation-range: contain 79% contain 97%;
     }
     .next:before {
       position: absolute;
@@ -660,7 +660,7 @@
     .next {
       animation-duration: auto;
       animation-fill-mode: both;
-      animation-timing-function: cubic-bezier(0.36, 0.15, 0.55, 1);
+      animation-timing-function: cubic-bezier(0.34, 0.12, 0.62, 1);
       animation-timeline: --atlas;
       animation-range: contain 0% contain 100%;
     }
@@ -670,14 +670,16 @@
   0% {
     inset: 12% 36% 35% var(--g);
   }
-  20% {
+  18% {
     inset: 10% 29% 27% var(--g);
   }
-  46% {
+  42%,
+  49% {
+    animation-timing-function: cubic-bezier(0.31, 0.13, 0.64, 0.96);
     inset: 0;
     border-radius: 0;
   }
-  75% {
+  78% {
     inset: 12% 40% 7% var(--g);
   }
   100% {
@@ -686,13 +688,13 @@
 }
 @keyframes mast {
   0%,
-  12%,
-  74%,
+  10%,
+  76%,
   100% {
     background: transparent;
   }
-  21%,
-  67% {
+  20%,
+  65% {
     background: #121313ed;
   }
 }
@@ -702,13 +704,13 @@
     background: #151615;
     padding: 0;
   }
-  20%,
-  46% {
+  21%,
+  48% {
     inset: 14% var(--g) auto 64%;
     padding: 1.3vw;
     background: #131414ed;
   }
-  75% {
+  72% {
     inset: 12% var(--g) auto 63%;
     background: #151615;
     padding: 0;
@@ -726,10 +728,10 @@
   20% {
     inset: 46% var(--g) 27% 60%;
   }
-  46% {
+  45% {
     inset: 47% var(--g) 27% 62%;
   }
-  75% {
+  73% {
     inset: 39% var(--g) 36% 54%;
   }
   100% {
@@ -740,13 +742,13 @@
   0% {
     inset: 68% var(--g) 9%;
   }
-  20% {
+  18% {
     inset: 75% var(--g) 9%;
   }
-  46% {
+  41% {
     inset: 76% 18% 9% var(--g);
   }
-  75% {
+  76% {
     inset: 67% var(--g) 9% 37%;
   }
   100% {
@@ -755,17 +757,17 @@
 }
 @keyframes door {
   0%,
-  20% {
+  18% {
     inset: 93% var(--g) 1% 70%;
     padding: 0 1vw;
   }
-  46% {
+  47% {
     inset: 93% var(--g) 1% 60%;
     background: #141414f0;
     padding: 0 1vw;
     border-radius: 10px;
   }
-  75% {
+  77% {
     inset: 93% var(--g) 1% 44%;
     font-size: clamp(18px, 1.6vw, 32px);
   }

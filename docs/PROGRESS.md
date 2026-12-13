@@ -1,6 +1,13 @@
-# Stage 09C · Awaiting user visual approval
+# Stage 09C · Not approved · Image quality revision awaiting review
 
 The user approved 09A at c349ded as the current visual baseline. The 09B atlas is c081429 with chapter anchoring and regressions at ba49577. The user approved 09B and its motion pacing refinement at ac862e4 (documented in a7cc06c). Only 09C is authorized.
+
+## Interior image quality · 3485de7
+
+- R1 and R3 · Diagnosed the six JPEGs and browser resources in [the source audit](INTERIOR_QUALITY.md). The previous quality-91 WebPs retained dimensions but introduced another lossy encode. Full-width crops magnify originals only 564–800px wide. All six need larger authorized copies for native desktop detail. The largest shortfall is `interior-3.jpg` at 564×846.
+- R2 · Corrected the pipeline within the source limit. Run `pnpm media:interiors` to copy original bytes and generate separate 1× and 2× control thumbnails. No preview fallback in the ribbon, no upscaling or sharpening. Earlier preparation, decoded selection and one primary URL across the atlas link, masks, crop, ribbon, viewer and direct links. Full-bleed sharpness remains limited by the originals.
+- R4 and R5 · Layout and scroll timings preserved. Reviewed six interiors at 1440×900 and 1920×1080 with DPR 1 and 2, native-pixel details, viewer opening and settled states, isolated 1.12× entry scale and 390×844 touch emulation. See `artifacts/qa/09C-quality/comparison.html`, `mobile.png`, `geometry.log`, `zoom.log` and `finalperf.log`. Forward and reverse ribbon travel matched at 611.91px. Local Chromium only.
+- `pnpm check` passed formatting, lint, types, 10 unit tests, production build and 74 browser tests (`check.log`). Updated JPEG URL expectations and failure mocks. New high-density tests verify all six HTTP bodies against originals and reject old primary WebP requests. The initial thumbnail locator assumed a relative src, corrected for Chromium's absolute URL. User review required. No work on 09D.
 
 ## Interior sequence and landscape · 0c1c8ab
 

@@ -1,0 +1,309 @@
+.garden {
+  position: relative;
+}
+.stage {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  min-height: max(590px, 100svh);
+  padding: var(--gutter);
+  color: var(--paper);
+}
+.view {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: -1;
+}
+.view img {
+  object-fit: cover;
+  object-position: 50% 100%;
+  transform-origin: 50% 90%;
+}
+.view::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 66% 83% at bottom left,
+    #080a0af5,
+    #080a0aa8 45%,
+    transparent 84%
+  );
+}
+.text {
+  width: 50%;
+  margin-bottom: 2vh;
+}
+.text h2 {
+  margin: 0;
+  font-size: min(8vw, 13svh);
+  line-height: 0.96;
+  letter-spacing: -0.064em;
+  word-spacing: 0.06em;
+  font-weight: 420;
+}
+.text span {
+  display: block;
+}
+.text p {
+  font-size: clamp(16px, 1.3vw, 24px);
+  letter-spacing: -0.02em;
+  line-height: 1.45;
+  max-width: min(33ch, 27vw);
+  margin: 1.4em 0 0;
+}
+.planting {
+  margin: 0;
+  width: min(26vw, 46svh);
+  align-self: center;
+  background: var(--paper);
+  color: var(--graphite);
+}
+.crop {
+  aspect-ratio: 1.8;
+  background: url(/media/house-02.webp) right 91% / 235% auto;
+}
+.planting figcaption {
+  padding: clamp(16px, 1.6vw, 32px);
+  font-size: clamp(15px, 1.13vw, 22px);
+  letter-spacing: -0.018em;
+  line-height: 1.45;
+}
+.planting strong {
+  display: block;
+  padding-bottom: 0.65em;
+  border-bottom: 1px solid #10111242;
+  margin-bottom: 0.65em;
+  font-weight: 520;
+  font-size: 1.4em;
+  letter-spacing: -0.05em;
+}
+@media (width <= 900px) {
+  .stage {
+    flex-direction: column;
+    align-items: start;
+    gap: 40svh;
+    padding-block: 70px var(--gutter);
+  }
+  .text {
+    width: 100%;
+    margin: 0;
+  }
+  .text h2 {
+    font-size: clamp(43px, 11vw, 82px);
+  }
+  .text span {
+    display: inline;
+  }
+  .text p {
+    margin-top: 16px;
+    max-width: 30ch;
+  }
+  .view::after {
+    background: linear-gradient(#080a0ae0, #080a0aa6 26%, transparent 53%);
+  }
+  .planting {
+    width: 100%;
+    display: flex;
+    align-items: stretch;
+  }
+  .planting figcaption {
+    padding: 14px;
+    font-size: 14px;
+  }
+  .planting strong {
+    padding: 0;
+    margin-bottom: 6px;
+    border: none;
+  }
+  .crop {
+    flex: none;
+    width: 33%;
+    aspect-ratio: auto;
+    background-size: 325% auto;
+    background-position: 98% 86%;
+  }
+}
+@media (max-height: 590px) and (width > 900px) {
+  .stage {
+    min-height: 450px;
+  }
+  .planting {
+    width: 32vw;
+  }
+  .crop {
+    aspect-ratio: 2.4;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  @supports (animation-timeline: view()) and (animation-range: contain 100%) {
+    @media (min-height: 650px) and (width > 900px) and (max-aspect-ratio: 2/1) {
+      .garden {
+        height: 320svh;
+        view-timeline-name: --path;
+      }
+      .stage {
+        position: sticky;
+        top: 0;
+        animation: join auto var(--settle) backwards;
+        animation-timeline: --path;
+        animation-range: entry 0% entry 100%;
+      }
+      .view,
+      .view img,
+      .view::after,
+      .text h2,
+      .text p,
+      .planting,
+      .crop {
+        animation: path auto cubic-bezier(0.36, 0.15, 0.55, 1) both;
+        animation-timeline: --path;
+        animation-range: contain 0% contain 100%;
+      }
+      .view img {
+        animation-name: walk;
+      }
+      .view::after {
+        animation-name: clear;
+      }
+      .text h2 {
+        animation-name: lift;
+      }
+      .text p {
+        animation-name: read;
+        animation-range: contain 8% contain 36%;
+      }
+      .planting {
+        animation-name: reveal;
+        animation-range: contain 32% contain 69%;
+      }
+      .crop {
+        animation-name: shrub;
+        animation-range: contain 39% contain 100%;
+      }
+    }
+    @media (min-height: 720px) and (width <= 900px) {
+      .garden {
+        height: 230svh;
+        view-timeline-name: --path;
+      }
+      .stage {
+        position: sticky;
+        top: 0;
+        gap: 12svh;
+      }
+      .view img,
+      .planting,
+      .text p {
+        animation: mobilePath auto cubic-bezier(0.36, 0.15, 0.55, 1) both;
+        animation-timeline: --path;
+        animation-range: contain 0% contain 100%;
+      }
+      .planting {
+        animation-name: reveal;
+        animation-range: contain 31% contain 76%;
+      }
+      .text p {
+        animation-name: read;
+        animation-range: contain 0% contain 32%;
+      }
+    }
+  }
+}
+@keyframes path {
+  from,
+  46% {
+    inset: 0;
+  }
+  100% {
+    inset: 5% 26% 5% 32%;
+  }
+}
+@keyframes walk {
+  from {
+    transform: scale(1.22);
+  }
+  49% {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.02);
+  }
+}
+@keyframes clear {
+  0%,
+  70% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes lift {
+  from {
+    transform: translateY(36%);
+    clip-path: inset(-6%);
+    font-size: min(6.7vw, 10svh);
+  }
+  29%,
+  48% {
+    transform: none;
+    clip-path: inset(-6%);
+    font-size: min(8vw, 13svh);
+  }
+  to {
+    transform: none;
+    clip-path: inset(-6%);
+    font-size: 5.55vw;
+  }
+}
+@keyframes read {
+  from {
+    translate: 0 40%;
+    clip-path: inset(0 0 100%);
+  }
+  to {
+    translate: 0;
+    clip-path: inset(-4%);
+  }
+}
+@keyframes reveal {
+  from {
+    translate: 0 12%;
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    translate: 0;
+    clip-path: inset(0);
+  }
+}
+@keyframes shrub {
+  from {
+    background-position: 92% 93%;
+  }
+  to {
+    background-position: 100% 86%;
+  }
+}
+@keyframes mobilePath {
+  from {
+    transform: scale(1.29);
+  }
+  to {
+    transform: scale(1);
+    object-position: 54% 76%;
+  }
+}
+
+@keyframes join {
+  from {
+    clip-path: inset(0 21% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}

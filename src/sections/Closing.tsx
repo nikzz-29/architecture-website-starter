@@ -1,25 +1,5 @@
-import Image from "next/image";
 import { Arrow } from "../components/Arrow";
 import styles from "./Closing.module.css";
-
-export function Garden() {
-  return (
-    <figure id="garden" className={styles.garden}>
-      <Image
-        fill
-        unoptimized
-        src="/media/house-02.webp"
-        alt="Rounded shrubs on either side of a straight white path leading up to the house."
-      />
-      <figcaption>
-        At ground level
-        <span>
-          Clipped shrubs soften the straight edges of the path at “Stone spine”.
-        </span>
-      </figcaption>
-    </figure>
-  );
-}
 
 export function Closing() {
   return (

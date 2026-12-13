@@ -1,8 +1,9 @@
 "use client";
 
+import { usePinProgress } from "../../components/usePinProgress";
 import { usePhotoMotion } from "../../components/usePhotoMotion";
 import Image from "next/image";
-import { useReducer, useRef, useState } from "react";
+import { useEffect, useReducer, useRef, useState } from "react";
 import { openPhoto } from "../../components/openPhoto";
 import { Arrow } from "../../components/Arrow";
 import { PhotoLayers } from "../../components/PhotoLayers";
@@ -27,6 +28,20 @@ function Thumbnail({ id, index }: { id: string; index: number }) {
 export function Gallery() {
   const [state, dispatch] = useReducer(select, initialSelection);
   const { current, failed, pending, missing } = state;
+  const sequence = usePinProgress<HTMLElement>(0.48);
+  const approach = useRef<HTMLDivElement>(null);
+  const [ribbonReady, setRibbonReady] = useState(false);
+  useEffect(() => {
+    const marker = approach.current;
+    if (!marker) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry?.isIntersecting) return;
+      setRibbonReady(true);
+      observer.disconnect();
+    });
+    observer.observe(marker);
+    return () => observer.disconnect();
+  }, []);
   const photograph = useRef<HTMLDivElement>(null);
   usePhotoMotion(photograph, current.id, "pan");
   const strip = useRef<HTMLDivElement>(null);
@@ -34,53 +49,105 @@ export function Gallery() {
   const step = (by: 1 | -1) => dispatch({ type: "step", by });
   const number = interiors.indexOf(current) + 1;
   return (
-    <div className={styles.sequence}>
-      <section
-        className={styles.gallery}
-        id="interiors"
-        aria-labelledby="gallery-title"
-        onKeyDown={(event) => {
+    <section
+      ref={sequence}
+      className={styles.sequence}
+      id="interiors"
+      aria-labelledby="gallery-title"
+      onKeyDown={(event) => {
+        if (
+          event.altKey ||
+          event.ctrlKey ||
+          event.metaKey ||
+          viewer.current?.open
+        )
+          return;
+        if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+          event.preventDefault();
+          const by = event.key === "ArrowLeft" ? -1 : 1;
+          const buttons = strip.current?.querySelectorAll("button");
           if (
-            event.altKey ||
-            event.ctrlKey ||
-            event.metaKey ||
-            viewer.current?.open
-          )
-            return;
-          if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
-            event.preventDefault();
-            const by = event.key === "ArrowLeft" ? -1 : 1;
-            const buttons = strip.current?.querySelectorAll("button");
-            if (
-              buttons &&
-              event.target instanceof HTMLButtonElement &&
-              strip.current?.contains(event.target)
-            ) {
-              const index =
-                (Array.from(buttons).indexOf(event.target) +
-                  by +
-                  buttons.length) %
-                buttons.length;
-              const target = interiors[index];
-              if (target) {
-                buttons[index]?.focus({ preventScroll: true });
-                dispatch({ type: "select", target });
-              }
-            } else step(by);
-          }
-        }}
-      >
-        <div className={styles.field} aria-hidden="true">
-          <Image
-            fill
-            unoptimized
-            alt=""
-            src={`/media/${current.id}-small.webp`}
-          />
+            buttons &&
+            event.target instanceof HTMLButtonElement &&
+            strip.current?.contains(event.target)
+          ) {
+            const index =
+              (Array.from(buttons).indexOf(event.target) +
+                by +
+                buttons.length) %
+              buttons.length;
+            const target = interiors[index];
+            if (target) {
+              buttons[index]?.focus({ preventScroll: true });
+              dispatch({ type: "select", target });
+            }
+          } else step(by);
+        }
+      }}
+    >
+      <div className={styles.gallery}>
+        <div className={styles.mat}>
+          <div className={styles.pan} data-pin-lock="">
+            <div
+              ref={photograph}
+              className={styles.photo}
+              aria-busy={!!pending}
+            >
+              <PhotoLayers state={state} dispatch={dispatch} />
+            </div>
+          </div>
         </div>
-        <div className={styles.pan}>
-          <div ref={photograph} className={styles.photo} aria-busy={!!pending}>
-            <PhotoLayers state={state} dispatch={dispatch} />
+        <div className={styles.shade} />
+        <aside className={styles.detail} aria-label="Photographic detail">
+          {!missing && (
+            <div
+              key={current.id}
+              className={styles.crop}
+              style={{
+                backgroundImage: `url(/media/${current.id}.webp)`,
+                backgroundPosition: current.crop,
+              }}
+            />
+          )}
+          <p key={current.id + "-note"}>{current.note}</p>
+        </aside>
+        <div className={styles.ribbon}>
+          <div className={styles.track}>
+            {interiors.map((item, index) => (
+              <button
+                type="button"
+                key={item.id}
+                tabIndex={-1}
+                aria-label={"Select " + item.title}
+                data-selected={current === item}
+                onClick={() => dispatch({ type: "select", target: item })}
+              >
+                <span
+                  onPointerMove={({
+                    currentTarget,
+                    pointerType,
+                    clientX,
+                    clientY,
+                  }) => {
+                    if (pointerType !== "mouse") return;
+                    const rect = currentTarget.getBoundingClientRect();
+                    const x = (clientX - rect.left) / rect.width;
+                    const y = (clientY - rect.top) / rect.height;
+                    currentTarget.style.setProperty(
+                      "--point",
+                      `${x * 100}% ${y * 100}%`,
+                    );
+                  }}
+                  style={{
+                    backgroundImage: ribbonReady
+                      ? `url(/media/${item.id}.webp), url(/media/${item.id}-small.webp)`
+                      : `url(/media/${item.id}-small.webp)`,
+                  }}
+                />
+                <strong>{String(index + 1).padStart(2, "0")}</strong>
+                {item.title}
+              </button>
+            ))}
           </div>
         </div>
         <header>
@@ -184,7 +251,8 @@ export function Gallery() {
             </a>
           ))}
         </div>
-      </section>
-    </div>
+      </div>
+      <div ref={approach} className={styles.approach} />
+    </section>
   );
 }

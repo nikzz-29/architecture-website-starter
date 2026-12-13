@@ -111,7 +111,15 @@
       "crop": "Keep stair on right and rear window",
       "permissionRow": "interiors/",
       "runtime": "/media/interior-1.jpg",
-      "thumbnail": "/media/interior-1-small.webp"
+      "thumbnail": "/media/interior-1-small.webp",
+      "pinterestDownloadUrl": "https://i.pinimg.com/736x/3f/d6/dd/3fd6dd1cb6e91f1f3a13f39c2dbf254c.jpg",
+      "pinterestOriginal": {
+        "url": "https://i.pinimg.com/originals/3f/d6/dd/3fd6dd1cb6e91f1f3a13f39c2dbf254c.png",
+        "width": 1024,
+        "height": 1536,
+        "sha256": "d817fd4a9cba59d5ef5ce7bc6fb24bf862ea5ce658d382710f490da5bb765403"
+      },
+      "sourceSha256": "f14565bbec9df25c76270651992ec47bd37b994ea5022cc95b4536f4a61932f5"
     },
     {
       "file": "interiors/interior-2.jpg",
@@ -122,7 +130,15 @@
       "crop": "Keep pendants and stair above seating",
       "permissionRow": "interiors/",
       "runtime": "/media/interior-2.jpg",
-      "thumbnail": "/media/interior-2-small.webp"
+      "thumbnail": "/media/interior-2-small.webp",
+      "pinterestDownloadUrl": "https://i.pinimg.com/736x/cb/2d/a2/cb2da22e63b0b01a697271b3e0aa19c5.jpg",
+      "pinterestOriginal": {
+        "url": "https://i.pinimg.com/originals/cb/2d/a2/cb2da22e63b0b01a697271b3e0aa19c5.jpg",
+        "width": 736,
+        "height": 1104,
+        "sha256": "ce88ab95ec9b5518e75b083dd1a59833a7613925342fed798707e648e1c16cfc"
+      },
+      "sourceSha256": "26ab66e003307613e036ee168f11faef310fbabc08736279be2dcc3823e99732"
     },
     {
       "file": "interiors/interior-3.jpg",
@@ -133,7 +149,15 @@
       "crop": "Keep overhead frame and stools",
       "permissionRow": "interiors/",
       "runtime": "/media/interior-3.jpg",
-      "thumbnail": "/media/interior-3-small.webp"
+      "thumbnail": "/media/interior-3-small.webp",
+      "pinterestDownloadUrl": "https://i.pinimg.com/736x/70/b6/d9/70b6d99b36798a4c5df01e3ccc215e93.jpg",
+      "pinterestOriginal": {
+        "url": "https://i.pinimg.com/originals/70/b6/d9/70b6d99b36798a4c5df01e3ccc215e93.jpg",
+        "width": 564,
+        "height": 846,
+        "sha256": "3c6332248c2dd48104443f131e6f759af0397e9368c654eda0871071f07cb0b3"
+      },
+      "sourceSha256": "3c6332248c2dd48104443f131e6f759af0397e9368c654eda0871071f07cb0b3"
     },
     {
       "file": "interiors/interior-4.jpg",
@@ -144,7 +168,15 @@
       "crop": "Keep warm worktop and peninsula",
       "permissionRow": "interiors/",
       "runtime": "/media/interior-4.jpg",
-      "thumbnail": "/media/interior-4-small.webp"
+      "thumbnail": "/media/interior-4-small.webp",
+      "pinterestDownloadUrl": "https://i.pinimg.com/736x/14/89/4a/14894a32ea96956e10cc6755aca007ff.jpg",
+      "pinterestOriginal": {
+        "url": "https://i.pinimg.com/originals/14/89/4a/14894a32ea96956e10cc6755aca007ff.png",
+        "width": 1145,
+        "height": 1374,
+        "sha256": "0ef67abddcd669f2043167546d3789f6d7e43d9351fc14d3bc9c975952fe697d"
+      },
+      "sourceSha256": "b71e5b18d3e67ab3942ad5b51b143024757629cc156f40b55ed9eef281a3f20f"
     },
     {
       "file": "interiors/interior-5.jpg",
@@ -155,7 +187,15 @@
       "crop": "Retain ceiling lines and rear opening",
       "permissionRow": "interiors/",
       "runtime": "/media/interior-5.jpg",
-      "thumbnail": "/media/interior-5-small.webp"
+      "thumbnail": "/media/interior-5-small.webp",
+      "pinterestDownloadUrl": "https://i.pinimg.com/1200x/66/f7/b5/66f7b522e030591434018cc3a44e920f.jpg",
+      "pinterestOriginal": {
+        "url": "https://i.pinimg.com/originals/66/f7/b5/66f7b522e030591434018cc3a44e920f.jpg",
+        "width": 800,
+        "height": 1200,
+        "sha256": "7a4b6c3ac0a30296beca7b4ef9a816cbd8856bc556449f9784247cb94b9cf0d4"
+      },
+      "sourceSha256": "b7bc08c63ff3878bf8d0e9ab62a2a5c8108c6bfec351d5d195c1fc997c480c35"
     },
     {
       "file": "interiors/interior-6.jpg",
@@ -166,7 +206,15 @@
       "crop": "Keep pendants and left window",
       "permissionRow": "interiors/",
       "runtime": "/media/interior-6.jpg",
-      "thumbnail": "/media/interior-6-small.webp"
+      "thumbnail": "/media/interior-6-small.webp",
+      "pinterestDownloadUrl": "https://i.pinimg.com/736x/12/45/78/124578c3d60a550faf55b576a8fc327c.jpg",
+      "pinterestOriginal": {
+        "url": "https://i.pinimg.com/originals/12/45/78/124578c3d60a550faf55b576a8fc327c.jpg",
+        "width": 736,
+        "height": 736,
+        "sha256": "64fd865eec3a4602c6b44aeb13b35a46a988b6f6edf41cd48893e9476371db61"
+      },
+      "sourceSha256": "22eb4b3b3629967608fe5fa4de91dc9dd70ed9bde93d2ac62c6d076112b8250c"
     },
     {
       "file": "plans/plan-01.jpg",

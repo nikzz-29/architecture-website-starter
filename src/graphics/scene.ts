@@ -19,7 +19,7 @@ export function mount(
   }
   const renderer = new WebGLRenderer({ canvas, context });
   renderer.setClearColor(0, 0);
-  const gl = renderer.getContext();
+  const gl = context;
   let shaderError = false;
   renderer.debug.onShaderError = () => {
     shaderError = true;
@@ -28,6 +28,8 @@ export function mount(
   const events = new AbortController();
   const options = { signal: events.signal, passive: true };
   let sim: ReturnType<typeof simulation> | undefined;
+  let firstFrame: WebGLSync | null = null;
+  let readyFrame = 0;
   let frame = 0,
     last = 0,
     remaining = 0,
@@ -37,7 +39,29 @@ export function mount(
   function reset() {
     previous = latest = undefined;
   }
+  function cancelPresentation() {
+    cancelAnimationFrame(readyFrame);
+    readyFrame = 0;
+    if (firstFrame) gl.deleteSync(firstFrame);
+    firstFrame = null;
+  }
+  function present() {
+    readyFrame = 0;
+    if (!firstFrame) return;
+    const status = gl.clientWaitSync(firstFrame, 0, 0);
+    if (status === gl.TIMEOUT_EXPIRED) {
+      readyFrame = requestAnimationFrame(present);
+      return;
+    }
+    cancelPresentation();
+    if (status === gl.WAIT_FAILED) {
+      dispose();
+      return;
+    }
+    canvas.dataset.quality = quality.low ? "low" : "medium";
+  }
   function pause() {
+    cancelPresentation();
     reset();
     cancelAnimationFrame(frame);
     frame = last = remaining = 0;
@@ -78,7 +102,17 @@ export function mount(
         dispose();
         return;
       }
-      canvas.dataset.quality = quality.low ? "low" : "medium";
+      if (canvas.dataset.quality) {
+        canvas.dataset.quality = quality.low ? "low" : "medium";
+        return;
+      }
+      firstFrame = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+      if (!firstFrame) {
+        dispose();
+        return;
+      }
+      gl.flush();
+      readyFrame = requestAnimationFrame(present);
     } catch {
       dispose();
     }

@@ -21,33 +21,47 @@ export function Chapters() {
   useEffect(() => {
     const targets = chapters.map(([id]) => document.getElementById(id));
     const cover = document.querySelector("section[aria-labelledby=title]");
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let reduced = motion.matches;
+    let anchor: { element: HTMLElement; top: number } | undefined;
+    function changeMotion() {
+      reduced = motion.matches;
+      if (anchor) {
+        const { element, top } = anchor;
+        const offset = Math.max(
+          top,
+          Math.min(0, innerHeight - element.offsetHeight),
+        );
+        window.scrollBy(0, element.getBoundingClientRect().top - offset);
+      }
+      resize();
+    }
     let pinned = false;
     function resize() {
       pinned = !!cover && getComputedStyle(cover).position === "sticky";
       update();
     }
     function update() {
+      if (motion.matches !== reduced) return;
       let index = 0;
+      anchor = undefined;
       targets.forEach((element, i) => {
-        if (
-          element &&
-          element.getBoundingClientRect().top <=
-            innerHeight * (i === 1 && pinned ? 0.9 : 0.34)
-        )
-          index = i;
+        if (!element) return;
+        const top = element.getBoundingClientRect().top;
+        if (i >= 2 && top < innerHeight) anchor = { element, top };
+        if (top <= innerHeight * (i === 1 && pinned ? 0.9 : 0.34)) index = i;
       });
       setChapter(index);
       setCompact(
         (targets[1]?.getBoundingClientRect().top ?? 0) < -innerHeight * 0.06,
       );
     }
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    motion.addEventListener("change", resize);
+    motion.addEventListener("change", changeMotion);
     resize();
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", resize);
     return () => {
-      motion.removeEventListener("change", resize);
+      motion.removeEventListener("change", changeMotion);
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", resize);
     };

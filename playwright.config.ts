@@ -3,7 +3,7 @@ import { defineConfig } from "@playwright/test";
 const baseURL = "http://127.0.0.1:3140";
 export default defineConfig({
   testDir: "tests/e2e",
-  outputDir: "artifacts/qa/09A/results",
+  outputDir: "artifacts/qa/09B/results",
   webServer: {
     command: "pnpm start --hostname 127.0.0.1 --port 3140",
     url: baseURL,

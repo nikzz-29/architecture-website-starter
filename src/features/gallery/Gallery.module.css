@@ -87,9 +87,20 @@
   width: min(28vw, 46svh);
   color: var(--graphite);
 }
+.crop,
+.photo [data-forward] {
+  background-image: var(--original);
+}
+@media (max-resolution: 1dppx) and (max-width: 2048px) and (max-height: 1365px) {
+  .crop,
+  .photo [data-forward] {
+    background-image: var(--standard);
+  }
+}
 .crop {
   height: clamp(105px, 19svh, 17vw);
-  background-size: 120% auto;
+  background-size: 250% auto;
+  background-repeat: no-repeat;
   background-color: var(--panel);
 }
 .detail p {

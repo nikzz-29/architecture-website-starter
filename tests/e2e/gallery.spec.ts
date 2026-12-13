@@ -40,8 +40,8 @@ test("all six interiors keep the image, caption and active thumbnail together", 
     await expect(gallery.locator("header span")).toHaveText(`${index + 1} / 6`);
     const image = gallery.getByRole("img", { name: item.alt });
     await expect(image).toHaveJSProperty(
-      "src",
-      new URL(`/media/${item.id}.jpg`, page.url()).href,
+      "currentSrc",
+      new URL(`/media/standard/${item.id}.jpg`, page.url()).href,
     );
     await image.evaluate((img) => {
       if (img instanceof HTMLImageElement) return img.decode();
@@ -49,11 +49,11 @@ test("all six interiors keep the image, caption and active thumbnail together", 
   }
   await next.click();
   await expect(gallery.getByRole("heading", { level: 3 })).toHaveText(
-    "Pendant light",
+    "Glass stair",
   );
   await previous.click();
   await expect(gallery.getByRole("heading", { level: 3 })).toHaveText(
-    "Corner glow",
+    "First light",
   );
   await expect(facade).toHaveAttribute("aria-pressed", "true");
   await page.getByRole("link", { name: "Back to top" }).click();
@@ -66,12 +66,12 @@ test("arrow keys move thumbnail focus and the viewer returns it on dismissal", a
 }) => {
   const gallery = await visit(page);
   const first = gallery.getByRole("button", {
-    name: "Pendant light",
+    name: "Glass stair",
     exact: true,
   });
   await first.press("ArrowLeft");
   const last = gallery.getByRole("button", {
-    name: "Corner glow",
+    name: "First light",
     exact: true,
   });
   await expect(last).toBeFocused();
@@ -81,7 +81,7 @@ test("arrow keys move thumbnail focus and the viewer returns it on dismissal", a
   await expect(first).toHaveAttribute("aria-pressed", "true");
   const open = gallery.getByRole("button", { name: /View full photograph/ });
   await open.press("Enter");
-  const dialog = gallery.getByRole("dialog", { name: "Pendant light" });
+  const dialog = gallery.getByRole("dialog", { name: "Glass stair" });
   const close = dialog.getByRole("button");
   await expect(close).toBeFocused();
   await expect(dialog.getByRole("img")).toHaveAttribute(
@@ -114,17 +114,17 @@ test("a delayed interior cannot replace a newer selection", async ({
   const title = gallery.getByRole("heading", { level: 3 });
   await next.click();
   await expect(gallery.getByRole("status")).toContainText("Loading");
-  await expect(title).toHaveText("Pendant light");
+  await expect(title).toHaveText("Glass stair");
   await next.click();
-  await expect(title).toHaveText("Low light");
+  await expect(title).toHaveText("Soft edges");
   hold.resolve();
   await released.promise;
   await expect(
     gallery.getByRole("button", { pressed: true }),
-  ).toHaveAccessibleName("Low light");
+  ).toHaveAccessibleName("Soft edges");
   await expect(gallery.getByRole("img")).toHaveJSProperty(
-    "src",
-    new URL("/media/interior-5.jpg", page.url()).href,
+    "currentSrc",
+    new URL("/media/standard/interior-5.jpg", page.url()).href,
   );
 });
 
@@ -137,15 +137,15 @@ test("missing thumbnails remain selectable and a failed switch retains the last 
   });
   const gallery = await visit(page);
   const last = gallery.getByRole("button", {
-    name: "Corner glow",
+    name: "First light",
     exact: true,
   });
   await expect(last).toHaveText("6");
   await last.click();
   await expect(gallery.getByRole("status")).toContainText("Couldn’t load");
   await expect(gallery.getByRole("img")).toHaveJSProperty(
-    "src",
-    new URL("/media/interior-2.jpg", page.url()).href,
+    "currentSrc",
+    new URL("/media/standard/interior-2.jpg", page.url()).href,
   );
   await gallery.getByRole("button", { name: "Retry" }).press("Enter");
   await expect(last).toBeFocused();
@@ -162,7 +162,7 @@ test("an unavailable opening photograph can be replaced", async ({ page }) => {
   ).toHaveCount(0);
   await gallery.getByRole("button", { name: "Next interior" }).click();
   await expect(gallery.getByRole("heading", { level: 3 })).toHaveText(
-    "Garden view",
+    "Mirror stone",
   );
   await expect(gallery.getByRole("status")).toBeEmpty();
 });

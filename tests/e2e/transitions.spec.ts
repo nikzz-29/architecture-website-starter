@@ -76,15 +76,15 @@ test("resize and fast gallery changes keep the last selection through a reversal
   });
   const gallery = page.locator("#interiors");
   await expect(gallery.getByRole("heading", { level: 3 })).toHaveText(
-    "Island kitchen",
+    "Veined light",
   );
   await expect(
     gallery.getByRole("button", { pressed: true }),
-  ).toHaveAccessibleName("Island kitchen");
+  ).toHaveAccessibleName("Veined light");
   const image = gallery.getByRole("img");
   await expect(image).toHaveJSProperty(
-    "src",
-    new URL("/media/interior-6.jpg", page.url()).href,
+    "currentSrc",
+    new URL("/media/standard/interior-6.jpg", page.url()).href,
   );
   await page.keyboard.press("End");
   await expect(
@@ -102,8 +102,8 @@ test("resize and fast gallery changes keep the last selection through a reversal
   await expect(page.getByRole("heading", { level: 1 })).toBeInViewport();
   expect(await pose(page, photo, 0.5)).toEqual(midway);
   await expect(image).toHaveJSProperty(
-    "src",
-    new URL("/media/interior-6.jpg", page.url()).href,
+    "currentSrc",
+    new URL("/media/standard/interior-6.jpg", page.url()).href,
   );
   await expect(
     gallery.getByRole("button", { name: "View full photograph" }),
@@ -273,12 +273,12 @@ test("the horizontal passage reverses without advancing the selected interior", 
   expect(middle).toBeGreaterThan(late ?? 0);
   await gallery.getByRole("button", { name: "Next interior" }).click();
   await expect(gallery.getByRole("heading", { level: 3 })).toHaveText(
-    "Garden view",
+    "Mirror stone",
   );
   expect(await sample(0.5)).toEqual(middle);
   await expect(
     gallery.getByRole("button", { pressed: true }),
-  ).toHaveAccessibleName("Garden view");
+  ).toHaveAccessibleName("Mirror stone");
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(gallery).toHaveCSS("position", "relative");
   await expect(gallery.locator("[data-forward]")).toHaveCount(0);

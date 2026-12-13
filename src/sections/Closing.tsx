@@ -8,12 +8,16 @@ export function Closing() {
       <div className={styles.notes}>
         <h2>Image credits</h2>
         <p>
-          Exteriors and interiors drawn from the “Современные дома” Pinterest
-          collection. The cover is AI-expanded.
+          Exteriors drawn from the “Современные дома” Pinterest collection. The
+          cover is AI-expanded.
         </p>
         <p>
-          “Brick corner” bears the mark “Brickland Architecture”. Individual
+          “Brick corner” bears the mark “Brickland Architecture”. Exterior
           photographers are unconfirmed.
+        </p>
+        <p>
+          Interior photography by Lotus Design N Print, Franco Debartolo and
+          Peter Muniz via Unsplash.
         </p>
       </div>
       <a href="#top" className={styles.back}>

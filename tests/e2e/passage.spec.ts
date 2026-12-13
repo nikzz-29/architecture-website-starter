@@ -50,12 +50,12 @@ test("the interior ribbon reaches both edges after resizing and leaves selection
     ).toBeCloseTo(left, 0);
     await ribbon.last().click();
     await expect(room.locator("[aria-pressed=true]")).toHaveAccessibleName(
-      "Corner glow",
+      "First light",
     );
     await pose(room, 1);
-    await expect(room.getByText(/pale peninsula/)).toBeInViewport();
+    await expect(room.getByText(/diagonal shadow/)).toBeInViewport();
     expect(await pose(room, 0.31)).toEqual(start);
-    await expect(room.locator("h3")).toHaveText("Corner glow");
+    await expect(room.locator("h3")).toHaveText("First light");
   }
 });
 

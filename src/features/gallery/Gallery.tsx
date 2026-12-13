@@ -10,8 +10,15 @@ import { PhotoLayers } from "../../components/PhotoLayers";
 import { initialSelection, interiors, select } from "./interiors";
 import styles from "./Gallery.module.css";
 
-function interiorSource(id: string) {
+const standardScreen =
+  "(max-resolution: 1dppx) and (max-width: 2048px) and (max-height: 1365px)";
+
+function original(id: string) {
   return `/media/${id}.jpg`;
+}
+
+function standard(id: string) {
+  return `/media/standard/${id}.jpg`;
 }
 
 function Thumbnail({ id, index }: { id: string; index: number }) {
@@ -103,7 +110,8 @@ export function Gallery() {
               aria-busy={!!pending}
             >
               <PhotoLayers
-                source={interiorSource}
+                source={original}
+                variant={{ media: standardScreen, source: standard }}
                 state={state}
                 dispatch={dispatch}
               />
@@ -117,7 +125,10 @@ export function Gallery() {
               key={current.id}
               className={styles.crop}
               style={{
-                backgroundImage: `url(${interiorSource(current.id)})`,
+                ...{
+                  "--original": `url(${original(current.id)})`,
+                  "--standard": `url(${standard(current.id)})`,
+                },
                 backgroundPosition: current.crop,
               }}
             />
@@ -152,8 +163,9 @@ export function Gallery() {
                     );
                   }}
                   style={{
+                    backgroundPosition: item.position,
                     backgroundImage: ribbonReady
-                      ? `url(${interiorSource(item.id)})`
+                      ? `url(/media/study/${item.id}.jpg)`
                       : undefined,
                   }}
                 />
@@ -244,12 +256,15 @@ export function Gallery() {
           </button>
         )}
         <dialog ref={viewer} aria-label={current.title}>
-          <Image
-            alt={current.alt}
-            src={interiorSource(current.id)}
-            fill
-            unoptimized
-          />
+          <picture>
+            <source media={standardScreen} srcSet={standard(current.id)} />
+            <Image
+              alt={current.alt}
+              src={original(current.id)}
+              fill
+              unoptimized
+            />
+          </picture>
           <button
             aria-label="Close interior"
             onClick={() => viewer.current?.close()}
@@ -259,7 +274,7 @@ export function Gallery() {
         </dialog>
         <div className={styles.staticLinks}>
           {interiors.map((item) => (
-            <a key={item.id} href={interiorSource(item.id)}>
+            <a key={item.id} href={original(item.id)}>
               {item.title}
             </a>
           ))}

@@ -8,7 +8,7 @@ test.use({
   deviceScaleFactor: 2,
 });
 
-test("interior frames, crops and the ribbon use the original JPEG at high density", async ({
+test("high-density frames and crops use originals with dedicated ribbon images", async ({
   page,
   request,
 }) => {
@@ -67,7 +67,7 @@ test("interior frames, crops and the ribbon use the original JPEG at high densit
     for (const image of await gallery.locator("[data-selected] span").all())
       await expect(image).toHaveCSS(
         "background-image",
-        /^url\("[^"]+\/interior-\d\.jpg"\)$/,
+        /^url\("[^"]+\/media\/study\/interior-\d\.jpg"\)$/,
       );
   }
   expect(legacy).toEqual([]);

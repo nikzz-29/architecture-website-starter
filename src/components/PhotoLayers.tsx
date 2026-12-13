@@ -1,6 +1,6 @@
 import styles from "./PhotoLayers.module.css";
 import Image from "next/image";
-import { useEffect, type Dispatch } from "react";
+import { Fragment, useEffect, type Dispatch } from "react";
 import type { Selection, Action } from "../lib/selection";
 
 type Photo = Readonly<{ id: string; alt: string; position: string }>;
@@ -8,12 +8,15 @@ type Photo = Readonly<{ id: string; alt: string; position: string }>;
 export function PhotoLayers<Item extends Photo>({
   state,
   dispatch,
+  variant,
   source = (id) => `/media/${id}.webp`,
 }: {
   state: Selection<Item>;
+  variant?: { media: string; source: (id: string) => string };
   source?: (id: string) => string;
   dispatch: Dispatch<Action<Item>>;
 }) {
+  const Frame = variant ? "picture" : Fragment;
   const { missing, current, pending } = state;
 
   useEffect(() => {
@@ -39,7 +42,12 @@ export function PhotoLayers<Item extends Photo>({
             aria-hidden="true"
             data-forward={layer.direction === 1}
             style={{
-              backgroundImage: `url(${source(layer.target.id)})`,
+              ...(variant
+                ? {
+                    "--original": `url(${source(layer.target.id)})`,
+                    "--standard": `url(${variant.source(layer.target.id)})`,
+                  }
+                : { backgroundImage: `url(${source(layer.target.id)})` }),
               backgroundPosition: layer.target.position,
             }}
           />
@@ -47,31 +55,38 @@ export function PhotoLayers<Item extends Photo>({
       {[missing ? null : current, pending?.target].map(
         (item) =>
           item && (
-            <Image
-              className={
-                state.outgoing.length && item === current
-                  ? styles.incoming
-                  : undefined
-              }
-              fill
-              unoptimized
-              key={item.id}
-              src={source(item.id)}
-              alt={item.alt}
-              style={{ objectPosition: item.position }}
-              aria-hidden={item === pending?.target}
-              loading={item === pending?.target ? "eager" : "lazy"}
-              onLoad={
-                pending && item === pending.target
-                  ? () => dispatch({ type: "ready", request: pending })
-                  : undefined
-              }
-              onError={
-                pending && item === pending.target
-                  ? () => dispatch({ type: "failed", request: pending })
-                  : () => dispatch({ type: "missing", target: item })
-              }
-            />
+            <Frame key={item.id}>
+              {variant && (
+                <source
+                  media={variant.media}
+                  srcSet={variant.source(item.id)}
+                />
+              )}
+              <Image
+                className={
+                  state.outgoing.length && item === current
+                    ? styles.incoming
+                    : undefined
+                }
+                fill
+                unoptimized
+                src={source(item.id)}
+                alt={item.alt}
+                style={{ objectPosition: item.position }}
+                aria-hidden={item === pending?.target}
+                loading={item === pending?.target ? "eager" : "lazy"}
+                onLoad={
+                  pending && item === pending.target
+                    ? () => dispatch({ type: "ready", request: pending })
+                    : undefined
+                }
+                onError={
+                  pending && item === pending.target
+                    ? () => dispatch({ type: "failed", request: pending })
+                    : () => dispatch({ type: "missing", target: item })
+                }
+              />
+            </Frame>
           ),
       )}
     </>

@@ -1,25 +1,25 @@
-# Stage 09A · Awaiting user visual approval
+# Stage 09B · Awaiting user visual approval
 
-The user retained Stage 08 (8833c91) as an engineering baseline and rejected its visual direction. The opening is now a3cf011 with regression coverage at 8975c80. No later stage started. Next decision is user review of 09A.
+The user approved 09A at c349ded as the current visual baseline. The 09B atlas is c081429 with chapter anchoring and regressions at ba49577. Next decision is user review. No work on 09C.
 
-## Implementation and evidence
+## Evidence
 
-Local evidence lives in `artifacts/qa/09A/`. The original recording was absent. Reviewed its saved opening frames at `../00/0.jpg`, `../00/1.7.jpg` and `../08/entry.jpg` against the first rejection sheet (`negative.jpg`). The reference layers a roof over type, balances two lower corners and follows with a vertical photograph beside ruled information. The rejected introduction left much of a dark frame unused.
+Local files are in `artifacts/qa/09B/`. The original video is still missing. Used the committed design and reference notes and inspected saved frames at 3.5, 4.3, 5.2 and 19.2 seconds plus the later expansion sequence (`refs.jpg`, `expand.jpg`, `seq.jpg`). The reference keeps the selection visible beside the main field, then grows a photograph over both. Here the index moves across the photograph as it expands. No map, plans or room associations.
 
-- R1 · The original masked Forma photograph fills the cover. The glass index, full view, short reading prompt and linked photo preview frame the building. Counts come from the four facade and six interior choices checked against the baseline inventory.
-- R2 · Two separately labelled entrances become overlapping photos on warm stone with three observations and a link into the explorer. Shortened the text and moved the photo exchange earlier after seeing the heading cross a mobile caption. Replaced the sideways text reveal that widened the page. Compare `first390.jpg` with `final390.jpg`.
-- R3 · Native scroll drives the frame and camera. At 25% the title descends behind the roof, at 50% the second entrance fills the right panel, at 75% it becomes an inset while the ruled observations open, and at 100% the action settles and the pin releases. Reduced motion, short viewports and unsupported timelines use document flow. All 15 samples in `final.log` showed matching mask and photo rectangles and zero horizontal overflow.
-- R4 · Six chapter anchors track scroll position with a compact index after the spread. No proximity settling because it would move a deliberately paused comparison and compete with reverse scrubbing. Wheel and emulated touch reversed to zero, then click and tap reached the reading and explorer (`input.log`, `boundarytrue.jpg`).
-- R5 · Chromium production captures. Each row gives actual scroll Y in CSS pixels. See `beats{width}.jpg`, `final{width}-{percent}.png`, `journey{width}.mp4` and `journey.log` for slow, reverse, interrupted and fast scripted passes.
+- R1 · PASS locally. Four named choices and eight selectable crops from their respective exteriors. Compared `old.jpg`, `housesAt1440.jpg`, `housesAt390.jpg` and `details.jpg`. Corrected descriptions after inspecting the cropped views.
+- R2 · PASS locally. Native 165svh desktop travel. The overview becomes a layered spread, fills the viewport near halfway, reframes the entrance behind a compact comparison strip and opens a photographic link to the independent interiors. Resolved header contrast and link overlap from `draft1440.jpg`. Reviewed `beats1440.jpg`, `beats1920.jpg` and `final.log`. Narrow, short, reduced-motion and unsupported views use ordinary document flow. No proximity snap. A wheel movement 22px past the boundary followed by a 10px reversal held both exact positions for 650ms (`edge.log`). Settling would erase those small adjustments.
+- R3 · PASS locally. Directional masks, caption, position, feature text and active choice follow decoded selections. Reviewed sampled recording frames from `atlas1440.mp4`, `atlas1920.mp4` and `atlas390.mp4`. Rapid changes ended on Evening light through reversal, viewer and gallery return. The desktop lens canvas reached opacity 1 during movement and 0 at rest (`motion.log`).
+- R4 · PASS on final pnpm check (`final-check.log`). Repository formatting, lint, type generation, TypeScript, 10 unit tests, production build and 64 Playwright tests including error recovery, keyboard, touch emulation and GPU fallback. Physical devices unverified.
 
-| Viewport    |  0% | 25% | 50% |  75% | 100% | Explorer |
-| ----------- | --: | --: | --: | ---: | ---: | -------: |
-| 1440 × 900  |   0 | 383 | 765 | 1148 | 1530 |     2430 |
-| 1920 × 1080 |   0 | 459 | 918 | 1377 | 1836 |     2916 |
-| 390 × 844   |   0 | 317 | 633 |  950 | 1266 |     2110 |
+| Viewport               |   0% |  25% |  50% |  75% | 100% |
+| ---------------------- | ---: | ---: | ---: | ---: | ---: |
+| 1440 × 900 · scroll Y  | 2430 | 2801 | 3173 | 3544 | 3915 |
+| 1920 × 1080 · scroll Y | 2916 | 3362 | 3807 | 4253 | 4698 |
 
-## Verification boundaries
+## Verification notes
 
-Initial landscape failures (`run.log`) exposed excessive anchor spacing at 720 × 390. Restricted the offset to narrower layouts and reserved room at the explorer boundary. Final `verified.log` records scoped Prettier, pnpm lint, typecheck, test (10 passed), build and test:e2e --workers=3 (60 passed), including keyboard, resizing, gallery and GPU lifecycle and fallback regressions. Browser emulation only. No physical device or GPU throughput claim.
+Reinstated the tracked manifest unchanged after checking all 17 source dimensions, runtime paths and hero hash. Formatted the supplied untracked creative direction with four blank lines. Existing test assertions remain intact.
 
-The working tree lacked several tracked documents. Used 8833c91 for prior progress, design guidance, reference notes and the manifest. The test run temporarily linked the unmodified inventory from `artifacts/qa/09A/manifest.json` into `docs/assets-manifest.json`. The original deletion remains, so unit tests require that fixture again. Repository-wide pnpm format:check flagged the supplied `docs/CREATIVE_DIRECTION_09.md`, left unchanged.
+Changing motion preference could move the pavilion offscreen when the atlas pin returned. The chapter index now preserves a visible boundary on preference changes. Earlier repeats still showed intermittent pavilion recreation and immediate End → Home failures (`retest.log`). The rapid key sequence also failed on a bare scrolling document (`native.log`). No keyboard interception. See `probe.log` for ten successful instrumented pavilion cycles.
+
+Final production probes reproduced the same pavilion position and active canvas after four of four preference cycles (`confirm.log`). In a separate rapid-key probe with 100 ms between reaching the bottom and pressing Home, two of five attempts still showed the bottom after 620 ms (`settled.log`). This keyboard timing edge case remains open.

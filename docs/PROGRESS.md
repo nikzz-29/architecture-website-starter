@@ -2,7 +2,15 @@
 
 The user approved 09A at c349ded as the current visual baseline. The 09B atlas is c081429 with chapter anchoring and regressions at ba49577. Next decision is user review. No work on 09C.
 
-## Evidence
+## Motion pacing revision · ac862e4 · awaiting user review
+
+- R1–R2 · Measured sticky travel as container height minus stage height. At 1440×900 the shared opening formerly had 1,530px total. It now has 3,960px, divided at the paired photographs into 220svh each for Hero and Editorial. The atlas has 2,520px (280svh), up from 1,485px. At 390×844 the opening grew from 1,266px to 3,376px (200svh each). The narrow atlas remains in normal flow.
+- R3 · Native CSS view timelines had no scrub. A 0.75s trial left a long tail and a backward frame. Use a single exponential offset on visual layers with 0.48s to decay by 99%, capped at 19% of viewport height and tapered at both boundaries. Release below 1px and bypass jumps over 30vh. The sticky lock stays tied to actual scroll. No GSAP, wheel interception or snapping. Unsupported interpolation leaves CSS in control.
+- R4–R5 · Opening framing starts at 14%, second image at 21%, comparison at 50%, inset by 72%. Copy opens at 65% (68% narrow), rows stagger from 69–89%, link from 82–95%. Atlas overview, spread, full frame, comparison and gallery handoff land at 0/20/46/75/100%. Photography eases through the midpoint while text settles earlier. Selection remains independent. Corrected chapter tracking and position restoration after reduced-motion changes, including coalesced events that initially failed the gallery regression.
+- R6 · Local Chromium evidence in `artifacts/qa/pacing/`. Reviewed samples from `before.mp4` → `desktop.mp4` and `beforeMobile.mp4` → `mobile.mp4`. At 120px per 125ms the largest sampled desktop secondary-image step fell from 187 to 18px and atlas width step from 381 to 46px. Time from first row fully revealed to pin release grew from 250 to 733ms desktop and 250 to 600ms mobile (`measurements.log`). Also exercised slow, fast, interrupted and accelerating wheel bursts. Five atlas widths matched on reversal across release (`sweeps.log`). See `pulse5.log` and `final-resize.log`.
+- Final `pnpm check` passed formatting, lint, types, 10 unit tests, production build and 68 browser tests including keyboard, gallery, pointer displacement, renderer lifecycle and fallback (`final.log`). Focused motion and renderer repeats passed 24/24 (`rerun.log`). Mobile and trackpad-like inputs were emulated. No physical device or hardware GPU performance claim. Compared against saved reference frames, as the original recording remains unavailable. The earlier rapid End → Home timing limitation remains open. Await approval before 09C.
+
+## Earlier 09B evidence
 
 Local files are in `artifacts/qa/09B/`. The original video is still missing. Used the committed design and reference notes and inspected saved frames at 3.5, 4.3, 5.2 and 19.2 seconds plus the later expansion sequence (`refs.jpg`, `expand.jpg`, `seq.jpg`). The reference keeps the selection visible beside the main field, then grows a photograph over both. Here the index moves across the photograph as it expands. No map, plans or room associations.
 

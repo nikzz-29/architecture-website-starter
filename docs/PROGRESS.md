@@ -2,7 +2,13 @@
 
 The user approved 09A at c349ded as the current visual baseline. The 09B atlas is c081429 with chapter anchoring and regressions at ba49577. The user approved 09B and its motion pacing refinement at ac862e4 (documented in a7cc06c). The subsequent Facade Studies timing pass is awaiting review. The user approved the replacement interior photographs. The landscape motion revision is awaiting visual approval.
 
-## Architecture & nature motion revision · 6ae4330
+## Six landscape phases · b8db29b · awaiting visual approval
+
+- R1 · Chrome on 3172/#garden at 90% showed the fallback. The same window measured 1710×854 at default zoom with motion enabled and timeline support. The old 2:1 cutoff failed. Reproduced zero animations at 1900×949 with cached CSS. Removed the ratio gate, checked the rebuilt preview in the original tab and measured 4365px sticky travel at 1900×949.
+- R2–R3 · Full-bleed opening, moving deck detail, leftward contraction, masked stair and roof, staggered captions, roof takeover and dark stepped release. Native 460svh travel and 0.48s damping. In-flow fallback at widths ≤900px, heights below 560px, reduced motion or missing support.
+- R4 · Inspected the seven matched 1440×900 positions in `artifacts/qa/09C-six/compare.jpg` and sampled frames of `before.mp4` and `final.mp4` (120px wheel every 125ms, reverse and interrupted bursts). Corrected title overlap and compact caption clipping. Checked mobile and reduced-motion renders. Production build and targeted lint/format passed. Passage, pacing and transitions passed 27/28, with the known mobile End → Home timeout passing separately (`regression.log`, `retest.log`). Stage 09D remains gated.
+
+## Previous architecture & nature motion revision · 6ae4330
 
 - R1–R4 · Rebuilt the landscape as an overlapping editorial spread. The chapter title opens on a pale inset while the cropped canopy leads. The canopy pulls left as the steps and roof open across opposing axes. The stair moves into the foreground by about 72%, then the roof expands against a darkening surface while the other views remain in frame. All three observations remain in a fixed reading band. Its emphasis follows the foreground photograph. The deck detail has an independent crop and path. The interior gallery and Floating planes retain their existing layouts and behavior.
 - R5–R6 · Native sticky travel is 400svh with 0.48s damping. Measured 2600px at 902×650, 3600px at 1440×900, 4320px at 1920×1080 and 5760px at 1920×1440. Browser sampling at 21 positions per pinned viewport confirmed that all three captions were in view without overlap. Five settled reverse poses matched the corresponding forward frames. Widened the reading band at compact desktop sizes to keep all text inside its panels.

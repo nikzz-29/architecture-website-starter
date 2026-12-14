@@ -39,12 +39,18 @@ for (const image of manifest.images) {
         .toFile(output.replace(".jpg", `-${width}.jpg`));
     }
     if (image.file === "landscape/canopy.jpg") {
-      await source
+      const deck = source
         .clone()
-        .extract({ left: 1950, top: 2940, width: 2520, height: 840 })
-        .resize({ width: 1440, withoutEnlargement: true })
-        .jpeg({ quality: 94, chromaSubsampling: "4:4:4", mozjpeg: true })
-        .toFile("public/media/landscape/deck.jpg");
+        .extract({ left: 1950, top: 2940, width: 2520, height: 840 });
+      for (const width of [1440, 2520]) {
+        await deck
+          .clone()
+          .resize({ width, withoutEnlargement: true })
+          .jpeg({ quality: 94, chromaSubsampling: "4:4:4", mozjpeg: true })
+          .toFile(
+            `public/media/landscape/${width === 1440 ? "deck" : "deck-2520"}.jpg`,
+          );
+      }
     }
     continue;
   }

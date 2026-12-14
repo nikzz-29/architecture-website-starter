@@ -15,7 +15,7 @@ function LandscapePhoto({ view, alt }: { view: View; alt: string }) {
       <source
         media={
           view === "steps"
-            ? "(max-width: 2100px) and (max-resolution: 2dppx)"
+            ? "(max-width: 700px) and (max-resolution: 2dppx), (max-width: 2300px) and (max-height: 1450px) and (max-resolution: 1dppx)"
             : "(max-width: 700px) and (max-resolution: 2dppx), (max-width: 1200px) and (max-resolution: 1dppx)"
         }
         srcSet={`${path}-1440.jpg`}
@@ -24,7 +24,7 @@ function LandscapePhoto({ view, alt }: { view: View; alt: string }) {
         media={
           view === "canopy"
             ? "(max-width: 900px) and (max-resolution: 2dppx), (max-width: 2300px) and (max-height: 1450px) and (max-resolution: 1dppx)"
-            : "(max-width: 1950px) and (max-resolution: 2dppx), (max-width: 2300px) and (max-resolution: 1dppx)"
+            : "(max-width: 1950px) and (max-height: 1100px) and (max-resolution: 2dppx), (max-width: 2300px) and (max-height: 1450px) and (max-resolution: 1dppx)"
         }
         srcSet={`${path}-2560.jpg`}
       />
@@ -59,61 +59,68 @@ export function Garden() {
             </h2>
           </div>
           <p>
-            Three studies in how a building meets the ground, from a deck over
-            water to a roof among the trees.
+            Three ways to meet the ground. Cross the water, climb alongside
+            planting, or follow a roof down to the deck.
           </p>
         </header>
         <figure className={styles.canopy} data-landscape="canopy">
-          <div ref={canopy} className={styles.full}>
+          <div ref={canopy} className={styles.photo}>
             <LandscapePhoto
               view="canopy"
               alt="A two-storey glazed house among trees with a wooden deck across dark water."
             />
           </div>
-          <figcaption className={styles.leadingNote}>
-            <Image
-              src="/media/landscape/deck.jpg"
-              alt="Detail of the timber deck and reflections below the glazing."
-              width={1440}
-              height={480}
-              unoptimized
-            />
-            <div>
-              <h3>Across the water</h3>
-              <p>
-                Timber boards carry the approach over the water. In the glazing,
-                the trees continue across the facade.
-              </p>
-            </div>
+          <div className={styles.detail}>
+            <picture>
+              <source
+                media="(min-width: 901px) and (resolution > 1dppx)"
+                srcSet="/media/landscape/deck-2520.jpg"
+              />
+              <Image
+                src="/media/landscape/deck.jpg"
+                alt="The timber boards and dark water beneath the glazed volume."
+                width={1440}
+                height={480}
+                unoptimized
+              />
+            </picture>
+            <span>Deck detail</span>
+          </div>
+          <figcaption className={styles.caption}>
+            <h3>Across the water</h3>
+            <p>
+              The boards cross the water and turn along the glazing. The dark
+              window frames divide reflections of the trees into vertical bays.
+            </p>
           </figcaption>
         </figure>
         <figure className={styles.steps} data-landscape="steps">
-          <div className={styles.plate}>
+          <div className={styles.photo}>
             <LandscapePhoto
               view="steps"
               alt="A long pale stair rising between a planted stone bank and a horizontal-clad wall."
             />
           </div>
-          <figcaption>
+          <figcaption className={styles.caption}>
             <h3>A planted edge</h3>
             <p>
-              The stair rises beside the wall in a straight run. Rounded shrubs
-              spill over the stone retaining edges and break the line in layers.
+              The stair follows the straight wall. Shrubs spill over the rough
+              stone edges, softening the opposite side in layers.
             </p>
           </figcaption>
         </figure>
         <figure className={styles.roof} data-landscape="roof">
-          <div className={styles.plate}>
+          <div className={styles.photo}>
             <LandscapePhoto
               view="roof"
               alt="A long, low glazed cabin with an angled timber-framed roof and trees behind the deck."
             />
           </div>
-          <figcaption>
+          <figcaption className={styles.caption}>
             <h3>Under the roofline</h3>
             <p>
-              The roof drops toward the deck. Its sloping edge crosses the
-              upright lines of the trees.
+              A sloping timber edge crosses the upright lines of the trees.
+              Below it, the deck boards run across the front of the glass.
             </p>
           </figcaption>
         </figure>

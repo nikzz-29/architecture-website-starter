@@ -18,7 +18,7 @@ async function pose(section: Locator, progress: number) {
       top: stage.getBoundingClientRect().top,
       width: photo.getBoundingClientRect().width,
       mask: getComputedStyle(
-        stage.querySelector("[data-landscape=roof]") ??
+        stage.querySelector("[data-landscape=roof] > div") ??
           stage.querySelector("aside,figure") ??
           stage,
       ).clipPath,
@@ -73,12 +73,54 @@ test("landscape reframes all three photographs reversibly and drops its pin unde
     expect(start.travel).toBeGreaterThanOrEqual(
       (page.viewportSize()?.height ?? 0) * 3.8 - 1,
     );
-    const mid = await pose(garden, 0.5);
-    expect(Math.abs(mid.top)).toBeLessThan(1);
-    const end = await pose(garden, 1);
-    expect(end.width).toBeLessThan(start.width);
-    expect(end.mask).not.toBe(start.mask);
-    expect(await pose(garden, 0.5)).toEqual(mid);
+    const sequence = [0, 0.15, 0.35, 0.52, 0.72, 0.86, 1];
+    const poses = new Map<number, Awaited<ReturnType<typeof pose>>>();
+    for (const progress of sequence) {
+      const current = await pose(garden, progress);
+      expect(Math.abs(current.top)).toBeLessThan(1);
+      const captions = garden.locator("figcaption");
+      await expect(captions).toHaveCount(3);
+      for (const caption of await captions.all()) {
+        await expect(caption).toBeInViewport({ ratio: 0.99 });
+        expect(
+          await caption.evaluate((element) => {
+            const box = element.getBoundingClientRect();
+            const top = document.elementFromPoint(
+              (box.left + box.right) / 2,
+              (box.top + box.bottom) / 2,
+            );
+            return element.contains(top);
+          }),
+        ).toBe(true);
+      }
+      poses.set(progress, current);
+    }
+    const end = poses.get(1);
+    expect(end?.width).toBeLessThan(start.width);
+    expect(end?.mask).not.toBe(start.mask);
+    expect(
+      new Set([...poses.values()].map(({ width }) => width)).size,
+    ).toBeGreaterThan(5);
+    for (const [progress, expected] of [...poses.entries()].reverse()) {
+      expect(await pose(garden, progress)).toEqual(expected);
+    }
+    const viewport = page.viewportSize();
+    await page.setViewportSize({ width: 902, height: 650 });
+    expect((await pose(garden, 0.5)).travel).toBeGreaterThan(2400);
+    for (const caption of await garden.locator("figcaption").all()) {
+      expect(
+        await caption.evaluate((element) => {
+          const note = element.querySelector("p");
+          return (
+            !!note &&
+            note.getBoundingClientRect().bottom <=
+              element.getBoundingClientRect().bottom
+          );
+        }),
+      ).toBe(true);
+    }
+    if (viewport) await page.setViewportSize(viewport);
+    await pose(garden, 0);
   } else {
     expect(start.travel).toBe(0);
   }

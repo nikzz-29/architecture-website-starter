@@ -1,12 +1,20 @@
-# Stage 09C · Landscape motion revision awaiting visual approval
+# Stage 09D · Pavilion and finale awaiting visual approval
 
-The user approved 09A at c349ded as the current visual baseline. The 09B atlas is c081429 with chapter anchoring and regressions at ba49577. The user approved 09B and its motion pacing refinement at ac862e4 (documented in a7cc06c). The subsequent Facade Studies timing pass is awaiting review. The user approved the replacement interior photographs. The landscape motion revision is awaiting visual approval.
+The user approved 09A at c349ded as the current visual baseline. The 09B atlas is c081429 with chapter anchoring and regressions at ba49577. The user approved 09B and its motion pacing refinement at ac862e4 (documented in a7cc06c). The subsequent Facade Studies timing pass is awaiting review. The user approved the replacement interior photographs. The user approved Stage 09C including the final landscape motion refinement.
 
-## Six landscape phases · b8db29b · awaiting visual approval
+## Floating planes and finale · 9809a68
+
+- R1 · Partial. Inspected both Stage 08 review sheets, the saved 22s and 23.8s reference frames, tracked reference notes and current rendering code. Neither `references/technical/axon.txt` nor `references/technical/embers-foundry.txt` was available for direct review.
+- R2–R6 · Rebalanced glass, stone and amber sampling and the point light profile at the existing two quality tiers. Shared the scroll orbit and pointer projection across the draw and fluid passes. Native 380svh travel with 0.48s damping moves from the whole pavilion through a side view to the cropped screens. The 110svh finale expands Nhi Ly’s roof photograph beside the credits. At 1710×854 DPR 2 the browser loaded 5472px for a peak 3762px demand. Narrow and reduced-motion layouts flow normally.
+- R7 · Actual Chrome full-window local test at 90% (1900×949) and 100% (1710×854) measured 3606px and 3245px travel with medium GPU quality. The 60% canvas returned to 1199px and 1079px wide respectively. The initial live zoom sample had unsettled offsets. Repeated at 100% after reload and restored 90%. The production tests cover resizing, keyboard credits and return, reduced motion, framebuffer failure and context disposal.
+- R8 · Local evidence in `artifacts/qa/09D/`. Reviewed `comparison.jpg`, `final.jpg`, `closing.jpg`, `restore.jpg` and frames from `desktop.mp4` and `touch.mp4`. At 1440×900 without recording, entry frame p95 was 16.8ms, handoff maximum 33.4ms and slow pointer p95 33.4ms. Quality dropped to low during sustained input. Fast emulated touch p95 was 83.3ms during recording and 16.7ms on separate replay. See `bench.log`, `touch.log`, `phonePerf.log`. Browser frame intervals and point draw submissions only. Physical phones and GPU execution times unverified.
+- Production build, formatting, lint, typecheck, 10 unit and 78 browser tests passed. Earlier intermittent End → Home and renderer recreation issues remain documented below. Awaiting user approval before 09E.
+
+## Six landscape phases · b8db29b · approved
 
 - R1 · Chrome on 3172/#garden at 90% showed the fallback. The same window measured 1710×854 at default zoom with motion enabled and timeline support. The old 2:1 cutoff failed. Reproduced zero animations at 1900×949 with cached CSS. Removed the ratio gate, checked the rebuilt preview in the original tab and measured 4365px sticky travel at 1900×949.
 - R2–R3 · Full-bleed opening, moving deck detail, leftward contraction, masked stair and roof, staggered captions, roof takeover and dark stepped release. Native 460svh travel and 0.48s damping. In-flow fallback at widths ≤900px, heights below 560px, reduced motion or missing support.
-- R4 · Inspected the seven matched 1440×900 positions in `artifacts/qa/09C-six/compare.jpg` and sampled frames of `before.mp4` and `final.mp4` (120px wheel every 125ms, reverse and interrupted bursts). Corrected title overlap and compact caption clipping. Checked mobile and reduced-motion renders. Production build and targeted lint/format passed. Passage, pacing and transitions passed 27/28, with the known mobile End → Home timeout passing separately (`regression.log`, `retest.log`). Stage 09D remains gated.
+- R4 · Inspected the seven matched 1440×900 positions in `artifacts/qa/09C-six/compare.jpg` and sampled frames of `before.mp4` and `final.mp4` (120px wheel every 125ms, reverse and interrupted bursts). Corrected title overlap and compact caption clipping. Checked mobile and reduced-motion renders. Production build and targeted lint/format passed. Passage, pacing and transitions passed 27/28, with the known mobile End → Home timeout passing separately (`regression.log`, `retest.log`). Approval recorded after bb9caf4.
 
 ## Previous architecture & nature motion revision · 6ae4330
 

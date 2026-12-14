@@ -3,8 +3,8 @@ type Block = { min: Triple; max: Triple; tint: Triple; weight: number };
 
 const stone: Triple = [0.88, 0.86, 0.81];
 const silver: Triple = [0.76, 0.83, 0.88];
-const amber: Triple = [1, 0.51, 0.24];
-const glass: Triple = [0.32, 0.44, 0.55];
+const amber: Triple = [1, 0.49, 0.17];
+const glass: Triple = [0.49, 0.69, 0.84];
 
 function model() {
   const blocks: Block[] = [];
@@ -26,7 +26,7 @@ function model() {
   for (let i = 0; i < 5; i++) {
     slab(-1.5, -1, 4, 5.9 - i * 0.42, -0.57 + i * 0.16, 0.115);
   }
-  box([-5.9, 0.24, -2.6], [5.7, 2.77, 1.88], glass, 1.55);
+  box([-5.9, 0.24, -2.6], [5.7, 2.77, 1.88], glass, 3.2);
   for (let i = -5; i <= 5; i++)
     box([i, 0.24, 1.88], [i + 0.045, 2.77, 1.93], silver, 12);
   for (let i = -2; i < 2; i++)
@@ -34,12 +34,12 @@ function model() {
   box([-5.95, 0.24, 1.9], [-3, 2.77, 2.68], stone, 1.45);
   for (let i = 0; i < 18; i++) {
     const x = -2.95 + i * 0.102;
-    box([x, 0.24, 2], [x + 0.038, 2.77, 2.13], amber, 7);
+    box([x, 0.24, 2], [x + 0.038, 2.77, 2.13], amber, 5);
   }
   box([4.3, 0.24, 1.94], [4.74, 2.77, 2.8], stone, 1.6);
   box([-6, 2.69, 1.95], [5.85, 2.75, 2.05], amber, 26);
   slab(-7.3, -3, 6.65, 3.05, 2.77, 0.23);
-  box([-3, 3, -2.7], [5.7, 5.14, 1.48], glass, 1.55);
+  box([-3, 3, -2.7], [5.7, 5.14, 1.48], glass, 3.2);
   for (let i = -3; i < 6; i++)
     box([i, 3, 1.48], [i + 0.035, 5.14, 1.55], stone, 8);
   for (let i = 0; i < 27; i++) {
@@ -48,11 +48,11 @@ function model() {
   }
   for (let i = 0; i < 27; i++) {
     const z = 1.84 - i * 0.157;
-    box([5.7, 3, z], [5.78, 5.14, z + 0.04], amber, 7);
+    box([5.7, 3, z], [5.78, 5.14, z + 0.04], amber, 5);
   }
   box([-3, 3, 1.56], [2.15, 3.045, 1.62], amber, 20);
   slab(-3.85, -3, 6.24, 2.23, 5.14, 0.2);
-  box([-4.78, 0.24, 0.3], [-3.48, 5.86, 2.76], stone, 3);
+  box([-4.78, 0.24, 0.3], [-3.48, 5.86, 2.76], stone, 3.8);
   return blocks;
 }
 
@@ -118,13 +118,16 @@ export function pavilion(count: number) {
       axis === 1
         ? 1
         : tint === glass
-          ? 0.46 + 1.25 * Math.pow(Math.sin(x * 1.52 + z * 0.5), 4)
+          ? 0.66 + 1.25 * Math.pow(Math.sin(x * 1.52 + z * 0.5), 4)
           : 0.6 + 0.58 * Math.min(1, Math.abs(y - level) * 1.5);
     const light =
       shade *
-      (axis === 0 ? 0.47 : axis === 1 ? 0.77 : 1.55) *
+      (axis === 0 ? 0.73 : axis === 1 ? 1.1 : 1.55) *
       (0.53 + random() * 0.62);
-    for (const k of [0, 1, 2] as const) colors[i * 3 + k] = light * tint[k];
+    const wash = tint === glass ? Math.exp(-Math.abs(level - y) * 1.8) : 0;
+    for (const k of [0, 1, 2] as const)
+      colors[i * 3 + k] =
+        light * (tint[k] + wash * amber[k]) * (tint === amber ? 1.65 : 1);
     i++;
   }
   return { origins, colors };

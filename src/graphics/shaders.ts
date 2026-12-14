@@ -28,7 +28,7 @@ float wake(){
  vec2 b=(path.zw-path.xy)*vec2(1.,.5);
  vec2 r=a-b*clamp(dot(a,b)/max(dot(b,b),1e-9),0.,1.);
  float speed=length(impulse);
- float radius=.024+.009*speed;
+ float radius=.032+.011*speed;
  return exp(-dot(r,r)/(radius*radius))*(1.-exp(-speed*dt*58.));
 }
 `;
@@ -41,7 +41,7 @@ void main(){
  v=texture(source,uv-v*vec2(1.,2.)*dt).xy*exp(-3.4*dt);
  vec2 axis=vec2(-impulse.y,impulse.x);
  float wave=sin(dot(uv,vec2(86.,47.)))+.45*sin(dot(uv,vec2(177.,-83.)));
- v+=wake()*(impulse*.43+axis*.32*wave);
+ v+=wake()*(impulse*.54+axis*.38*wave);
  result=vec4(edge(clamp(v,vec2(-1.6),vec2(1.6))),0.,0.);
 }`;
 
@@ -87,8 +87,13 @@ void main(){
 
 const projection = `
 uniform vec2 gaze;
+uniform vec2 orbit;
 vec2 screen(vec3 p){
- p.xy+=gaze*(1.-p.z)*.085;
+ vec2 a=orbit+gaze*.13;
+ vec3 q=vec3(p.xy,(p.z-1.)*1.4);
+ q.xz=mat2(cos(a.x),sin(a.x),-sin(a.x),cos(a.x))*q.xz;
+ q.yz=mat2(cos(a.y),sin(a.y),-sin(a.y),cos(a.y))*q.yz;
+ p=vec3(q.xy,1.+q.z/1.4);
  return .5+p.xy*vec2(1.,2.)/max(.35,p.z);
 }`;
 
@@ -109,7 +114,7 @@ void main(){
  float phase=origin.w*6.283185+sin(73.*p.x+95.*p.y);
  vec3 drift=vec3(field,0.)+length(field)*vec3(.38*cos(phase),.5*sin(phase),sin(phase*2.));
  vec3 force=drift*(14.+9.*origin.w)*p.z*ink;
- v=(v+(force-62.*delta)*dt)*exp(-9.*dt);
+ v=(v+(force-53.*delta)*dt)*exp(-8.6*dt);
  delta=clamp(delta+dt*v,vec3(-.2),vec3(.2));
  if(any(isnan(delta))||any(isinf(v))){delta=vec3(0.);v=vec3(0.);}
  result=vec4(delta,ink);
@@ -135,7 +140,7 @@ void main(){
  gl_Position=vec4(2.*screen(p)-1.,0.,1.);
  float size=pointSize*(.84+.32*position.w)*inversesqrt(p.z);
  gl_PointSize=max(1.45,size);
- light=tint*min(1.,size*size/2.1)*(.75+.56*state.w)*clamp(1.05-.38*(p.z-1.),.92,1.14);
+ light=tint*min(1.,size*size/2.1)*(1.05+.71*state.w)*clamp(1.05-.38*(p.z-1.),.92,1.14);
 }`;
 export const fragment = `
 precision highp float;
@@ -143,5 +148,6 @@ in vec3 light;
 out vec4 color;
 void main(){
  vec2 r=gl_PointCoord*2.-1.;
- color=vec4(light,1.-smoothstep(.0,1.,dot(r,r)));
+ float d=dot(r,r);
+ color=vec4(light, .72*(1.-smoothstep(0.,.42,d))+.28*(1.-smoothstep(.0,1.,d)));
 }`;

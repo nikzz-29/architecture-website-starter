@@ -73,14 +73,8 @@ export function Surface() {
     };
   }, []);
   return (
-    <>
-      <div ref={ref} className={styles.surface} aria-hidden="true">
-        {enabled && <Live />}
-      </div>
-      <div className={styles.cue}>
-        <span>Move across the pavilion</span>
-        <span>Swipe across the pavilion</span>
-      </div>
-    </>
+    <div ref={ref} className={styles.surface} aria-hidden="true">
+      {enabled && <Live />}
+    </div>
   );
 }

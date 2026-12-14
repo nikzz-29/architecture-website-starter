@@ -74,6 +74,7 @@ export function simulation(
       impulse: { value: new T.Vector2() },
       path: { value: new T.Vector4() },
       dt: { value: 0 },
+      orbit: { value: new T.Vector2() },
       gaze: { value: new T.Vector2() },
       pointSize: { value: 1 },
     };
@@ -148,11 +149,18 @@ export function simulation(
       integrate(points.write, points.read, points.read.textures[1]);
       points.swap();
     }
+    function frame(progress: number) {
+      const arc = Math.sin(progress * Math.PI * 2);
+      uniforms.orbit.value.set(
+        arc * 0.22,
+        0.085 * Math.sin(progress * Math.PI * 3),
+      );
+    }
     function draw() {
       renderer.setRenderTarget(null);
       uniforms.displacement.value = points.read.texture;
       uniforms.pointSize.value =
-        (renderer.domElement.width / 680) * (low ? 1.8 : 1);
+        (renderer.domElement.width / 495) * (low ? 1.8 : 1);
       renderer.render(cloud, camera);
     }
     function clear() {
@@ -162,7 +170,7 @@ export function simulation(
         renderer.clear();
       }
     }
-    return { step, draw, clear, dispose };
+    return { frame, step, draw, clear, dispose };
   } catch (error) {
     dispose();
     throw error;

@@ -20,6 +20,31 @@ export function mount(
   const renderer = new WebGLRenderer({ canvas, context });
   renderer.setClearColor(0, 0);
   const gl = context;
+  const framing = canvas.closest("[data-framing]");
+  let cameraFrame = 0;
+  let followUntil = 0;
+  let angleProgress = -1;
+  function compose() {
+    const progress = framing
+      ?.getAnimations()[0]
+      ?.effect?.getComputedTiming().progress;
+    const next = progress ?? 0;
+    sim?.frame(next);
+    const changed = angleProgress !== next;
+    angleProgress = next;
+    return changed;
+  }
+  function follow(time: number) {
+    cameraFrame = 0;
+    if (!active() || !sim) return;
+    if (!frame && compose()) sim.draw();
+    if (time < followUntil) cameraFrame = requestAnimationFrame(follow);
+  }
+  function scroll() {
+    if (!active() || !framing?.getAnimations().length) return;
+    followUntil = performance.now() + 500;
+    if (!cameraFrame) cameraFrame = requestAnimationFrame(follow);
+  }
   let shaderError = false;
   renderer.debug.onShaderError = () => {
     shaderError = true;
@@ -63,6 +88,8 @@ export function mount(
   function pause() {
     cancelPresentation();
     reset();
+    cancelAnimationFrame(cameraFrame);
+    cameraFrame = 0;
     cancelAnimationFrame(frame);
     frame = last = remaining = 0;
   }
@@ -96,6 +123,7 @@ export function mount(
       );
       renderer.setSize(width, Math.round(width / 2), false);
       sim.clear();
+      compose();
       sim.step(1 / 60);
       sim.draw();
       if (shaderError || gl.isContextLost() || gl.getError() !== gl.NO_ERROR) {
@@ -129,6 +157,7 @@ export function mount(
       last = 0;
       return;
     }
+    compose();
     const dt = frameTime(ms);
     const steps = dt > 1 / 48 ? 2 : 1;
     for (let i = 0; i < steps; i++) sim.step(dt / steps, move);
@@ -168,6 +197,7 @@ export function mount(
   canvas.addEventListener("pointerup", reset, options);
   canvas.addEventListener("webglcontextlost", dispose, options);
   document.addEventListener("visibilitychange", refresh, options);
+  window.addEventListener("scroll", scroll, options);
   window.addEventListener("resize", refresh, options);
   return dispose;
 }

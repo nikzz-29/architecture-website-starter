@@ -58,3 +58,52 @@ test.describe("interactive study", () => {
     await expect(active).toHaveCount(1);
   });
 });
+
+test.describe("pavilion choreography", () => {
+  test.use({ javaScriptEnabled: true, reducedMotion: "no-preference" });
+  test("wide framing reverses, resizes and gives keyboard access to credits", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1900, height: 949 });
+    await page.goto("/#study");
+    const study = page.locator("#study");
+    const pose = async (progress: number) =>
+      study.evaluate(async (host, value) => {
+        const stage = host.firstElementChild;
+        const frame = host.querySelector("[data-framing]");
+        if (!stage || !frame) throw Error("Missing pavilion framing");
+        const distance = host.clientHeight - stage.clientHeight;
+        scrollTo(
+          0,
+          scrollY + host.getBoundingClientRect().top + distance * value,
+        );
+        await new Promise<void>((resolve) =>
+          requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+        );
+        return {
+          distance,
+          top: stage.getBoundingClientRect().top,
+          width: frame.getBoundingClientRect().width,
+        };
+      }, progress);
+    const start = await pose(0);
+    expect(start.distance).toBeGreaterThan(3000);
+    const full = await pose(0.2);
+    expect(full.width).toBeGreaterThan(start.width * 1.2);
+    expect(Math.abs((await pose(0.8)).top)).toBeLessThan(1);
+    expect(await pose(0.2)).toEqual(full);
+    await page.setViewportSize({ width: 1200, height: 600 });
+    expect((await pose(0.5)).distance).toBeGreaterThan(2000);
+    const credits = study.getByRole("link", { name: "Image credits" });
+    await credits.focus();
+    await page.keyboard.press("Enter");
+    await expect(
+      page.getByRole("heading", { name: "Image credits" }),
+    ).toBeInViewport();
+    await page.keyboard.press("Tab");
+    const back = page.getByRole("link", { name: "Back to top" });
+    await expect(back).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL(/#top$/);
+  });
+});

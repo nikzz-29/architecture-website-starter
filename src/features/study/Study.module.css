@@ -1,30 +1,45 @@
 .study {
   background: var(--graphite);
   isolation: isolate;
-  padding: clamp(36px, 4vw, 82px) 0 0;
+}
+.exhibit {
+  position: relative;
+  overflow: clip;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  padding: 72px var(--gutter) 32px;
+  background: radial-gradient(ellipse at 60% 48%, #252520, #101112 70%);
 }
 .study header {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 0 var(--gutter);
-  flex-wrap: wrap;
+  order: -1;
+  pointer-events: none;
 }
-.study h2 {
-  margin: 0;
-  font-size: clamp(38px, 5.5vw, 110px);
-  line-height: 1.04;
-  font-weight: 450;
-  letter-spacing: -0.065em;
-}
+.study h2,
+.notes h3,
 .study p {
   margin: 0;
+}
+.study h2 {
+  font-size: clamp(48px, 9vw, 150px);
+  line-height: 0.91;
+  letter-spacing: -0.078em;
+  font-weight: 430;
+}
+.study header p {
+  margin-top: 18px;
+  color: #e8c3a7;
+}
+.study p {
   letter-spacing: -0.02em;
-  color: var(--muted);
+  font-size: clamp(15px, 1.22vw, 21px);
+  line-height: 1.45;
 }
 .stage {
+  mix-blend-mode: screen;
   position: relative;
+  width: 100%;
+  aspect-ratio: 2;
 }
 .stage img {
   display: block;
@@ -33,13 +48,44 @@
   pointer-events: none;
   mix-blend-mode: screen;
 }
-@media (max-width: 700px) {
-  .stage {
-    margin-top: 24px;
-  }
-  .study header {
-    flex-direction: column;
-  }
+.notes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: var(--gap);
+  pointer-events: none;
+}
+.notes article {
+  border-top: 1px solid #efceb478;
+  padding-top: 16px;
+}
+.notes h3 {
+  font-size: clamp(23px, min(2.4vw, 4svh), 47px);
+  letter-spacing: -0.055em;
+  font-weight: 480;
+  line-height: 1.08;
+  margin-bottom: 0.5em;
+}
+.notes p {
+  max-width: 38ch;
+  color: #d4d1cb;
+}
+.next {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: inherit;
+  text-decoration: none;
+  width: fit-content;
+  min-height: 44px;
+  font-size: 15px;
+}
+.next span {
+  color: #f19972;
+  font-size: 22px;
+  transition: translate var(--control) var(--settle);
+}
+.next:hover span {
+  translate: 0 4px;
 }
 .surface {
   position: absolute;
@@ -63,11 +109,12 @@
 .cue {
   visibility: hidden;
   text-align: center;
-  padding: 0 0 32px;
-  color: var(--muted);
+  margin-top: -22px;
+  color: #eacbb4;
+  pointer-events: none;
   font-size: 14px;
 }
-.stage:has(canvas[data-quality]) .cue {
+.stage:has(canvas[data-quality]) + .cue {
   visibility: visible;
 }
 .cue span:last-child {
@@ -79,5 +126,320 @@
   }
   .cue span:last-child {
     display: inline;
+  }
+}
+@media (width <= 650px) {
+  .stage {
+    width: 112%;
+    margin-left: -6%;
+  }
+  .study h2 span {
+    display: block;
+  }
+  .study h2 {
+    font-size: 17vw;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (width > 900px) and (height >= 560px) {
+  @supports (animation-timeline: view()) and (animation-range: contain 100%) {
+    .study {
+      height: 480svh;
+      view-timeline-name: --pavilion;
+    }
+    .exhibit {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      display: block;
+      padding: 0;
+      isolation: isolate;
+      animation: unfold auto linear both;
+      animation-timeline: --pavilion;
+      animation-range: entry 0% entry 100%;
+    }
+    .exhibit::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(107deg, #47352660, transparent 45%),
+        radial-gradient(ellipse, #34404755, transparent 68%);
+    }
+    .stage {
+      position: absolute;
+      width: min(100vw, 158svh);
+      left: 50%;
+      top: 50%;
+      translate: -50% -50%;
+      height: auto;
+    }
+    .cue {
+      position: absolute;
+      bottom: 3.3%;
+      left: 0;
+      width: 100%;
+      font-size: clamp(14px, 1.08vw, 19px);
+    }
+    .study header {
+      position: absolute;
+      top: 12%;
+      width: 100%;
+      left: 0;
+    }
+
+    .study h2 span {
+      display: block;
+    }
+    .study header p {
+      position: absolute;
+      top: -3svh;
+      right: var(--gutter);
+      margin: 0;
+      max-width: 28ch;
+      text-align: right;
+    }
+
+    .study h2 {
+      font-size: min(9vw, 15svh);
+      position: absolute;
+      left: var(--gutter);
+      width: 38%;
+      transform-origin: top left;
+    }
+    .exhibit::after {
+      position: absolute;
+      content: "";
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(120deg, #101112 10%, #30291f 70%, #322821);
+      clip-path: inset(0 100% 0 0);
+    }
+    .cue::before {
+      content: "↔";
+      color: #ee996e;
+      margin-right: 10px;
+      font-size: 1.25em;
+    }
+
+    .notes {
+      position: absolute;
+      inset: 0;
+      display: block;
+    }
+    .notes article {
+      position: absolute;
+      width: 28%;
+      bottom: 11%;
+      left: var(--gutter);
+      padding: clamp(14px, min(1.65vw, 2.4svh), 32px);
+      background: #201f1cf2;
+      border-top: 2px solid #edab80;
+    }
+    .notes article:nth-child(2) {
+      background: #e8e4da;
+      color: #1c1c18;
+      bottom: auto;
+      top: 51svh;
+    }
+    .notes article:nth-child(2) p {
+      color: inherit;
+    }
+    .notes article:last-child {
+      left: auto;
+      right: var(--gutter);
+    }
+    .study p {
+      font-size: clamp(14px, min(1.22vw, 2.2svh), 21px);
+    }
+    .next {
+      position: absolute;
+      right: var(--gutter);
+      bottom: 2%;
+    }
+    .stage,
+    .study h2,
+    .study h2 span,
+    .study header p,
+    .notes article,
+    .exhibit::before,
+    .exhibit::after {
+      animation: frame auto cubic-bezier(0.36, 0.1, 0.56, 1) both;
+      animation-timeline: --pavilion;
+      animation-range: contain 0% contain 100%;
+    }
+    .study h2 {
+      animation-name: title;
+    }
+    .exhibit::after {
+      animation-name: screen;
+    }
+    .study header p {
+      animation-name: context;
+    }
+    .study h2 span {
+      animation-name: planes;
+    }
+    .notes article:first-child {
+      animation-name: weight;
+    }
+    .notes article:nth-child(2) {
+      animation-name: fins;
+    }
+    .notes article:last-child {
+      animation-name: trace;
+    }
+    .exhibit::before {
+      animation-name: light;
+    }
+  }
+}
+@keyframes frame {
+  0% {
+    transform: translate(15%, 4%) scale(0.71);
+    clip-path: inset(0 4% 0 4%);
+  }
+  20% {
+    transform: translate(3%, 4%) scale(0.94);
+    clip-path: inset(0 0 -15%);
+  }
+  40% {
+    transform: translate(15%, -6%) scale(0.67);
+  }
+  60% {
+    transform: translate(15%, 7%) scale(0.8);
+  }
+  80% {
+    transform: translate(-13%, 6%) scale(0.77);
+    clip-path: inset(0 0 -15%);
+  }
+  100% {
+    transform: translate(-31%, 8%) scale(1.13);
+    clip-path: inset(9% 9% 20% 0);
+  }
+}
+@keyframes title {
+  0% {
+    transform: scale(1);
+  }
+  20% {
+    transform: translateY(-21%) scale(0.48);
+  }
+  34%,
+  40% {
+    transform: translateY(44svh) scale(0.66);
+  }
+  62% {
+    transform: translateY(41svh) scale(0.68);
+  }
+  70% {
+    transform: translate(78%, 0) scale(0.49);
+  }
+  80% {
+    transform: translateX(176%) scale(0.66);
+  }
+  100% {
+    transform: translateX(169%) scale(0.82);
+  }
+}
+@keyframes planes {
+  0%,
+  40%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(30%);
+  }
+  60% {
+    transform: translateX(15%);
+  }
+  80% {
+    transform: translateX(27%);
+  }
+}
+@keyframes weight {
+  0%,
+  9% {
+    clip-path: inset(0);
+  }
+  20%,
+  100% {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+@keyframes fins {
+  0%,
+  31% {
+    clip-path: inset(100% 0 0);
+    transform: translateY(-38svh);
+  }
+  41%,
+  60% {
+    clip-path: inset(0);
+    transform: translateY(-38svh);
+  }
+  68%,
+  100% {
+    clip-path: inset(0 100% 0 0);
+    transform: translateY(-38svh);
+  }
+}
+@keyframes trace {
+  0%,
+  65% {
+    clip-path: inset(0 0 0 100%);
+  }
+  80%,
+  100% {
+    clip-path: inset(0);
+  }
+}
+@keyframes light {
+  0% {
+    transform: scale(1.7) translateX(13%);
+  }
+  60% {
+    transform: scale(1.7) translateX(-16%);
+  }
+  100% {
+    transform: scale(1.7) translateX(-30%);
+  }
+}
+
+@keyframes context {
+  0%,
+  61% {
+    clip-path: inset(0);
+    transform: none;
+  }
+  67% {
+    clip-path: inset(0 0 0 100%);
+    transform: none;
+  }
+  72% {
+    clip-path: inset(0 0 0 100%);
+    transform: translateX(calc(-94vw + 100%));
+  }
+  81%,
+  100% {
+    clip-path: inset(0);
+    transform: translateX(calc(-94vw + 100%));
+  }
+}
+@keyframes screen {
+  0%,
+  70% {
+    clip-path: inset(0 100% 0 0);
+  }
+  100% {
+    clip-path: inset(0 33% 0 0);
+  }
+}
+@keyframes unfold {
+  from {
+    clip-path: inset(0 0 0 38%);
+  }
+  to {
+    clip-path: inset(0);
   }
 }

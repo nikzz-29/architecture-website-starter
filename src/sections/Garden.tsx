@@ -13,19 +13,11 @@ function LandscapePhoto({ view, alt }: { view: View; alt: string }) {
   return (
     <picture>
       <source
-        media={
-          view === "steps"
-            ? "(max-width: 700px) and (max-resolution: 2dppx), (max-width: 2300px) and (max-height: 1450px) and (max-resolution: 1dppx)"
-            : "(max-width: 700px) and (max-resolution: 2dppx), (max-width: 1200px) and (max-resolution: 1dppx)"
-        }
+        media="(max-width: 700px) and (max-resolution: 2dppx), (max-width: 1150px) and (max-height: 820px) and (max-resolution: 1dppx)"
         srcSet={`${path}-1440.jpg`}
       />
       <source
-        media={
-          view === "canopy"
-            ? "(max-width: 900px) and (max-resolution: 2dppx), (max-width: 2300px) and (max-height: 1450px) and (max-resolution: 1dppx)"
-            : "(max-width: 1950px) and (max-height: 1100px) and (max-resolution: 2dppx), (max-width: 2300px) and (max-height: 1450px) and (max-resolution: 1dppx)"
-        }
+        media="(max-width: 900px) and (max-resolution: 2dppx), (max-width: 2050px) and (max-height: 1450px) and (max-resolution: 1dppx)"
         srcSet={`${path}-2560.jpg`}
       />
       <Image

@@ -155,16 +155,15 @@
     margin-top: 14px;
   }
 }
-@media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (width > 900px) and (min-height: 650px) and (max-aspect-ratio: 2/1) {
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (width > 900px) and (min-height: 560px) {
   @supports (animation-timeline: view()) and (animation-range: contain 100%) {
     .garden {
-      height: 500svh;
+      height: 560svh;
       view-timeline-name: --ground;
     }
     .stage {
-      --band: clamp(134px, 16.4svh, 176px);
-      --photo-edge: max(19%, calc(var(--band) + 2.7%));
-      --detail-edge: calc(var(--photo-edge) + 2%);
+      --band: clamp(143px, 17.5svh, 205px);
+      --edge: calc(var(--band) + 2.5%);
       --column: calc((100% - 2 * var(--gutter)) / 3);
       display: block;
       position: sticky;
@@ -172,7 +171,7 @@
       height: 100svh;
       padding: 0;
       overflow: clip;
-      background: #222820;
+      background: #e7e5d8;
       animation: enter auto var(--settle) backwards;
       animation-timeline: --ground;
       animation-range: entry 0% entry 100%;
@@ -195,23 +194,39 @@
       background: none;
     }
     .heading {
+      inset: 0;
       display: block;
       z-index: 4;
-      left: var(--gutter);
-      width: 43%;
-      top: 12%;
-      padding: clamp(15px, 2vw, 34px);
-      background: #e7e5d8;
-      color: #1f241d;
-      border-top: 1px solid #bcbea6;
+      pointer-events: none;
+    }
+    .line {
+      position: absolute;
+      transform-origin: top left;
+      width: max-content;
+      color: var(--paper);
+      text-shadow: 0 2px 24px #10151075;
     }
     .heading h2 {
-      font-size: min(6.7vw, 10.1svh);
+      font-size: min(11.6vw, 18svh);
     }
     .heading p {
-      max-width: 31ch;
-      margin-top: clamp(12px, 1.5svh, 24px);
-      font-size: clamp(14px, 1.14vw, 21px);
+      position: absolute;
+      right: var(--gutter);
+      width: min(29vw, 40ch);
+      padding: clamp(14px, 1.35vw, 25px);
+      font-size: clamp(14px, min(1.25vw, 2.1svh), 22px);
+      background: #e7e5d8;
+      color: #20251e;
+    }
+    .canopy .photo::after,
+    .steps .photo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, #0b120dc9, transparent 88%),
+        linear-gradient(0deg, #1015108c, transparent 60%);
+      pointer-events: none;
     }
     .photo {
       outline: 1px solid #d5dac055;
@@ -224,10 +239,10 @@
       z-index: 1;
     }
     .steps .photo {
-      z-index: 3;
+      z-index: 2;
     }
     .roof .photo {
-      z-index: 2;
+      z-index: 3;
     }
     .roof .photo::after {
       content: "";
@@ -235,7 +250,7 @@
       inset: 0;
       pointer-events: none;
       background:
-        linear-gradient(153deg, #12171380, transparent 53%),
+        linear-gradient(153deg, #121713bf, transparent 76%),
         linear-gradient(0deg, #101112bf, transparent 73%);
     }
     .detail {
@@ -248,12 +263,15 @@
       height: 100%;
     }
     .caption {
+      --pad: clamp(11px, min(1.35vw, 1.7svh), 20px);
+      --closed: calc(2 * var(--pad) + clamp(20px, min(2.1vw, 3.55svh), 40px));
       position: absolute;
       z-index: 5;
       width: var(--column);
-      bottom: 3%;
+      bottom: 2.5%;
+      overflow: hidden;
       height: var(--band);
-      padding: clamp(12px, 1.55vw, 23px);
+      padding: var(--pad);
       background: #23281f;
       border: 1px solid #d5dac047;
       color: var(--paper);
@@ -263,7 +281,7 @@
     }
     .steps .caption {
       left: calc(var(--gutter) + var(--column));
-      padding-inline: clamp(12px, 1.55vw, 23px);
+      padding-inline: var(--pad);
       background: #292e24;
       border-color: #d5dac047;
       border-inline-width: 0;
@@ -273,10 +291,11 @@
       background: #23271f;
     }
     .caption h3 {
-      font-size: clamp(19px, 2.03vw, 38px);
+      font-size: clamp(19px, min(2vw, 3.4svh), 38px);
     }
     .caption p {
-      font-size: clamp(14px, min(1.13vw, 2.1svh), 19px);
+      margin-top: calc(var(--pad) + 2px);
+      font-size: clamp(14px, min(1.08vw, 1.95svh), 19px);
     }
     .caption::before {
       content: "";
@@ -289,9 +308,11 @@
       transform-origin: left center;
     }
     .stage::before,
-    .heading,
+    .heading p,
     .line,
-    .heading h2,
+    .heading h2 span,
+    .canopy .photo::after,
+    .steps .photo::after,
     .photo,
     .photo img,
     .caption,
@@ -306,14 +327,20 @@
     .stage::before {
       animation-name: groundTone;
     }
-    .heading {
+    .heading p {
       animation-name: editorial;
     }
     .line {
-      animation-name: titleMask;
+      animation-name: headline;
     }
-    .heading h2 {
+    .heading h2 span {
       animation-name: typeset;
+    }
+    .canopy .photo::after {
+      animation-name: canopyShade;
+    }
+    .steps .photo::after {
+      animation-name: stairShade;
     }
     .canopy .photo img {
       animation-name: canopyDepth;
@@ -368,295 +395,377 @@
     clip-path: inset(0);
   }
 }
+
 @keyframes groundTone {
   0%,
-  62% {
+  15% {
+    opacity: 1;
+  }
+  35%,
+  55% {
     opacity: 0;
   }
+  76%,
   100% {
     opacity: 1;
   }
 }
 @keyframes editorial {
   0% {
-    top: 12%;
-    width: 43%;
-    clip-path: inset(0 0 0 0);
+    top: 59%;
   }
-  24% {
-    top: 10%;
-    width: 40%;
-    clip-path: inset(0);
+  15% {
+    top: 54%;
   }
-  47% {
-    top: 8%;
-    width: 34%;
-    clip-path: inset(0);
+  35%,
+  55% {
+    top: 9%;
   }
-  72% {
-    top: 8.5%;
-    width: 33%;
-    clip-path: inset(0);
+  66%,
+  90% {
+    top: 46%;
   }
   100% {
-    top: 9%;
-    width: 38%;
-    clip-path: inset(0 7% 0 0);
+    top: 10%;
   }
 }
-@keyframes titleMask {
-  from {
-    clip-path: inset(-8% -4% -4% 0);
+@keyframes headline {
+  0% {
+    left: 4%;
+    top: 43%;
+    transform: scale(1);
   }
-  26%,
+  15% {
+    left: 4%;
+    top: 12%;
+    transform: scale(0.88);
+  }
+  35% {
+    left: 5%;
+    top: 24%;
+    transform: scale(0.56);
+  }
+  55% {
+    left: 29%;
+    top: 14%;
+    transform: scale(0.53);
+  }
+  75% {
+    left: 32%;
+    top: 16%;
+    transform: scale(0.77);
+  }
+  90% {
+    left: 5%;
+    top: 14%;
+    transform: scale(0.93);
+  }
   100% {
-    clip-path: inset(-8% -4% -16% 0);
+    left: 4%;
+    top: 9%;
+    transform: scale(0.56);
   }
 }
 @keyframes typeset {
   0% {
-    font-size: min(6.7vw, 10.1svh);
+    transform: translateX(0);
   }
-  26% {
-    font-size: min(5.95vw, 9.5svh);
+  15% {
+    transform: translateX(30%);
   }
-  49% {
-    font-size: min(4.55vw, 7.6svh);
+  35% {
+    transform: translateX(0);
   }
-  72% {
-    font-size: min(4.15vw, 7.3svh);
+  55% {
+    transform: translateX(15%);
   }
+  75% {
+    transform: translateX(37%);
+  }
+  90%,
   100% {
-    font-size: min(4.45vw, 7.6svh);
+    transform: translateX(0);
   }
 }
 @keyframes canopy {
   0% {
-    inset: 8% var(--gutter) var(--photo-edge) 34%;
+    inset: 0;
     clip-path: inset(0);
   }
-  22% {
-    inset: 8% 23% var(--photo-edge) 28%;
+  15% {
+    inset: 0 0 0 0;
+    clip-path: inset(0 3% 6% 3%);
+  }
+  35% {
+    inset: 8% 44% 15% 3%;
     clip-path: inset(0);
   }
-  46% {
-    inset: 26% 43% var(--detail-edge) var(--gutter);
-    clip-path: inset(0);
+  55% {
+    inset: 21% 64% var(--edge) 3%;
   }
-  72% {
-    inset: 31% 57% var(--photo-edge) var(--gutter);
-    clip-path: inset(0 0 0 0);
+  75% {
+    inset: 0 66% 52% 0;
+  }
+  90% {
+    inset: 0 72% 44% 0;
   }
   100% {
-    inset: 35% 64% var(--photo-edge) var(--gutter);
-    clip-path: inset(0 0 0 0);
+    inset: 37% 80% var(--edge) 3%;
   }
 }
 @keyframes canopyDepth {
   0% {
-    transform: scale(1.1);
-    object-position: 54% 46%;
+    transform: scale(1.16);
+    object-position: 55% 40%;
   }
-  24% {
-    transform: scale(1.02);
-    object-position: 50% 51%;
+  15% {
+    transform: scale(1);
+    object-position: 55% 83%;
   }
-  52% {
-    transform: scale(1.07);
-    object-position: 56% 65%;
+  35% {
+    transform: scale(1.06);
+    object-position: 45% 60%;
+  }
+  55% {
+    transform: scale(1);
+    object-position: 58% 65%;
   }
   100% {
-    transform: scale(1.02);
-    object-position: 56% 70%;
+    transform: scale(1.12);
+    object-position: 53% 74%;
+  }
+}
+@keyframes canopyShade {
+  0%,
+  35% {
+    opacity: 1;
+  }
+  54%,
+  75% {
+    opacity: 0;
+  }
+  90%,
+  100% {
+    opacity: 1;
   }
 }
 @keyframes steps {
-  0% {
-    inset: 32% var(--gutter) 42% 77%;
-    clip-path: inset(0 0 18% 0);
+  0%,
+  15% {
+    inset: 12% 0 10% 62%;
+    clip-path: inset(0 0 0 100%);
   }
-  24% {
-    inset: 13% var(--gutter) 40% 62%;
+  35% {
+    inset: 21% 3% 11% 50%;
     clip-path: inset(0);
   }
-  47% {
-    inset: 10% var(--gutter) 43% 56%;
-    clip-path: inset(0);
+  55% {
+    inset: 0 26% 13% 28%;
   }
-  72% {
-    inset: 20% 27% var(--photo-edge) 38%;
-    clip-path: inset(0);
+  75% {
+    inset: 43% 58% var(--edge) 3%;
+  }
+  90% {
+    inset: 48% 71% var(--edge) 0;
   }
   100% {
-    inset: 46% 52% var(--photo-edge) 30%;
-    clip-path: inset(0);
+    inset: 37% 62% var(--edge) 20%;
   }
 }
 @keyframes stepsDepth {
-  0% {
-    transform: scale(1.11);
-    object-position: 56% 63%;
+  15% {
+    transform: scale(1.23);
+    object-position: 73% 80%;
   }
-  43% {
-    transform: scale(1.02);
-    object-position: 66% 57%;
+  35% {
+    transform: scale(1.03);
+    object-position: 67% 67%;
   }
-  72% {
-    transform: scale(1.035);
-    object-position: 55% 65%;
+  55% {
+    transform: scale(1.12);
+    object-position: 60% 51%;
   }
+  90%,
   100% {
-    transform: scale(1.01);
-    object-position: 64% 84%;
+    transform: scale(1);
+    object-position: 66% 75%;
+  }
+}
+@keyframes stairShade {
+  0%,
+  35% {
+    opacity: 0;
+  }
+  51%,
+  62% {
+    opacity: 1;
+  }
+  75%,
+  100% {
+    opacity: 0;
   }
 }
 @keyframes roof {
-  0% {
-    inset: 55% 9% var(--photo-edge) 60%;
-    clip-path: inset(38% 0 0 26%);
+  0%,
+  35% {
+    inset: 39% 3% var(--edge) 64%;
+    clip-path: inset(100% 0 0 0);
   }
-  24% {
-    inset: 56% var(--gutter) var(--photo-edge) 59%;
-    clip-path: inset(0 0 0 11%);
-  }
-  48% {
-    inset: 51% 6% var(--photo-edge) 48%;
+  55% {
+    inset: 29% 3% var(--edge) 65%;
     clip-path: inset(0);
   }
-  72% {
-    inset: 37% var(--gutter) var(--photo-edge) 70%;
+  75% {
+    inset: 6% 0 10% 30%;
+  }
+  90% {
+    inset: 0 0 0 15%;
     clip-path: inset(0);
   }
   100% {
-    inset: 8% var(--gutter) var(--photo-edge) 46%;
-    clip-path: inset(0);
+    inset: 25% 3% var(--edge) 38%;
+    clip-path: inset(0 0 0 0);
   }
 }
 @keyframes roofDepth {
-  0% {
+  35% {
+    transform: scale(1.22);
+    object-position: 70% 59%;
+  }
+  55% {
+    transform: scale(1);
+    object-position: 54% 60%;
+  }
+  75% {
     transform: scale(1.09);
-    object-position: 48% 71%;
+    object-position: 61% 74%;
   }
-  48% {
-    transform: scale(1.03);
-    object-position: 65% 64%;
-  }
-  74% {
-    transform: scale(1.08);
-    object-position: 60% 52%;
+  90% {
+    transform: scale(1);
+    object-position: 52% 59%;
   }
   100% {
-    transform: scale(1);
-    object-position: 64% 69%;
+    transform: scale(1.14);
+    object-position: 56% 78%;
   }
 }
 @keyframes roofShade {
   0%,
-  73% {
+  55% {
     opacity: 0;
   }
+  75%,
   100% {
-    opacity: 0.68;
+    opacity: 1;
   }
 }
 @keyframes deck {
   0% {
-    inset: 55% 69% calc(var(--detail-edge) + 1%) 6%;
-    clip-path: inset(4% 0 0);
+    inset: 78% 63% 12% 6%;
+    clip-path: inset(0 100% 0 0);
   }
-  26% {
-    inset: 58% 64% calc(var(--detail-edge) + 2%) 8%;
+  15% {
+    inset: 53% 61% 19% 6%;
     clip-path: inset(0);
   }
-  49% {
-    inset: 61% 57% calc(var(--detail-edge) + 1%) 21%;
-    clip-path: inset(0);
+  35% {
+    inset: 50% 55% max(25%, var(--edge)) 14%;
   }
-  72% {
-    inset: 63% 68% var(--detail-edge) 10%;
+  44% {
+    inset: 49% 80% 34% 2%;
+  }
+  55% {
+    inset: 9% 76% 74% 6%;
+  }
+  75% {
+    inset: 44% 73% 39% 7%;
+  }
+  90% {
+    inset: 54% 60% 28% 7%;
     clip-path: inset(0);
   }
   100% {
-    inset: 62% 74% var(--detail-edge) 5%;
-    clip-path: inset(0);
+    inset: 47% 68% 32% 5%;
+    clip-path: inset(0 100% 0 0);
   }
 }
 @keyframes deckDepth {
-  0% {
-    object-position: 20% 50%;
-    transform: scale(1.16);
+  0%,
+  100% {
+    object-position: 12% 50%;
+    transform: scale(1.08);
   }
-  44% {
-    object-position: 80% 50%;
+  52% {
+    object-position: 90% 50%;
     transform: scale(1);
-  }
-  100% {
-    object-position: 24% 50%;
-    transform: scale(1.13);
-  }
-}
-@keyframes waterRule {
-  0% {
-    transform: scaleX(0.32);
-  }
-  41% {
-    transform: scaleX(1);
-  }
-  70%,
-  100% {
-    transform: scaleX(0.32);
-  }
-}
-@keyframes stepsRule {
-  0%,
-  25% {
-    transform: scaleX(0.32);
-  }
-  70% {
-    transform: scaleX(1);
-  }
-  100% {
-    transform: scaleX(0.32);
-  }
-}
-@keyframes roofRule {
-  0%,
-  59% {
-    transform: scaleX(0.32);
-  }
-  100% {
-    transform: scaleX(1);
   }
 }
 
 @keyframes waterPanel {
   0%,
-  28% {
-    background-color: #363e30;
+  15% {
+    height: var(--closed);
+    background: #121611b8;
   }
-  60%,
+  30%,
   100% {
-    background-color: #23281f;
+    height: var(--band);
+    background: #23281f;
   }
 }
+@keyframes waterRule {
+  0%,
+  15% {
+    transform: scaleX(0);
+  }
+  36%,
+  100% {
+    transform: scaleX(1);
+  }
+}
+
 @keyframes stepsPanel {
   0%,
-  25%,
-  97%,
-  100% {
-    background-color: #272d23;
+  35% {
+    height: var(--closed);
+    background: #121611b8;
   }
-  56%,
-  74% {
-    background-color: #363e30;
+  45%,
+  100% {
+    height: var(--band);
+    background: #23281f;
   }
 }
+@keyframes stepsRule {
+  0%,
+  35% {
+    transform: scaleX(0);
+  }
+  51%,
+  100% {
+    transform: scaleX(1);
+  }
+}
+
 @keyframes roofPanel {
   0%,
-  60% {
-    background-color: #23271f;
+  39% {
+    height: var(--closed);
+    background: #121611b8;
   }
+  50%,
   100% {
-    background-color: #363e30;
+    height: var(--band);
+    background: #23281f;
+  }
+}
+@keyframes roofRule {
+  0%,
+  39% {
+    transform: scaleX(0);
+  }
+  56%,
+  100% {
+    transform: scaleX(1);
   }
 }

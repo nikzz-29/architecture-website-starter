@@ -132,3 +132,18 @@ test("landscape reframes all three photographs reversibly and drops its pin unde
     await garden.evaluate((e) => e.getAnimations({ subtree: true }).length),
   ).toBe(0);
 });
+
+test("wide laptop windows keep the landscape sequence across the 2:1 boundary", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1900, height: 949 });
+  await page.goto("/#garden");
+  const garden = page.locator("#garden");
+  const opening = await pose(garden, 0);
+  expect(opening.travel).toBeGreaterThan(3800);
+  const spread = await pose(garden, 0.55);
+  expect(Math.abs(spread.top)).toBeLessThan(1);
+  expect(spread.width).toBeLessThan(opening.width * 0.5);
+  await page.setViewportSize({ width: 1900, height: 951 });
+  expect((await pose(garden, 0.75)).travel).toBeGreaterThan(3800);
+});

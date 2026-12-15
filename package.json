@@ -20,7 +20,8 @@
     "media:landscape": "node scripts/prepare-photos.mjs landscape",
     "media:exteriors": "node scripts/prepare-photos.mjs exteriors",
     "media:interiors": "node scripts/prepare-photos.mjs interiors",
-    "build:pages": "node scripts/pages-media.mjs export"
+    "build:pages": "node scripts/pages-media.mjs export",
+    "media:delivery": "node scripts/optimize-images.mjs"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "^5.3.2",

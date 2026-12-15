@@ -32,6 +32,8 @@ for (const image of manifest.images) {
   )
     throw Error(`Unexpected source for ${image.runtime}`);
 }
+for (const variants of Object.values(manifest.delivery.images))
+  for (const variant of variants) files.add(variant.path.slice(1));
 files.add("media/landscape/deck.jpg");
 files.add("media/landscape/deck-2520.jpg");
 

@@ -31,11 +31,15 @@ for (const image of manifest.images) {
     const output = `public${image.runtime}`;
     await mkdir(dirname(output), { recursive: true });
     await copyFile(input, output);
-    for (const width of [1440, 2560]) {
+    for (const width of [1440, 2560, 3840]) {
       await source
         .clone()
         .resize({ width, withoutEnlargement: true })
-        .jpeg({ quality: 94, chromaSubsampling: "4:4:4", mozjpeg: true })
+        .jpeg({
+          quality: 94,
+          chromaSubsampling: "4:4:4",
+          mozjpeg: width < 3840,
+        })
         .toFile(output.replace(".jpg", `-${width}.jpg`));
     }
     if (image.file === "landscape/canopy.jpg") {

@@ -19,6 +19,10 @@ export function Closing() {
               media="(max-resolution: 1dppx) and (max-width:2200px)"
               srcSet="/media/landscape/roof-2560.jpg"
             />
+            <source
+              media="(max-width: 1920px) and (max-height: 980px) and (max-resolution: 1.8dppx), (max-width: 1740px) and (max-height: 980px) and (max-resolution: 2dppx)"
+              srcSet="/media/landscape/roof-3840.jpg"
+            />
             <Image
               fill
               unoptimized

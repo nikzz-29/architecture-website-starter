@@ -20,6 +20,10 @@ function LandscapePhoto({ view, alt }: { view: View; alt: string }) {
         media="(max-width: 900px) and (max-resolution: 2dppx), (max-width: 2050px) and (max-height: 1450px) and (max-resolution: 1dppx)"
         srcSet={`${path}-2560.jpg`}
       />
+      <source
+        media="(max-width: 1920px) and (max-height: 980px) and (max-resolution: 2dppx)"
+        srcSet={`${path}-3840.jpg`}
+      />
       <Image
         fill
         unoptimized

@@ -1,4 +1,8 @@
-# Stage 11 · Responsive QA · Awaiting user approval
+# Approval through Stage 11
+
+The user approved all prior development stages, including 09A–09E, bilingual localization and responsive design. The subsequent smooth navigation change requires separate review.
+
+# Stage 11 · Responsive QA · Approved
 
 - R1–R5 · 4bfca91 fits the gallery controls on small phones, clears the Russian counter in landscape and reveals the detail vertically before mid-pin. Compact touch controls have larger targets. Garden, pavilion framing and finale use shorter entry timelines on narrow screens. 25d5ff7 retains reading progress through resize, including the gallery’s unpinned landscape state. The new rotation test covers both Chromium profiles.
 - R6 · 7133983 reduced measured landscape transfers at 390×844 DPR 3 from 18,668,119 to 7,281,356 bytes. Ten width changes now produce ten canvas width writes instead of twenty. Isolated forward wheel runs measured p95 / max intervals of 16.7 / 33.3 ms on the emulated phone and 16.7 / 33.4 ms at 1440×900. A separate trace found a 30 ms image decode. The 1672×941 cover and 240×192 facade thumbnails still limit high-DPI detail.
@@ -6,14 +10,14 @@
 - Final format, lint, typecheck, 11 unit tests, production build and all 90 Playwright tests passed with two workers. Earlier five-worker runs had resize failures corrected during development and intermittent GPU readiness timeouts that remain unresolved under load. A concurrent recording/benchmark workload produced a 3733 ms frame gap.
 - Local evidence in `artifacts/qa/11/` includes before, after and final captures, compare.jpg, bilingual.jpg, browser.jpg, zoomcheck.jpg, desktop.mp4 and mobile.mp4 (reviewed frame samples), adaptive.log, m2.log, quality.log, preperf.log, isolated.log, postperf.log, trace.log and final-check.log. Next step is user review only.
 
-# Stage 10 · English and Russian · Awaiting user approval
+# Stage 10 · English and Russian · Approved
 
 - R1–R3 · c9a0468 adds typed dictionaries, localized metadata and an in-place EN/RU control. The App Router reads a one-year preference cookie per request and defaults to English. Photo IDs, framing and selection remain language independent. No new dependencies.
 - R4–R5 · Adjusted Cyrillic headings after reviewing the roof mask, tablet edges and landscape text column. Chromium reported Manrope glyphs. Inspected both languages across 375–2240px widths and Chrome for Testing at 100% and 90%. Five recorded desktop switches held scrollY, including the live pavilion. At the bottom of the mobile flow, translated text height can change the final scroll offset by 20–22px. Mobile and tablet were emulated.
 - R6 · 9e2021a adds persistence, selection, retry and renderer continuity tests. Final `pnpm check` passed formatting, lint, types, 11 unit tests, production build and 88 browser tests. In separate headless Chromium wheel passes at 1440×900 both locales measured 16.8ms forward p95 and 33.4ms worst frame interval. Browser timing only.
 - Evidence in `artifacts/qa/10/` includes desktop.jpg, mobile.jpg, zoom-comparison.jpg, tour.mp4 (reviewed frame samples), performance.log and check.log. Next step is user review only.
 
-# Stage 09E · Awaiting final user acceptance
+# Stage 09E · Approved
 
 The user approved 09D and all subsequent motion refinements including Facade Studies (8d0b467). Final acceptance remains with the user.
 

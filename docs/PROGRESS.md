@@ -1,3 +1,10 @@
+# Stage 10 · English and Russian · Awaiting user approval
+
+- R1–R3 · c9a0468 adds typed dictionaries, localized metadata and an in-place EN/RU control. The App Router reads a one-year preference cookie per request and defaults to English. Photo IDs, framing and selection remain language independent. No new dependencies.
+- R4–R5 · Adjusted Cyrillic headings after reviewing the roof mask, tablet edges and landscape text column. Chromium reported Manrope glyphs. Inspected both languages across 375–2240px widths and Chrome for Testing at 100% and 90%. Five recorded desktop switches held scrollY, including the live pavilion. At the bottom of the mobile flow, translated text height can change the final scroll offset by 20–22px. Mobile and tablet were emulated.
+- R6 · 9e2021a adds persistence, selection, retry and renderer continuity tests. Final `pnpm check` passed formatting, lint, types, 11 unit tests, production build and 88 browser tests. In separate headless Chromium wheel passes at 1440×900 both locales measured 16.8ms forward p95 and 33.4ms worst frame interval. Browser timing only.
+- Evidence in `artifacts/qa/10/` includes desktop.jpg, mobile.jpg, zoom-comparison.jpg, tour.mp4 (reviewed frame samples), performance.log and check.log. Next step is user review only.
+
 # Stage 09E · Awaiting final user acceptance
 
 The user approved 09D and all subsequent motion refinements including Facade Studies (8d0b467). Final acceptance remains with the user.

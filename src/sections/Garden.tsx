@@ -14,15 +14,15 @@ function LandscapePhoto({ view, alt }: { view: View; alt: string }) {
   return (
     <picture>
       <source
-        media="(max-width: 700px) and (max-resolution: 2dppx), (max-width: 1150px) and (max-height: 820px) and (max-resolution: 1dppx)"
+        media="(max-width: 510px) and (max-resolution: 2dppx), (max-width: 1150px) and (max-height: 820px) and (max-resolution: 1dppx)"
         srcSet={`${path}-1440.jpg`}
       />
       <source
-        media="(max-width: 900px) and (max-resolution: 2dppx), (max-width: 2050px) and (max-height: 1450px) and (max-resolution: 1dppx)"
+        media="(max-width: 560px) and (max-resolution: 3dppx), (max-width: 900px) and (max-resolution: 2dppx), (max-width: 2050px) and (max-height: 1450px) and (max-resolution: 1dppx)"
         srcSet={`${path}-2560.jpg`}
       />
       <source
-        media="(max-width: 1920px) and (max-height: 980px) and (max-resolution: 2dppx)"
+        media="(max-width: 900px) and (max-resolution: 3dppx), (max-width: 1920px) and (max-height: 980px) and (max-resolution: 2dppx)"
         srcSet={`${path}-3840.jpg`}
       />
       <Image

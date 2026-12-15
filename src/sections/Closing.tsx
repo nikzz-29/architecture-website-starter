@@ -16,15 +16,15 @@ export function Closing() {
         <div className={styles.view}>
           <picture>
             <source
-              media="(max-width: 700px)"
+              media="(max-width: 700px) and (max-height: 700px) and (max-resolution: 2dppx)"
               srcSet="/media/landscape/roof-1440.jpg"
             />
             <source
-              media="(max-resolution: 1dppx) and (max-width:2200px)"
+              media="(max-width: 700px) and (max-height: 880px) and (max-resolution: 3dppx), (max-width: 900px) and (max-height: 1240px) and (max-resolution: 2dppx), (max-resolution: 1dppx) and (max-width:2200px)"
               srcSet="/media/landscape/roof-2560.jpg"
             />
             <source
-              media="(max-width: 1920px) and (max-height: 980px) and (max-resolution: 1.8dppx), (max-width: 1740px) and (max-height: 980px) and (max-resolution: 2dppx)"
+              media="(max-width: 900px) and (max-height: 1240px) and (max-resolution: 3dppx), (max-width: 1920px) and (max-height: 980px) and (max-resolution: 1.8dppx), (max-width: 1740px) and (max-height: 980px) and (max-resolution: 2dppx)"
               srcSet="/media/landscape/roof-3840.jpg"
             />
             <Image

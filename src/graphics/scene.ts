@@ -110,6 +110,24 @@ export function mount(
   function active() {
     return visible && !document.hidden && !disposed && !preparing;
   }
+  function renderWidth() {
+    return Math.min(
+      quality.low ? 1280 : 2560,
+      Math.round(
+        quality.low
+          ? canvas.clientWidth
+          : canvas.clientWidth * Math.max(1.5, Math.min(devicePixelRatio, 2)),
+      ),
+    );
+  }
+  function resizeSurface() {
+    if (!active() || !sim) return;
+    if (
+      canvas.width !== renderWidth() ||
+      framingEffect !== framing?.getAnimations()[0]?.effect
+    )
+      refresh();
+  }
   function refresh() {
     pause();
     if (!active()) return;
@@ -125,14 +143,7 @@ export function mount(
         }, dispose);
         return;
       }
-      const width = Math.min(
-        quality.low ? 1280 : 2560,
-        Math.round(
-          quality.low
-            ? canvas.clientWidth
-            : canvas.clientWidth * Math.max(1.5, Math.min(devicePixelRatio, 2)),
-        ),
-      );
+      const width = renderWidth();
       renderer.setSize(width, Math.round(width / 2), false);
       sim.clear();
       compose();
@@ -194,7 +205,7 @@ export function mount(
     }
     if (!frame) frame = requestAnimationFrame(tick);
   }
-  const resize = new ResizeObserver(refresh);
+  const resize = new ResizeObserver(resizeSurface);
   const observer = new IntersectionObserver(([entry]) => {
     visible = !!entry?.isIntersecting;
     refresh();
@@ -210,6 +221,6 @@ export function mount(
   canvas.addEventListener("webglcontextlost", dispose, options);
   document.addEventListener("visibilitychange", refresh, options);
   window.addEventListener("scroll", scroll, options);
-  window.addEventListener("resize", refresh, options);
+  window.addEventListener("resize", resizeSurface, options);
   return dispose;
 }

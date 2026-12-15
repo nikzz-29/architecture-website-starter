@@ -1,3 +1,9 @@
+# Smooth section navigation · Awaiting final user review
+
+- Approval through Stage 11 recorded in d92d853. Implementation 21532e7 uses one interruptible document scroll for section links, native reduced-motion anchors and the existing credits offset. Timing follows distance in viewport heights, capped at 1.8 s with a 40 ms progress limit per frame. Pin damping yields during travel. Crossing the pavilion skips starting a new GPU session unless it is the destination or navigation stops there.
+- Production build, targeted Prettier, lint, typecheck and 22 Playwright tests passed. Checked EN desktop and RU touch emulation in both directions, history, rapid redirection, wheel, touch and keyboard interruption, 2560×1080 GPU arrival and release, and Chrome for Testing at 90% and 100%.
+- Reviewed frame samples from `artifacts/qa/navigation/desktop.mp4` and `mobile.mp4`. Recorded desktop moves ranged from 0.72 to 1.78 s. Both recorded returns to the cover peaked at 17 ms between moving frames. Separate zoom runs reached 150 ms at 90% and 217 ms at 100%. A cold direct credits return still reached 100 ms. Smoothness under all loads remains unverified. See zoom.log, final-return.log, interrupt.log and check.log. Physical touch devices were not tested. Next step is final user review.
+
 # Approval through Stage 11
 
 The user approved all prior development stages, including 09A–09E, bilingual localization and responsive design. The subsequent smooth navigation change requires separate review.

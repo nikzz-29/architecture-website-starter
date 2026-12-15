@@ -500,3 +500,35 @@
     }
   }
 }
+@media (width <= 900px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: entry 0%) {
+    .photo img,
+    .canopy .detail {
+      animation: approach auto ease-out both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 46%;
+    }
+    .canopy .detail {
+      animation-name: uncover;
+      animation-range: entry 0% cover 28%;
+    }
+  }
+}
+@keyframes approach {
+  from {
+    transform: scale(1.09);
+    clip-path: inset(0 15% 0 0);
+  }
+  to {
+    transform: scale(1);
+    clip-path: inset(0);
+  }
+}
+@keyframes uncover {
+  from {
+    clip-path: inset(0 90% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}

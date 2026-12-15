@@ -248,3 +248,12 @@
     clip-path: inset(0 0 -10%);
   }
 }
+@media (width <= 900px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: entry 0%) {
+    .view img {
+      animation: depth auto linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 55%;
+    }
+  }
+}

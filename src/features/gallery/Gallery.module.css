@@ -245,7 +245,7 @@
 @media (max-width: 900px) and (height > 520px), (width < 720px) {
   .gallery {
     grid-template-columns: 1fr auto;
-    min-height: max(650px, 100svh);
+    min-height: max(568px, 100svh);
     padding-block: 64px 24px;
     row-gap: 22px;
   }
@@ -325,6 +325,28 @@
     max-width: 70%;
   }
 }
+@media (width <= 520px) and (height < 680px) {
+  .gallery {
+    row-gap: 12px;
+    padding-bottom: 16px;
+  }
+  .gallery h3 {
+    font-size: 34px;
+  }
+  .copy p {
+    min-height: 0;
+  }
+  .detail {
+    bottom: 225px;
+    width: 61vw;
+  }
+  .crop {
+    height: 11svh;
+  }
+  .detail p {
+    padding: 8px;
+  }
+}
 @media (width < 360px) {
   .gallery header {
     gap: 6px;
@@ -357,7 +379,7 @@
     clip-path: none;
   }
   .gallery h2 {
-    font-size: 48px;
+    font-size: min(4.85vw, 48px);
   }
   .gallery h3 {
     font-size: 32px;
@@ -592,11 +614,11 @@
 }
 @keyframes note {
   0%,
-  35% {
-    clip-path: inset(0 100% 0 0);
+  12% {
+    clip-path: inset(0 0 100% 0);
     translate: 0 -18%;
   }
-  79%,
+  44%,
   100% {
     clip-path: inset(0);
     translate: 0;
@@ -733,5 +755,17 @@
 @media (width <= 520px) {
   .gallery:lang(ru) h2 {
     font-size: 8vw;
+  }
+}
+
+@media (901px <= width <= 1180px) {
+  .gallery header {
+    gap: 1vw;
+  }
+  .gallery header span {
+    padding-left: 1vw;
+  }
+  .gallery:lang(ru) h2 {
+    font-size: 0.68em;
   }
 }

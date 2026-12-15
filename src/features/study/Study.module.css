@@ -305,3 +305,12 @@
     line-height: 0.99;
   }
 }
+@media (width <= 900px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  @supports (animation-timeline: view()) and (animation-range: entry 0%) {
+    .stage {
+      animation: form auto linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 52%;
+    }
+  }
+}

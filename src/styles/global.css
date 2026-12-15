@@ -109,11 +109,3 @@ html:has(dialog:modal) {
     transform: none;
   }
 }
-
-@media (width < 720px) {
-  #interiors,
-  #garden,
-  #study {
-    scroll-margin-top: 56px;
-  }
-}

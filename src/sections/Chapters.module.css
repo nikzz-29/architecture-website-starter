@@ -327,3 +327,10 @@
     display: none;
   }
 }
+@media (pointer: coarse) {
+  .bar[data-compact="true"] .language button,
+  .menu a {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}

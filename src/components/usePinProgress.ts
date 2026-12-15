@@ -14,6 +14,8 @@ export function usePinProgress<T extends HTMLElement>(scrubSeconds: number) {
     let stamp = 0;
     let frame = 0;
     let travel = 0;
+    let top = 0;
+    let span = 0;
 
     const layers = new Map<Animation, CSSUnitValue>();
     function shift() {
@@ -36,10 +38,9 @@ export function usePinProgress<T extends HTMLElement>(scrubSeconds: number) {
           layers.set(animation, start);
         }
       }
-      const offset = (100 * lag) / (host.offsetHeight + innerHeight);
+      const offset = (100 * lag) / span;
       for (const [animation, start] of layers)
-        if (animation.playState !== "idle")
-          animation.startTime = CSS.percent(start.value + offset);
+        animation.startTime = CSS.percent(start.value + offset);
     }
     function clear() {
       cancelAnimationFrame(frame);
@@ -57,6 +58,8 @@ export function usePinProgress<T extends HTMLElement>(scrubSeconds: number) {
     function measure() {
       clear();
       if (!host || !stage) return;
+      top = host.getBoundingClientRect().top + previous;
+      span = host.offsetHeight + innerHeight;
       travel =
         !motion.matches && getComputedStyle(stage).position === "sticky"
           ? host.offsetHeight - stage.clientHeight
@@ -66,9 +69,10 @@ export function usePinProgress<T extends HTMLElement>(scrubSeconds: number) {
     function advance(now: number) {
       frame = 0;
       if (!host || travel <= 0 || motion.matches) return clear();
-      const position = -host.getBoundingClientRect().top;
-      const delta = scrollY - previous;
-      previous = scrollY;
+      const y = scrollY;
+      const position = y - top;
+      const delta = y - previous;
+      previous = y;
       if (
         position <= 0 ||
         position >= travel ||
@@ -90,12 +94,11 @@ export function usePinProgress<T extends HTMLElement>(scrubSeconds: number) {
     }
 
     function scroll() {
-      if (!travel) return;
-      cancelAnimationFrame(frame);
-      advance(performance.now());
+      if (travel && !frame) frame = requestAnimationFrame(advance);
     }
 
     const observer = new ResizeObserver(measure);
+    observer.observe(document.documentElement);
     observer.observe(host);
     observer.observe(stage);
     motion.addEventListener("change", measure);

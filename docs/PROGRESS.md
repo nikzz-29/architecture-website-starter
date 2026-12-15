@@ -1,3 +1,9 @@
+# Self-contained Pages request · Blocked on media permission scope
+
+- Rechecked the manifest and private MEDIA_SOURCES.csv. Eleven exterior runtime files derive from six supplied sources whose attestation covers website and public portfolio use, without explicit public repository redistribution scope. README lists every affected file.
+- Per the user's instruction to report this limitation before proceeding, no production media was staged and the external bundle workflow was retained. No new build was warranted because runtime and workflow are unchanged. Existing Pages verification remains recorded below.
+- Next step is establish public repository redistribution authorization for those exact production derivatives. No push or deployment performed.
+
 # GitHub Pages preparation · Awaiting publication approval
 
 - Authenticated API access through Git's macOS Keychain credential confirms nikzz-29/architecture-website-starter is public, default branch main, Pages disabled. gh itself is unauthenticated. Remote unchanged.

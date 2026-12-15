@@ -45,6 +45,19 @@ Open [the local project URL](http://127.0.0.1:3191/architecture-website-starter/
 
 Pages serves static English HTML. JavaScript restores the project-scoped language preference and updates the document language, title and description. With JavaScript disabled the English version remains available. Normal `pnpm dev` and `pnpm build` use the root URL and server cookie. Run `pnpm build` again before `pnpm start` or standalone Playwright tests after a Pages build.
 
+### Self-contained deployment permission gate
+
+Public repository redistribution remains unverified for these exact runtime files under `public/media/`:
+
+- `cover.webp` and `facade.png`, derived from `exteriors/hero.png`.
+- `house-01.webp`, derived from `exteriors/house-01.jpg`.
+- `house-02.webp` and `house-02-small.webp`, derived from `exteriors/house-02.jpg`.
+- `house-03.webp` and `house-03-small.webp`, derived from `exteriors/house-03.png`.
+- `house-07.webp` and `house-07-small.webp`, derived from `exteriors/house-07.jpg`.
+- `house-08.webp` and `house-08-small.webp`, derived from `exteriors/house-08.jpg`.
+
+The existing owner attestation in the private `MEDIA_SOURCES.csv` says “permission for use in this website and public portfolio”. It does not explicitly authorize public repository redistribution. This is a missing scope confirmation, not evidence that redistribution is prohibited. Before converting to a self-contained repository, establish that the authorization covers these production derivatives being committed to a public GitHub repository. The website and its deployment workflow remain unchanged pending that confirmation.
+
 ### Why the media bundle is separate
 
 The repository has no tracked production photographs. The ignored bundle is generated locally by `scripts/pages-media.mjs` from 55 existing files in `public/media/`, selected from `docs/assets-manifest.json`. It includes runtime photographs, responsive variants, thumbnails and the facade mask. It excludes private references, source archives and rights documents. Original photo bytes already used as runtime JPEGs remain in the bundle to preserve quality.

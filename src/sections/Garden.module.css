@@ -351,10 +351,6 @@
 }
 @keyframes stair {
   0%,
-  12% {
-    clip-path: inset(100% 0 0);
-  }
-  22%,
   80% {
     clip-path: inset(0);
   }

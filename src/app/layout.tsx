@@ -13,7 +13,6 @@ async function language() {
 const photographs: CSSProperties & Record<`--${string}`, string> = {
   "--cover-photo": `url(${basePath}/media/cover.webp)`,
   "--cover-mask": `url(${basePath}/media/facade.png)`,
-  "--interior-preview": `url(${basePath}/media/study/interior-2.jpg)`,
 };
 
 export default async function RootLayout({

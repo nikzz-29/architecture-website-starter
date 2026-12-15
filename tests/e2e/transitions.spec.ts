@@ -84,7 +84,7 @@ test("resize and fast gallery changes keep the last selection through a reversal
   const image = gallery.getByRole("img");
   await expect(image).toHaveJSProperty(
     "currentSrc",
-    new URL("/media/standard/interior-6.jpg", page.url()).href,
+    new URL("/media/delivery/interior-6-2560.webp", page.url()).href,
   );
   const end = await page.evaluateHandle(() => ({
     settled: new Promise<number>((resolve) => {
@@ -117,7 +117,7 @@ test("resize and fast gallery changes keep the last selection through a reversal
   expect(await pose(page, photo, 0.5)).toEqual(midway);
   await expect(image).toHaveJSProperty(
     "currentSrc",
-    new URL("/media/standard/interior-6.jpg", page.url()).href,
+    new URL("/media/delivery/interior-6-2560.webp", page.url()).href,
   );
   await expect(
     gallery.getByRole("button", { name: "View full photograph" }),

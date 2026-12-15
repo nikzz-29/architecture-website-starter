@@ -67,7 +67,7 @@ test("high-density frames and crops use originals with dedicated ribbon images",
     for (const image of await gallery.locator("[data-selected] span").all())
       await expect(image).toHaveCSS(
         "background-image",
-        /^url\("[^"]+\/media\/study\/interior-\d\.jpg"\)$/,
+        /^url\("[^"]+\/media\/delivery\/interior-\d-1920\.webp"\)$/,
       );
   }
   expect(legacy).toEqual([]);

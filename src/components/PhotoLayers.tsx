@@ -84,7 +84,12 @@ export function PhotoLayers<Item extends Photo>({
                 loading={item === pending?.target ? "eager" : "lazy"}
                 onLoad={
                   pending && item === pending.target
-                    ? () => dispatch({ type: "ready", request: pending })
+                    ? (event) => {
+                        void event.currentTarget.decode().then(
+                          () => dispatch({ type: "ready", request: pending }),
+                          () => dispatch({ type: "failed", request: pending }),
+                        );
+                      }
                     : undefined
                 }
                 onError={

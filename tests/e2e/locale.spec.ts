@@ -120,7 +120,11 @@ test("a language change holds the gallery and live pavilion", async ({
 test("failed photographs and retry controls follow the current language", async ({
   page,
 }) => {
-  await page.route("**/interior-4.jpg", (route) => route.abort(), { times: 1 });
+  await page.route(
+    /\/interior-4(?:\.jpg|-2560\.webp)$/,
+    (route) => route.abort(),
+    { times: 1 },
+  );
   await page.goto("/#interiors");
   const gallery = page.locator("#interiors");
   await gallery

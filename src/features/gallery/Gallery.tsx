@@ -20,7 +20,7 @@ function original(id: string) {
 }
 
 function standard(id: string) {
-  return `${basePath}/media/standard/${id}.jpg`;
+  return `${basePath}/media/delivery/${id}-2560.webp`;
 }
 
 function Thumbnail({ id, index }: { id: string; index: number }) {
@@ -51,6 +51,22 @@ export function Gallery() {
   const { current, failed, pending, missing } = state;
   const sequence = usePinProgress<HTMLElement>(0.48);
   const approach = useRef<HTMLDivElement>(null);
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    const host = sequence.current;
+    if (!host) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          setReady(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "1200px 0px" },
+    );
+    observer.observe(host);
+    return () => observer.disconnect();
+  }, [sequence]);
   const [ribbonReady, setRibbonReady] = useState(false);
   useEffect(() => {
     const marker = approach.current;
@@ -64,7 +80,7 @@ export function Gallery() {
     return () => observer.disconnect();
   }, []);
   const photograph = useRef<HTMLDivElement>(null);
-  usePhotoMotion(photograph, current.id, "pan");
+  usePhotoMotion(photograph, current.id + ready, "pan");
   const strip = useRef<HTMLDivElement>(null);
   const viewer = useRef<HTMLDialogElement>(null);
   const step = (by: 1 | -1) => dispatch({ type: "step", by });
@@ -114,19 +130,21 @@ export function Gallery() {
               className={styles.photo}
               aria-busy={!!pending}
             >
-              <PhotoLayers
-                source={original}
-                variant={{ media: standardScreen, source: standard }}
-                state={state}
-                alt={(item) => photos[item.id].alt}
-                dispatch={dispatch}
-              />
+              {ready && (
+                <PhotoLayers
+                  source={original}
+                  variant={{ media: standardScreen, source: standard }}
+                  state={state}
+                  alt={(item) => photos[item.id].alt}
+                  dispatch={dispatch}
+                />
+              )}
             </div>
           </div>
         </div>
         <div className={styles.shade} />
         <aside className={styles.detail} aria-label={t.detail}>
-          {!missing && (
+          {!missing && ready && (
             <div
               key={current.id}
               className={styles.crop}
@@ -171,7 +189,7 @@ export function Gallery() {
                   style={{
                     backgroundPosition: item.position,
                     backgroundImage: ribbonReady
-                      ? `url(${basePath}/media/study/${item.id}.jpg)`
+                      ? `url(${basePath}/media/delivery/${item.id}-1920.webp)`
                       : undefined,
                   }}
                 />

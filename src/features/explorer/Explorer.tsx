@@ -6,7 +6,13 @@ import { usePinProgress } from "../../components/usePinProgress";
 import { usePhotoMotion } from "../../components/usePhotoMotion";
 import { openPhoto } from "../../components/openPhoto";
 import Image from "next/image";
-import { useReducer, useRef, useState, type CSSProperties } from "react";
+import {
+  useEffect,
+  useReducer,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react";
 import { interiors } from "../gallery/interiors";
 import { initialSelection, residences, select } from "./selection";
 import { PhotoLayers } from "../../components/PhotoLayers";
@@ -93,6 +99,22 @@ export function Explorer() {
     return `50% ${study.camera}%`;
   }
   const atlas = usePinProgress<HTMLElement>(0.5);
+  const [previewReady, setPreviewReady] = useState(false);
+  useEffect(() => {
+    const host = atlas.current;
+    if (!host) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          setPreviewReady(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "1200px 0px" },
+    );
+    observer.observe(host);
+    return () => observer.disconnect();
+  }, [atlas]);
   const photograph = useRef<HTMLDivElement>(null);
   const {
     id: feature,
@@ -102,6 +124,9 @@ export function Explorer() {
   const [x, y] = position.split(" ").map((n) => parseFloat(n) / 100);
   const studyStyle: CSSProperties &
     Record<`--${string}`, string | number | undefined> = {
+    "--interior-preview": previewReady
+      ? `url(${basePath}/media/delivery/interior-2-1920.webp)`
+      : undefined,
     "--ratio": current.aspect,
     "--x": x,
     "--y": y,

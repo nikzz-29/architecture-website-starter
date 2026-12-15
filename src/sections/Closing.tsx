@@ -1,4 +1,5 @@
 "use client";
+import { imageSet } from "../lib/imageDelivery";
 import { basePath } from "../lib/basePath";
 import { useLocale } from "../i18n/Locale";
 import Image from "next/image";
@@ -17,16 +18,8 @@ export function Closing() {
         <div className={styles.view}>
           <picture>
             <source
-              media="(max-width: 700px) and (max-height: 700px) and (max-resolution: 2dppx)"
-              srcSet={`${basePath}/media/landscape/roof-1440.jpg`}
-            />
-            <source
-              media="(max-width: 700px) and (max-height: 880px) and (max-resolution: 3dppx), (max-width: 900px) and (max-height: 1240px) and (max-resolution: 2dppx), (max-resolution: 1dppx) and (max-width:2200px)"
-              srcSet={`${basePath}/media/landscape/roof-2560.jpg`}
-            />
-            <source
-              media="(max-width: 900px) and (max-height: 1240px) and (max-resolution: 3dppx), (max-width: 1920px) and (max-height: 980px) and (max-resolution: 1.8dppx), (max-width: 1740px) and (max-height: 980px) and (max-resolution: 2dppx)"
-              srcSet={`${basePath}/media/landscape/roof-3840.jpg`}
+              srcSet={imageSet("roof", [960, 1440, 1920, 2560, 3840])}
+              sizes="(max-width: 900px) max(110vw, 105vh), 110vw"
             />
             <Image
               fill

@@ -51,8 +51,8 @@ export function Garden() {
             </h2>
           </div>
           <p>
-            Three ways to meet the ground. Cross the water, climb alongside
-            planting, or follow a roof down to the deck.
+            Follow the line where building meets landscape, from the water’s
+            surface to the treetops.
           </p>
         </header>
         <figure className={styles.canopy} data-landscape="canopy">
@@ -79,10 +79,10 @@ export function Garden() {
             <span>Deck detail</span>
           </div>
           <figcaption className={styles.caption}>
-            <h3>Across the water</h3>
+            <h3>Among the trees</h3>
             <p>
-              The boards cross the water and turn along the glazing. The dark
-              window frames divide reflections of the trees into vertical bays.
+              Trunks and window frames share a rhythm. At their feet, a timber
+              walk separates the glass from its reflection.
             </p>
           </figcaption>
         </figure>
@@ -93,11 +93,15 @@ export function Garden() {
               alt="A long pale stair rising between a planted stone bank and a horizontal-clad wall."
             />
           </div>
+          <div className={styles.detail} aria-hidden="true">
+            <LandscapePhoto view="steps" alt="" />
+            <span>Stone & planting</span>
+          </div>
           <figcaption className={styles.caption}>
-            <h3>A planted edge</h3>
+            <h3>A planted ascent</h3>
             <p>
-              The stair follows the straight wall. Shrubs spill over the rough
-              stone edges, softening the opposite side in layers.
+              Pale courses in the wall mark the climb. Across the steps,
+              trailing branches almost cover the stone retaining edge.
             </p>
           </figcaption>
         </figure>
@@ -108,11 +112,15 @@ export function Garden() {
               alt="A long, low glazed cabin with an angled timber-framed roof and trees behind the deck."
             />
           </div>
+          <div className={styles.detail} aria-hidden="true">
+            <LandscapePhoto view="roof" alt="" />
+            <span>Timber eaves</span>
+          </div>
           <figcaption className={styles.caption}>
-            <h3>Under the roofline</h3>
+            <h3>Below the pines</h3>
             <p>
-              A sloping timber edge crosses the upright lines of the trees.
-              Below it, the deck boards run across the front of the glass.
+              The roof drops towards the deck. A narrow line of timber traces
+              its slope against the upright pines.
             </p>
           </figcaption>
         </figure>

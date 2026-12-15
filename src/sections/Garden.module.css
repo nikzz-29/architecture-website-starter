@@ -155,6 +155,10 @@
     margin-top: 14px;
   }
 }
+.steps .detail,
+.roof .detail {
+  display: none;
+}
 @media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (width > 900px) and (min-height: 560px) {
   @supports (animation-timeline: view()) and (animation-range: contain 100%) {
     .garden {
@@ -162,610 +166,333 @@
       view-timeline-name: --ground;
     }
     .stage {
-      --band: clamp(143px, 17.5svh, 205px);
-      --edge: calc(var(--band) + 2.5%);
-      --column: calc((100% - 2 * var(--gutter)) / 3);
       display: block;
       position: sticky;
       top: 0;
       height: 100svh;
-      padding: 0;
       overflow: clip;
-      background: #e7e5d8;
-      animation: enter auto var(--settle) backwards;
-      animation-timeline: --ground;
-      animation-range: entry 0% entry 100%;
-    }
-    .stage::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: var(--graphite);
-    }
-    .stage .heading,
-    .stage .photo,
-    .stage .detail,
-    .stage .caption {
-      position: absolute;
+      padding: 0;
+      background: #191e19;
+      --rail: 34vw;
+      --inset: 3vw;
     }
     .stage figure {
       position: static;
       background: none;
+      color: inherit;
     }
     .heading {
-      inset: 0;
-      display: block;
-      z-index: 4;
-      pointer-events: none;
-    }
-    .line {
       position: absolute;
-      transform-origin: top left;
-      width: max-content;
-      color: var(--paper);
-      text-shadow: 0 2px 24px #10151075;
+      top: 9%;
+      left: var(--inset);
+      z-index: 5;
+      display: block;
+      pointer-events: none;
     }
     .heading h2 {
-      font-size: min(11.6vw, 18svh);
+      font-size: min(6.25vw, 10svh);
+      text-shadow: 0 2px 24px #12151088;
     }
     .heading p {
-      position: absolute;
-      right: var(--gutter);
-      width: min(29vw, 40ch);
-      padding: clamp(14px, 1.35vw, 25px);
-      font-size: clamp(14px, min(1.25vw, 2.1svh), 22px);
-      background: #e7e5d8;
-      color: #20251e;
-    }
-    .canopy .photo::after,
-    .steps .photo::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(90deg, #0b120dc9, transparent 88%),
-        linear-gradient(0deg, #1015108c, transparent 60%);
-      pointer-events: none;
-    }
-    .photo {
-      outline: 1px solid #d5dac055;
-      outline-offset: -1px;
+      margin-top: 2.5svh;
+      max-width: 27vw;
+      font-size: clamp(14px, min(1.16vw, 2svh), 22px);
+      color: #e0e2d6;
     }
     .stage .photo {
+      position: absolute;
+      inset: 0 0 0 var(--rail);
       aspect-ratio: auto;
     }
-    .canopy .photo {
-      z-index: 1;
-    }
-    .steps .photo {
-      z-index: 2;
-    }
-    .roof .photo {
-      z-index: 3;
-    }
-    .roof .photo::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background:
-        linear-gradient(153deg, #121713bf, transparent 76%),
-        linear-gradient(0deg, #101112bf, transparent 73%);
-    }
-    .detail {
-      z-index: 4;
-      margin: 0;
-      width: auto;
-    }
-    .detail img {
-      width: 100%;
-      height: 100%;
-    }
-    .caption {
-      --pad: clamp(11px, min(1.35vw, 1.7svh), 20px);
-      --closed: calc(2 * var(--pad) + clamp(20px, min(2.1vw, 3.55svh), 40px));
-      position: absolute;
-      z-index: 5;
-      width: var(--column);
-      bottom: 2.5%;
-      overflow: hidden;
-      height: var(--band);
-      padding: var(--pad);
-      background: #23281f;
-      border: 1px solid #d5dac047;
-      color: var(--paper);
-    }
-    .canopy .caption {
-      left: var(--gutter);
-    }
-    .steps .caption {
-      left: calc(var(--gutter) + var(--column));
-      padding-inline: var(--pad);
-      background: #292e24;
-      border-color: #d5dac047;
-      border-inline-width: 0;
-    }
-    .roof .caption {
-      right: var(--gutter);
-      background: #23271f;
-    }
-    .caption h3 {
-      font-size: clamp(19px, min(2vw, 3.4svh), 38px);
-    }
-    .caption p {
-      margin-top: calc(var(--pad) + 2px);
-      font-size: clamp(14px, min(1.08vw, 1.95svh), 19px);
-    }
-    .caption::before {
-      content: "";
-      position: absolute;
-      top: -1px;
-      left: -1px;
-      right: -1px;
-      height: 2px;
-      background: #eeb198;
-      transform-origin: left center;
-    }
-    .stage::before,
-    .heading p,
-    .line,
-    .heading h2 span,
-    .canopy .photo::after,
-    .steps .photo::after,
-    .photo,
-    .photo img,
-    .caption,
-    .caption::before,
-    .detail,
-    .detail img,
-    .roof .photo::after {
-      animation: canopy auto cubic-bezier(0.35, 0.12, 0.6, 1) both;
+    .stage .photo,
+    .stage .detail,
+    .stage .caption,
+    .stage .caption p,
+    .steps .photo img,
+    .roof .photo img,
+    .heading h2 span {
+      animation-duration: auto;
+      animation-fill-mode: both;
+      animation-timing-function: linear;
       animation-timeline: --ground;
       animation-range: contain 0% contain 100%;
     }
-    .stage::before {
-      animation-name: groundTone;
-    }
-    .heading p {
-      animation-name: editorial;
-    }
-    .line {
-      animation-name: headline;
-    }
     .heading h2 span {
-      animation-name: typeset;
+      animation-name: indent;
     }
-    .canopy .photo::after {
-      animation-name: canopyShade;
+    .stage .caption {
+      position: absolute;
+      left: var(--inset);
+      width: 27.5vw;
+      height: 18.5svh;
+      padding: 1.55svh 0 0;
+      z-index: 4;
+      border-color: #cdd4bc70;
     }
-    .steps .photo::after {
-      animation-name: stairShade;
+    .caption h3 {
+      font-size: min(2vw, 3.55svh);
+      margin-bottom: 1svh;
     }
-    .canopy .photo img {
-      animation-name: canopyDepth;
-    }
-    .steps .photo {
-      animation-name: steps;
-    }
-    .steps img {
-      animation-name: stepsDepth;
-    }
-    .roof .photo {
-      animation-name: roof;
-    }
-    .roof img {
-      animation-name: roofDepth;
-    }
-    .roof .photo::after {
-      animation-name: roofShade;
-    }
-    .detail {
-      animation-name: deck;
-    }
-    .detail img {
-      animation-name: deckDepth;
+    .caption p {
+      font-size: clamp(13px, min(1.09vw, 1.9svh), 22px);
+      line-height: 1.34;
+      color: #e3e3da;
     }
     .canopy .caption {
-      animation-name: waterPanel;
+      bottom: 39.5%;
+      animation-name: first;
     }
     .steps .caption {
-      animation-name: stepsPanel;
+      bottom: 21%;
+      animation-name: second;
     }
     .roof .caption {
-      animation-name: roofPanel;
+      bottom: 2.5%;
+      animation-name: third;
     }
-    .canopy .caption::before {
-      animation-name: waterRule;
+    .steps .caption p {
+      animation-name: planting;
     }
-    .steps .caption::before {
-      animation-name: stepsRule;
+    .roof .caption p {
+      animation-name: eaves;
     }
-    .roof .caption::before {
-      animation-name: roofRule;
+    .stage .detail {
+      display: block;
+      position: absolute;
+      right: 3vw;
+      bottom: 5svh;
+      width: 28vw;
+      height: 16svh;
+      margin: 0;
+      z-index: 3;
+      border: 1px solid #edece0;
+      box-shadow: 0 8px 40px #10151050;
+    }
+    .detail img {
+      height: 100%;
+      aspect-ratio: auto;
+    }
+    .steps .detail img {
+      object-position: 50% 63%;
+      transform: scale(1.72);
+      transform-origin: 49% 62%;
+    }
+    .roof .detail img {
+      object-position: 50% 34%;
+      transform: scale(1.78);
+      transform-origin: 70% 40%;
+    }
+    .detail span {
+      background: #e8e7db;
+      color: #161912;
+      padding: 0.5em 1em;
+      font-size: clamp(13px, 1vw, 18px);
+    }
+    .canopy .detail {
+      animation-name: deck;
+    }
+    .steps .detail {
+      animation-name: bank;
+    }
+    .roof .detail {
+      animation-name: edge;
+    }
+    .canopy .photo {
+      animation-name: grove;
+      z-index: 2;
+      transform-origin: 0 0;
+    }
+    .steps .photo {
+      animation-name: stair;
+    }
+    .steps .photo img {
+      animation-name: climb;
+    }
+    .roof .photo {
+      animation-name: slope;
+      z-index: 1;
+    }
+    .roof .photo img {
+      animation-name: beam;
     }
   }
 }
-
-@keyframes enter {
-  from {
-    clip-path: inset(0 21% 0 0);
+@keyframes indent {
+  0% {
+    transform: translateX(16%);
   }
-  to {
+  25%,
+  100% {
+    transform: none;
+  }
+}
+@keyframes grove {
+  0% {
+    transform: scale(1.13);
+  }
+  22% {
+    transform: scale(1);
+  }
+  25% {
+    transform: scale(0.986);
+  }
+  43% {
+    transform: translate(3%, 6%) scale(0.31);
+  }
+  52% {
+    transform: translate(3%, 6%) scale(0.295);
+  }
+  68% {
+    transform: translate(3%, -31%) scale(0.27);
+  }
+  100% {
+    transform: translate(3%, -36%) scale(0.22);
+  }
+}
+@keyframes stair {
+  0%,
+  12% {
+    clip-path: inset(100% 0 0);
+  }
+  22%,
+  80% {
     clip-path: inset(0);
   }
-}
-
-@keyframes groundTone {
-  0%,
-  15% {
-    opacity: 1;
-  }
-  35%,
-  55% {
-    opacity: 0;
-  }
-  76%,
+  91%,
   100% {
-    opacity: 1;
+    clip-path: inset(50% 0);
   }
 }
-@keyframes editorial {
-  0% {
-    top: 59%;
+@keyframes climb {
+  0%,
+  19% {
+    transform: scale(1.3) translateY(-10%);
   }
-  15% {
-    top: 54%;
+  58%,
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes slope {
+  0%,
+  52% {
+    clip-path: polygon(0 100%, 52% 100%, 100% 100%, 100% 100%, 0 100%);
+  }
+  64% {
+    clip-path: polygon(0 64%, 52% 28%, 100% 46%, 100% 100%, 0 100%);
+  }
+  78%,
+  93% {
+    clip-path: polygon(0 0, 52% 0, 100% 0, 100% 100%, 0 100%);
+  }
+  100% {
+    clip-path: polygon(0 12%, 52% 12%, 100% 12%, 100% 82%, 0 82%);
+  }
+}
+@keyframes beam {
+  0%,
+  52% {
+    transform: scale(1.23) translateX(-8%);
+  }
+  94%,
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes first {
+  0%,
+  24% {
+    color: #f5ce92;
+  }
+  37%,
+  100% {
+    color: #efeee8;
+  }
+}
+@keyframes second {
+  0%,
+  23% {
+    transform: translateX(6%);
   }
   35%,
   55% {
-    top: 9%;
+    transform: none;
+    color: #f5ce92;
   }
   66%,
-  90% {
-    top: 46%;
-  }
   100% {
-    top: 10%;
+    color: #efeee8;
   }
 }
-@keyframes headline {
-  0% {
-    left: 4%;
-    top: 43%;
-    transform: scale(1);
+@keyframes third {
+  0%,
+  24% {
+    transform: translateX(6%);
   }
-  15% {
-    left: 4%;
-    top: 12%;
-    transform: scale(0.88);
+  37%,
+  54% {
+    transform: translateX(6%);
   }
-  35% {
-    left: 5%;
-    top: 24%;
-    transform: scale(0.56);
-  }
-  55% {
-    left: 29%;
-    top: 14%;
-    transform: scale(0.53);
-  }
-  75% {
-    left: 32%;
-    top: 16%;
-    transform: scale(0.77);
-  }
-  90% {
-    left: 5%;
-    top: 14%;
-    transform: scale(0.93);
-  }
+  70%,
   100% {
-    left: 4%;
-    top: 9%;
-    transform: scale(0.56);
+    transform: none;
+    color: #f5ce92;
   }
 }
-@keyframes typeset {
-  0% {
-    transform: translateX(0);
+@keyframes planting {
+  0%,
+  24% {
+    clip-path: inset(0 0 100%);
   }
-  15% {
-    transform: translateX(30%);
-  }
-  35% {
-    transform: translateX(0);
-  }
-  55% {
-    transform: translateX(15%);
-  }
-  75% {
-    transform: translateX(37%);
-  }
-  90%,
+  36%,
   100% {
-    transform: translateX(0);
-  }
-}
-@keyframes canopy {
-  0% {
-    inset: 0;
     clip-path: inset(0);
   }
-  15% {
-    inset: 0 0 0 0;
-    clip-path: inset(0 3% 6% 3%);
+}
+@keyframes eaves {
+  0%,
+  55% {
+    clip-path: inset(0 0 100%);
   }
-  35% {
-    inset: 8% 44% 15% 3%;
+  68%,
+  100% {
     clip-path: inset(0);
-  }
-  55% {
-    inset: 21% 64% var(--edge) 3%;
-  }
-  75% {
-    inset: 0 66% 52% 0;
-  }
-  90% {
-    inset: 0 72% 44% 0;
-  }
-  100% {
-    inset: 37% 80% var(--edge) 3%;
-  }
-}
-@keyframes canopyDepth {
-  0% {
-    transform: scale(1.16);
-    object-position: 55% 40%;
-  }
-  15% {
-    transform: scale(1);
-    object-position: 55% 83%;
-  }
-  35% {
-    transform: scale(1.06);
-    object-position: 45% 60%;
-  }
-  55% {
-    transform: scale(1);
-    object-position: 58% 65%;
-  }
-  100% {
-    transform: scale(1.12);
-    object-position: 53% 74%;
-  }
-}
-@keyframes canopyShade {
-  0%,
-  35% {
-    opacity: 1;
-  }
-  54%,
-  75% {
-    opacity: 0;
-  }
-  90%,
-  100% {
-    opacity: 1;
-  }
-}
-@keyframes steps {
-  0%,
-  15% {
-    inset: 12% 0 10% 62%;
-    clip-path: inset(0 0 0 100%);
-  }
-  35% {
-    inset: 21% 3% 11% 50%;
-    clip-path: inset(0);
-  }
-  55% {
-    inset: 0 26% 13% 28%;
-  }
-  75% {
-    inset: 43% 58% var(--edge) 3%;
-  }
-  90% {
-    inset: 48% 71% var(--edge) 0;
-  }
-  100% {
-    inset: 37% 62% var(--edge) 20%;
-  }
-}
-@keyframes stepsDepth {
-  15% {
-    transform: scale(1.23);
-    object-position: 73% 80%;
-  }
-  35% {
-    transform: scale(1.03);
-    object-position: 67% 67%;
-  }
-  55% {
-    transform: scale(1.12);
-    object-position: 60% 51%;
-  }
-  90%,
-  100% {
-    transform: scale(1);
-    object-position: 66% 75%;
-  }
-}
-@keyframes stairShade {
-  0%,
-  35% {
-    opacity: 0;
-  }
-  51%,
-  62% {
-    opacity: 1;
-  }
-  75%,
-  100% {
-    opacity: 0;
-  }
-}
-@keyframes roof {
-  0%,
-  35% {
-    inset: 39% 3% var(--edge) 64%;
-    clip-path: inset(100% 0 0 0);
-  }
-  55% {
-    inset: 29% 3% var(--edge) 65%;
-    clip-path: inset(0);
-  }
-  75% {
-    inset: 6% 0 10% 30%;
-  }
-  90% {
-    inset: 0 0 0 15%;
-    clip-path: inset(0);
-  }
-  100% {
-    inset: 25% 3% var(--edge) 38%;
-    clip-path: inset(0 0 0 0);
-  }
-}
-@keyframes roofDepth {
-  35% {
-    transform: scale(1.22);
-    object-position: 70% 59%;
-  }
-  55% {
-    transform: scale(1);
-    object-position: 54% 60%;
-  }
-  75% {
-    transform: scale(1.09);
-    object-position: 61% 74%;
-  }
-  90% {
-    transform: scale(1);
-    object-position: 52% 59%;
-  }
-  100% {
-    transform: scale(1.14);
-    object-position: 56% 78%;
-  }
-}
-@keyframes roofShade {
-  0%,
-  55% {
-    opacity: 0;
-  }
-  75%,
-  100% {
-    opacity: 1;
   }
 }
 @keyframes deck {
   0% {
-    inset: 78% 63% 12% 6%;
     clip-path: inset(0 100% 0 0);
   }
-  15% {
-    inset: 53% 61% 19% 6%;
+  12%,
+  21% {
     clip-path: inset(0);
-  }
-  35% {
-    inset: 50% 55% max(25%, var(--edge)) 14%;
-  }
-  44% {
-    inset: 49% 80% 34% 2%;
-  }
-  55% {
-    inset: 9% 76% 74% 6%;
-  }
-  75% {
-    inset: 44% 73% 39% 7%;
-  }
-  90% {
-    inset: 54% 60% 28% 7%;
-    clip-path: inset(0);
-  }
-  100% {
-    inset: 47% 68% 32% 5%;
-    clip-path: inset(0 100% 0 0);
-  }
-}
-@keyframes deckDepth {
-  0%,
-  100% {
-    object-position: 12% 50%;
-    transform: scale(1.08);
-  }
-  52% {
-    object-position: 90% 50%;
-    transform: scale(1);
-  }
-}
-
-@keyframes waterPanel {
-  0%,
-  15% {
-    height: var(--closed);
-    background: #121611b8;
   }
   30%,
   100% {
-    height: var(--band);
-    background: #23281f;
+    clip-path: inset(0 0 0 100%);
   }
 }
-@keyframes waterRule {
+@keyframes bank {
   0%,
-  15% {
-    transform: scaleX(0);
-  }
-  36%,
-  100% {
-    transform: scaleX(1);
-  }
-}
-
-@keyframes stepsPanel {
-  0%,
-  35% {
-    height: var(--closed);
-    background: #121611b8;
+  34% {
+    clip-path: inset(100% 0 0);
   }
   45%,
+  54% {
+    clip-path: inset(0);
+  }
+  62%,
   100% {
-    height: var(--band);
-    background: #23281f;
+    clip-path: inset(0 0 100%);
   }
 }
-@keyframes stepsRule {
+@keyframes edge {
   0%,
-  35% {
-    transform: scaleX(0);
+  70% {
+    clip-path: inset(0 100% 0 0);
   }
-  51%,
+  82%,
   100% {
-    transform: scaleX(1);
-  }
-}
-
-@keyframes roofPanel {
-  0%,
-  39% {
-    height: var(--closed);
-    background: #121611b8;
-  }
-  50%,
-  100% {
-    height: var(--band);
-    background: #23281f;
-  }
-}
-@keyframes roofRule {
-  0%,
-  39% {
-    transform: scaleX(0);
-  }
-  56%,
-  100% {
-    transform: scaleX(1);
+    clip-path: inset(0);
   }
 }

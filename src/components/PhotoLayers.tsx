@@ -9,9 +9,11 @@ export function PhotoLayers<Item extends Photo>({
   state,
   dispatch,
   variant,
+  framing = (photo) => photo.position,
   source = (id) => `/media/${id}.webp`,
 }: {
   state: Selection<Item>;
+  framing?: (photo: Item) => string;
   variant?: { media: string; source: (id: string) => string };
   source?: (id: string) => string;
   dispatch: Dispatch<Action<Item>>;
@@ -48,7 +50,7 @@ export function PhotoLayers<Item extends Photo>({
                     "--standard": `url(${variant.source(layer.target.id)})`,
                   }
                 : { backgroundImage: `url(${source(layer.target.id)})` }),
-              backgroundPosition: layer.target.position,
+              backgroundPosition: framing(layer.target),
             }}
           />
         ))}
@@ -72,7 +74,9 @@ export function PhotoLayers<Item extends Photo>({
                 unoptimized
                 src={source(item.id)}
                 alt={item.alt}
-                style={{ objectPosition: item.position }}
+                style={{
+                  objectPosition: framing(item),
+                }}
                 aria-hidden={item === pending?.target}
                 loading={item === pending?.target ? "eager" : "lazy"}
                 onLoad={

@@ -4,7 +4,7 @@ import { usePinProgress } from "../../components/usePinProgress";
 import { usePhotoMotion } from "../../components/usePhotoMotion";
 import { openPhoto } from "../../components/openPhoto";
 import Image from "next/image";
-import { useReducer, useRef, useState } from "react";
+import { useReducer, useRef, useState, type CSSProperties } from "react";
 import { interiors } from "../gallery/interiors";
 import { initialSelection, residences, select } from "./selection";
 import { PhotoLayers } from "../../components/PhotoLayers";
@@ -13,8 +13,15 @@ import styles from "./Explorer.module.css";
 
 type Residence = (typeof residences)[number];
 
-function Details({ house }: { house: Residence }) {
-  const [index, setIndex] = useState(0);
+function Details({
+  house,
+  index,
+  setIndex,
+}: {
+  house: Residence;
+  index: number;
+  setIndex: (index: number) => void;
+}) {
   const [label, position, note] = house.studies[index] ?? house.studies[0];
   return (
     <div
@@ -52,6 +59,11 @@ function Details({ house }: { house: Residence }) {
           ))}
         </div>
         <p aria-live="polite">
+          {index === 0 && (
+            <span className={styles.guide} aria-hidden="true">
+              {house.guide}
+            </span>
+          )}
           <span key={label}>{note}</span>
         </p>
       </div>
@@ -62,9 +74,29 @@ function Details({ house }: { house: Residence }) {
 export function Explorer() {
   const [state, dispatch] = useReducer(select, initialSelection);
   const { current, pending, failed, missing } = state;
+  const [indices, setIndices] = useState<
+    Partial<Record<Residence["id"], number>>
+  >({});
+  const index = indices[current.id] ?? 0;
+  function framing(house: Residence) {
+    const study = house.studies[indices[house.id] ?? 0] ?? house.studies[0];
+    return `50% ${study[3]}%`;
+  }
   const atlas = usePinProgress<HTMLElement>(0.5);
   const photograph = useRef<HTMLDivElement>(null);
-  usePhotoMotion(photograph, current.id, "lens");
+  const [feature, position, , camera] =
+    current.studies[index] ?? current.studies[0];
+  const [x, y] = position.split(" ").map((n) => parseFloat(n) / 100);
+  const studyStyle: CSSProperties &
+    Record<`--${string}`, string | number | undefined> = {
+    "--ratio": current.aspect,
+    "--x": x,
+    "--y": y,
+    "--camera": camera / 100,
+    "--source": `url(/media/${current.id}.webp)`,
+    "--region": position,
+  };
+  usePhotoMotion(photograph, current.id + feature, "lens");
   const dialog = useRef<HTMLDialogElement>(null);
   return (
     <section
@@ -74,7 +106,12 @@ export function Explorer() {
       tabIndex={-1}
       aria-labelledby="collection"
     >
-      <div className={styles.stage}>
+      <div
+        className={styles.stage}
+        data-feature={feature}
+        data-direction={current.direction}
+        style={studyStyle}
+      >
         <header>
           <h2 id="collection">Facade studies</h2>
           <div className={styles.controls}>
@@ -93,8 +130,14 @@ export function Explorer() {
           </div>
         </header>
         <figure>
-          <div ref={photograph} className={styles.frame} aria-busy={!!pending}>
-            <PhotoLayers state={state} dispatch={dispatch} />
+          <div className={styles.frame} aria-busy={!!pending}>
+            <div ref={photograph} className={styles.field}>
+              <PhotoLayers
+                state={state}
+                dispatch={dispatch}
+                framing={framing}
+              />
+            </div>
             <div role="status">
               {failed
                 ? `Couldn’t load ${failed.name}. Select it again to retry.`
@@ -136,7 +179,50 @@ export function Explorer() {
             </span>
           </figcaption>
         </figure>
-        {!missing && <Details house={current} key={current.id} />}
+        {!missing && (
+          <>
+            <Details
+              house={current}
+              key={current.id}
+              index={index}
+              setIndex={(next) =>
+                setIndices({ ...indices, [current.id]: next })
+              }
+            />
+            <div className={styles.focus} aria-hidden="true">
+              <span key={feature} />
+            </div>
+            {["down", "up"].map((direction) => (
+              <div
+                key={direction}
+                className={styles.leader}
+                data-path={direction}
+                aria-hidden="true"
+              >
+                <svg
+                  key={feature}
+                  width="100%"
+                  height="100%"
+                  viewBox="0 0 100 100"
+                  preserveAspectRatio="none"
+                >
+                  <path
+                    d="M0 0 H20 L80 100 H100"
+                    vectorEffect="non-scaling-stroke"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                  />
+                </svg>
+              </div>
+            ))}
+            <div
+              className={styles.transfer}
+              aria-hidden="true"
+              key={current.id + feature}
+            />
+          </>
+        )}
         <div className={styles.rail}>
           <ul>
             {residences.map((item) => (

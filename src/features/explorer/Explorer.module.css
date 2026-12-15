@@ -1,3 +1,8 @@
+@property --atlas-zoom {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 5.2;
+}
 .explorer {
   --stone: #eae7df;
   background: #151615;
@@ -9,6 +14,7 @@
   isolation: isolate;
   overflow: clip;
   --g: var(--gutter);
+  --atlas-zoom: 5.2;
 }
 .explorer header,
 .controls,
@@ -74,6 +80,12 @@
   inset: 12% 36% 31% var(--g);
   overflow: hidden;
   border-radius: 14px;
+}
+.field {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
   background: #222;
 }
 .frame img,
@@ -163,8 +175,11 @@
   display: block;
   width: 100%;
   height: 100%;
-  background-size: 435% auto;
+  background-size: calc(100% * var(--atlas-zoom)) auto;
   background-repeat: no-repeat;
+}
+.notes p .guide {
+  display: none;
 }
 .notes {
   align-self: center;
@@ -505,17 +520,27 @@
     animation: rule 0.8s var(--settle);
     transform-origin: left;
   }
-  .crop > span {
-    transition: scale 0.7s var(--settle);
-  }
-  .crop:is(:hover, :focus-visible) > span {
-    scale: 1.13;
-  }
+
   .crop:hover svg {
     background: #a83c19;
   }
+  .crop > span {
+    background: var(--source) var(--region) / 210% auto no-repeat;
+  }
   .crop span span {
     animation: crop 0.85s var(--camera);
+  }
+  .frame img[aria-hidden="false"] {
+    transition: object-position 0.72s var(--camera);
+  }
+  .stage[data-direction="vertical"] .frame [data-forward] {
+    animation-name: pier;
+  }
+  .stage[data-direction="horizontal"] .frame [data-forward] {
+    animation-name: lift;
+  }
+  .stage[data-direction="depth"] .frame [data-forward] {
+    animation-name: recess;
   }
   .frame [data-forward="true"] {
     animation-name: cut;
@@ -575,8 +600,32 @@
       view-timeline-name: --atlas;
     }
     .stage {
+      animation: magnify auto linear both;
+      animation-timeline: --atlas;
+      animation-range: contain 0% contain 100%;
       position: sticky;
       top: 0;
+    }
+    .field {
+      max-width: 100vw;
+      max-height: 100svh;
+      transition:
+        max-width 0.85s var(--camera),
+        max-height 0.72s var(--camera);
+    }
+    .stage[data-direction="depth"] .field {
+      max-width: 58vw;
+    }
+    .stage:is(
+        [data-feature="Garden"],
+        [data-feature="Entry"],
+        [data-feature="Porch"]
+      )
+      .field {
+      max-height: 88svh;
+    }
+    .stage[data-direction="horizontal"] .field {
+      max-width: 70vw;
     }
     .controls {
       pointer-events: auto;
@@ -610,13 +659,25 @@
       animation-name: legend;
       border-radius: 14px;
     }
-    .detail:not(:hover, :focus-within) .notes p {
-      animation: readDetail auto var(--settle) backwards;
-      animation-timeline: --atlas;
-      animation-range: entry 49% entry 98%;
-    }
     .detail {
       animation-name: slide;
+    }
+    .notes p {
+      display: grid;
+    }
+    .notes p span {
+      grid-area: 1/1;
+    }
+    .stage:not(:has(.detail:hover, button:focus)) .notes p .guide {
+      display: block;
+      animation: locate auto linear both;
+      animation-timeline: --atlas;
+      animation-range: contain 0% contain 100%;
+    }
+    .stage:not(:has(.detail:hover, button:focus)) .guide + span {
+      animation: explain auto linear both;
+      animation-timeline: --atlas;
+      animation-range: contain 0% contain 100%;
     }
     .rail {
       animation-name: dock;
@@ -652,6 +713,17 @@
         ),
         url(/media/study/interior-2.jpg) 44% 34% / cover;
     }
+    .focus {
+      animation-name: aim;
+    }
+    .leader {
+      animation-name: connect;
+    }
+    .stage:has(.detail:hover, button:focus) :is(.focus, .leader) {
+      animation-name: none;
+    }
+    .focus,
+    .leader,
     .frame,
     .explorer header,
     .explorer figcaption,
@@ -725,14 +797,14 @@
   0% {
     inset: 41% var(--g) 35% 57%;
   }
-  20% {
-    inset: 46% var(--g) 27% 60%;
+  21% {
+    inset: 43% var(--g) 27% 60%;
   }
   45% {
     inset: 47% var(--g) 27% 62%;
   }
   73% {
-    inset: 39% var(--g) 36% 54%;
+    inset: 39% var(--g) 36% 56%;
   }
   100% {
     inset: 38% var(--g) 39% 56%;
@@ -746,7 +818,10 @@
     inset: 75% var(--g) 9%;
   }
   41% {
-    inset: 76% 18% 9% var(--g);
+    inset: 77% 18% 9% var(--g);
+  }
+  61% {
+    inset: 75% 8% 9% 12%;
   }
   76% {
     inset: 67% var(--g) 9% 37%;
@@ -787,15 +862,248 @@
     translate: none;
   }
 }
-@keyframes readDetail {
+@keyframes locate {
+  0%,
+  19% {
+    clip-path: inset(0);
+  }
+  26%,
+  100% {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+@keyframes explain {
+  0%,
+  24% {
+    clip-path: inset(0 0 0 100%);
+  }
+  33%,
+  100% {
+    clip-path: inset(0);
+  }
+}
+@keyframes pier {
   from {
-    max-height: 0;
-    clip-path: inset(0 0 100%);
-    margin: 0;
+    clip-path: polygon(
+      0 0,
+      34% 0,
+      34% 100%,
+      34% 100%,
+      34% 0,
+      100% 0,
+      100% 100%,
+      0 100%
+    );
   }
   to {
-    max-height: 7em;
+    clip-path: polygon(
+      0 0,
+      0 0,
+      0 100%,
+      100% 100%,
+      100% 0,
+      100% 0,
+      100% 100%,
+      0 100%
+    );
+  }
+}
+@keyframes lift {
+  from {
     clip-path: inset(0);
-    margin: 1.6svh 0;
+  }
+  to {
+    clip-path: inset(0 0 100%);
+    translate: 0 -6%;
+  }
+}
+@keyframes recess {
+  from {
+    clip-path: inset(0);
+  }
+  to {
+    clip-path: inset(46% 0 54% 100%);
+    scale: 1.13;
+  }
+}
+.leader,
+.focus,
+.transfer {
+  display: none;
+}
+@supports (width: calc(anchor-size(--field width) / 1px * 1vw)) {
+  .field {
+    anchor-name: --field;
+  }
+  .crop {
+    anchor-name: --sample;
+  }
+  .leader,
+  .focus,
+  .transfer {
+    display: block;
+    position: absolute;
+    pointer-events: none;
+  }
+  .focus {
+    --w: anchor-size(--field width);
+    --h: anchor-size(--field height);
+    --photo: max(var(--w), var(--h) * var(--ratio));
+    --box: calc(var(--photo) / var(--atlas-zoom));
+    --depth: calc(
+      var(--box) * (anchor-size(--sample height) / anchor-size(--sample width))
+    );
+    anchor-name: --feature;
+    width: var(--box);
+    height: var(--depth);
+    left: calc(
+      anchor(--field left) + (var(--w) - var(--photo)) / 2 +
+        (var(--photo) - var(--box)) * var(--x)
+    );
+    top: calc(
+      anchor(--field top) + (var(--h) - var(--photo) / var(--ratio)) *
+        var(--camera) + (var(--photo) / var(--ratio) - var(--depth)) * var(--y)
+    );
+  }
+  .leader {
+    inset: anchor(--feature center) anchor(--sample left)
+      anchor(--sample center) anchor(--feature right);
+    color: #fff;
+    filter: drop-shadow(0 1px 2px #151515);
+  }
+  .leader[data-path="up"] {
+    top: anchor(--sample center);
+    bottom: anchor(--feature center);
+    scale: 1 -1;
+  }
+  .leader svg {
+    display: block;
+    position: absolute;
+    inset: 0;
+    overflow: visible;
+  }
+  .focus span {
+    position: absolute;
+    inset: 0;
+    border: 2px solid #ffffffe8;
+    box-shadow:
+      0 0 0 1px #0005,
+      0 0 22px #0003,
+      inset 0 0 16px #0002;
+    background:
+      linear-gradient(var(--accent), var(--accent)) top left/28% 5px no-repeat,
+      linear-gradient(var(--accent), var(--accent)) bottom right/28% 5px
+        no-repeat;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .leader svg {
+      animation: trace 0.72s 0.37s var(--settle) backwards;
+    }
+    .focus span {
+      animation: mark 0.76s var(--camera) backwards;
+    }
+    .transfer {
+      background: var(--source) var(--region) / calc(100% * var(--atlas-zoom))
+        auto no-repeat;
+      opacity: 0;
+      animation: extract 1s var(--camera) backwards;
+    }
+    .notes p span {
+      animation-delay: 0.19s;
+      animation-fill-mode: backwards;
+    }
+  }
+}
+@keyframes mark {
+  from {
+    clip-path: inset(50% 50%);
+    scale: 1.35;
+  }
+  to {
+    clip-path: inset(-2%);
+    scale: 1;
+  }
+}
+@keyframes extract {
+  0%,
+  24% {
+    inset: anchor(--feature top) anchor(--feature right)
+      anchor(--feature bottom) anchor(--feature left);
+    opacity: 0;
+  }
+  34% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    inset: anchor(--sample top) anchor(--sample right) anchor(--sample bottom)
+      anchor(--sample left);
+    opacity: 0;
+    border-radius: 7px;
+  }
+}
+
+@keyframes aim {
+  0%,
+  6% {
+    opacity: 0;
+    clip-path: inset(48% 0);
+    transform: scale(1.38);
+  }
+  23%,
+  62% {
+    opacity: 1;
+    clip-path: inset(-10%);
+    transform: none;
+  }
+  84%,
+  100% {
+    opacity: 0;
+    clip-path: inset(0 50%);
+  }
+}
+@keyframes connect {
+  0%,
+  17% {
+    clip-path: inset(-6px 100% -6px 0);
+  }
+  32%,
+  59% {
+    clip-path: inset(-6px 0);
+  }
+  72%,
+  100% {
+    clip-path: inset(-6px 0 -6px 100%);
+  }
+}
+@keyframes trace {
+  from {
+    clip-path: inset(-4px 100% -4px 0);
+  }
+  to {
+    clip-path: inset(-4px 0);
+  }
+}
+@keyframes magnify {
+  0%,
+  8% {
+    --atlas-zoom: 2.55;
+  }
+  29%,
+  68% {
+    --atlas-zoom: 5.2;
+  }
+  93%,
+  100% {
+    --atlas-zoom: 3.3;
+  }
+}
+@media (width <= 900px) {
+  .transfer,
+  .leader {
+    display: none;
   }
 }

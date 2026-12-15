@@ -212,7 +212,9 @@ test("Tab and Shift+Tab reveal the focused opening controls", async ({
   await expect(full).toBeFocused();
   const nav = page.getByRole("navigation");
   const controls = await nav
-    .locator("a:visible,button[popovertarget]:visible")
+    .locator(
+      "a:visible,button[popovertarget]:visible,[data-language] button:visible",
+    )
     .all();
   expect(controls.length).toBeGreaterThan(0);
   for (const control of controls) {

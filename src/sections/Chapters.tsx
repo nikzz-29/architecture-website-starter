@@ -1,25 +1,31 @@
 "use client";
 
+import { useLocale } from "../i18n/Locale";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { FullImageButton } from "./FullImageButton";
 import styles from "./Chapters.module.css";
 
 const chapters = [
-  ["top", "Cover"],
-  ["reading", "Approach"],
-  ["facades", "Facades"],
-  ["interiors", "Interiors"],
-  ["garden", "Garden"],
-  ["study", "Pavilion"],
+  "top",
+  "reading",
+  "facades",
+  "interiors",
+  "garden",
+  "study",
 ] as const;
 
 export function Chapters() {
+  const {
+    copy: { nav: t },
+    language,
+    choose,
+  } = useLocale();
   const [chapter, setChapter] = useState(0);
   const [compact, setCompact] = useState(false);
   const menu = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const targets = chapters.map(([id]) => document.getElementById(id));
+    const targets = chapters.map((id) => document.getElementById(id));
     targets.push(document.getElementById("credits"));
     const cover = document.querySelector("section[aria-labelledby=title]");
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -88,19 +94,19 @@ export function Chapters() {
       window.removeEventListener("resize", resize);
     };
   }, []);
-  const links = chapters.map(([id, label], i) => (
+  const links = chapters.map((id, i) => (
     <a
       key={id}
       href={"#" + id}
       aria-current={i === chapter ? "location" : undefined}
       onClick={() => menu.current?.hidePopover?.()}
     >
-      {label}
+      {t[id]}
     </a>
   ));
   return (
     <>
-      <nav aria-label="Chapters" className={styles.bar} data-compact={compact}>
+      <nav aria-label={t.label} className={styles.bar} data-compact={compact}>
         <div className={styles.identity}>
           <svg
             viewBox="0 0 36 32"
@@ -114,7 +120,7 @@ export function Chapters() {
           Forma
         </div>
         <FullImageButton>
-          Full image
+          {t.full}
           <span>
             <svg
               width="18"
@@ -133,28 +139,46 @@ export function Chapters() {
         <button
           className={styles.index}
           popoverTarget="chapters"
-          aria-label="Chapter index"
+          aria-label={t.index}
         >
-          {chapters[chapter]?.[1] ?? "Credits"}
+          {t[chapters[chapter] ?? "credits"]}
           <svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true">
             <path stroke="currentColor" d="M0 4h18M0 10h18" />
           </svg>
         </button>
+        <div
+          className={styles.language}
+          role="group"
+          aria-label={t.language}
+          data-language={language}
+        >
+          {(["en", "ru"] as const).map((code) => (
+            <button
+              type="button"
+              key={code}
+              aria-label={t[code]}
+              aria-pressed={language === code}
+              onClick={() => choose(code)}
+            >
+              {code.toUpperCase()}
+            </button>
+          ))}
+        </div>
         <div ref={menu} className={styles.menu} popover="auto" id="chapters">
           {links}
         </div>
       </nav>
-      <dialog id="photograph" className={styles.viewer} aria-label="Full image">
+      <dialog id="photograph" className={styles.viewer} aria-label={t.full}>
         <Image
           src="/media/cover.webp"
-          alt="Full frontal view of the house framed by mature trees on both sides."
+          alt={t.alt}
           fill
           unoptimized
           loading="eager"
         />
         <form method="dialog">
           <button className={styles.close}>
-            Close <span aria-hidden="true">×</span>
+            {t.close} <span aria-hidden="true">×</span>
           </button>
         </form>
       </dialog>

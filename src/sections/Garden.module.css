@@ -492,3 +492,11 @@
     clip-path: inset(0);
   }
 }
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (width > 900px) and (min-height: 560px) {
+  @supports (animation-timeline: view()) and (animation-range: contain 100%) {
+    .heading:lang(ru) h2 {
+      font-size: min(5.55vw, 9.2svh);
+      line-height: 0.99;
+    }
+  }
+}

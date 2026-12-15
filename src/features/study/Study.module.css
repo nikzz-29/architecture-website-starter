@@ -299,3 +299,9 @@
     clip-path: inset(0);
   }
 }
+@media (width > 900px) {
+  .study:lang(ru) h2 {
+    font-size: min(6.6vw, 11.5svh);
+    line-height: 0.99;
+  }
+}

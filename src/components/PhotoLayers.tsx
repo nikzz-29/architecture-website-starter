@@ -3,16 +3,18 @@ import Image from "next/image";
 import { Fragment, useEffect, type Dispatch } from "react";
 import type { Selection, Action } from "../lib/selection";
 
-type Photo = Readonly<{ id: string; alt: string; position: string }>;
+type Photo = Readonly<{ id: string; position: string }>;
 
 export function PhotoLayers<Item extends Photo>({
   state,
+  alt,
   dispatch,
   variant,
   framing = (photo) => photo.position,
   source = (id) => `/media/${id}.webp`,
 }: {
   state: Selection<Item>;
+  alt: (photo: Item) => string;
   framing?: (photo: Item) => string;
   variant?: { media: string; source: (id: string) => string };
   source?: (id: string) => string;
@@ -73,7 +75,7 @@ export function PhotoLayers<Item extends Photo>({
                 fill
                 unoptimized
                 src={source(item.id)}
-                alt={item.alt}
+                alt={alt(item)}
                 style={{
                   objectPosition: framing(item),
                 }}

@@ -1,5 +1,6 @@
 "use client";
 
+import { useLocale } from "../../i18n/Locale";
 import { usePinProgress } from "../../components/usePinProgress";
 import { usePhotoMotion } from "../../components/usePhotoMotion";
 import { openPhoto } from "../../components/openPhoto";
@@ -22,22 +23,27 @@ function Details({
   index: number;
   setIndex: (index: number) => void;
 }) {
-  const [label, position, note] = house.studies[index] ?? house.studies[0];
+  const { copy } = useLocale();
+  const text = copy.residences[house.id];
+  const { id, position } = house.studies[index] ?? house.studies[0];
+  const { note } = copy.features[id];
   return (
     <div
       className={styles.detail}
       role="group"
-      aria-label={house.name + " details"}
+      aria-label={copy.actions.details(text.name)}
     >
       <button
         type="button"
         className={styles.crop}
-        aria-label={"Show " + house.studies[index === 0 ? 1 : 0][0] + " detail"}
+        aria-label={copy.actions.show(
+          copy.features[house.studies[index === 0 ? 1 : 0].id].label,
+        )}
         onClick={() => setIndex(index === 0 ? 1 : 0)}
       >
         <span aria-hidden="true">
           <span
-            key={label}
+            key={id}
             style={{
               backgroundImage: "url(/media/" + house.id + ".webp)",
               backgroundPosition: position,
@@ -48,23 +54,23 @@ function Details({
       </button>
       <div className={styles.notes}>
         <div>
-          {house.studies.map(([name], i) => (
+          {house.studies.map(({ id: name }, i) => (
             <button
               key={name}
               aria-current={i === index ? "true" : undefined}
               onClick={() => setIndex(i)}
             >
-              {name}
+              {copy.features[name].label}
             </button>
           ))}
         </div>
         <p aria-live="polite">
           {index === 0 && (
             <span className={styles.guide} aria-hidden="true">
-              {house.guide}
+              {text.guide}
             </span>
           )}
-          <span key={label}>{note}</span>
+          <span key={id}>{note}</span>
         </p>
       </div>
     </div>
@@ -72,6 +78,9 @@ function Details({
 }
 
 export function Explorer() {
+  const { copy } = useLocale();
+  const t = copy.explorer;
+  const photos = copy.residences;
   const [state, dispatch] = useReducer(select, initialSelection);
   const { current, pending, failed, missing } = state;
   const [indices, setIndices] = useState<
@@ -80,12 +89,15 @@ export function Explorer() {
   const index = indices[current.id] ?? 0;
   function framing(house: Residence) {
     const study = house.studies[indices[house.id] ?? 0] ?? house.studies[0];
-    return `50% ${study[3]}%`;
+    return `50% ${study.camera}%`;
   }
   const atlas = usePinProgress<HTMLElement>(0.5);
   const photograph = useRef<HTMLDivElement>(null);
-  const [feature, position, , camera] =
-    current.studies[index] ?? current.studies[0];
+  const {
+    id: feature,
+    position,
+    camera,
+  } = current.studies[index] ?? current.studies[0];
   const [x, y] = position.split(" ").map((n) => parseFloat(n) / 100);
   const studyStyle: CSSProperties &
     Record<`--${string}`, string | number | undefined> = {
@@ -113,17 +125,19 @@ export function Explorer() {
         style={studyStyle}
       >
         <header>
-          <h2 id="collection">Facade studies</h2>
+          <h2 id="collection">{t.title}</h2>
           <div className={styles.controls}>
             <button
               onClick={() => dispatch({ type: "step", by: -1 })}
-              aria-label="Previous residence"
+              data-step="previous"
+              aria-label={t.previous}
             >
               <Arrow back />
             </button>
             <button
               onClick={() => dispatch({ type: "step", by: 1 })}
-              aria-label="Next residence"
+              data-step="next"
+              aria-label={t.next}
             >
               <Arrow />
             </button>
@@ -134,21 +148,22 @@ export function Explorer() {
             <div ref={photograph} className={styles.field}>
               <PhotoLayers
                 state={state}
+                alt={(item) => photos[item.id].alt}
                 dispatch={dispatch}
                 framing={framing}
               />
             </div>
             <div role="status">
               {failed
-                ? `Couldn’t load ${failed.name}. Select it again to retry.`
+                ? copy.actions.retryError(photos[failed.id].name)
                 : pending
-                  ? "Loading photograph…"
+                  ? copy.common.loading
                   : ""}
             </div>
             {!missing && (
               <button
                 className={styles.enlarge}
-                aria-label={`Enlarge ${current.name}`}
+                aria-label={copy.actions.enlarge(photos[current.id].name)}
                 aria-haspopup="dialog"
                 onClick={() => {
                   dispatch({ type: "select", target: current });
@@ -175,7 +190,8 @@ export function Explorer() {
                 {String(residences.indexOf(current) + 1).padStart(2, "0")} <i />{" "}
                 {String(residences.length).padStart(2, "0")}
               </small>
-              <strong>{current.name}</strong> {current.caption}
+              <strong>{photos[current.id].name}</strong>{" "}
+              {photos[current.id].caption}
             </span>
           </figcaption>
         </figure>
@@ -242,8 +258,8 @@ export function Explorer() {
                     unoptimized
                   />
                   <span>
-                    {item.name}
-                    <small>{item.detail}</small>
+                    {photos[item.id].name}
+                    <small>{photos[item.id].detail}</small>
                   </span>
                   {current === item && (
                     <svg
@@ -260,27 +276,27 @@ export function Explorer() {
                   )}
                 </button>
 
-                <a href={`/media/${item.id}.webp`}>{item.name}</a>
+                <a href={`/media/${item.id}.webp`}>{photos[item.id].name}</a>
               </li>
             ))}
           </ul>
         </div>
         <a className={styles.next} href="#interiors">
-          <span>Next collection</span> Interiors{" "}
-          <small>{interiors.length} photographs</small> <Arrow />
+          <span>{t.collection}</span> {copy.nav.interiors}{" "}
+          <small>
+            {interiors.length} {t.photographs}
+          </small>{" "}
+          <Arrow />
         </a>
       </div>
-      <dialog ref={dialog} aria-label={current.name}>
+      <dialog ref={dialog} aria-label={photos[current.id].name}>
         <Image
           fill
           unoptimized
           src={`/media/${current.id}.webp`}
-          alt={current.alt}
+          alt={photos[current.id].alt}
         />
-        <button
-          aria-label="Close photograph"
-          onClick={() => dialog.current?.close()}
-        >
+        <button aria-label={t.close} onClick={() => dialog.current?.close()}>
           ×
         </button>
       </dialog>

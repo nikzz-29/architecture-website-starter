@@ -1,3 +1,4 @@
+import { en } from "../../src/i18n/en";
 import { expect, test, type Page } from "@playwright/test";
 import { interiors } from "../../src/features/gallery/interiors";
 
@@ -25,20 +26,22 @@ test("all six interiors keep the image, caption and active thumbnail together", 
   const previous = gallery.getByRole("button", { name: "Previous interior" });
   for (const [index, item] of interiors.entries()) {
     const thumb = gallery.getByRole("button", {
-      name: item.title,
+      name: en.interiors[item.id].title,
       exact: true,
     });
     if (info.project.use.hasTouch) await thumb.tap();
     else await thumb.click();
     await expect(
       gallery.getByRole("button", { pressed: true }),
-    ).toHaveAccessibleName(item.title);
+    ).toHaveAccessibleName(en.interiors[item.id].title);
     await expect(gallery.getByRole("heading", { level: 3 })).toHaveText(
-      item.title,
+      en.interiors[item.id].title,
     );
-    await expect(gallery.getByText(item.caption)).toBeVisible();
+    await expect(
+      gallery.getByText(en.interiors[item.id].caption),
+    ).toBeVisible();
     await expect(gallery.locator("header span")).toHaveText(`${index + 1} / 6`);
-    const image = gallery.getByRole("img", { name: item.alt });
+    const image = gallery.getByRole("img", { name: en.interiors[item.id].alt });
     await expect(image).toHaveJSProperty(
       "currentSrc",
       new URL(`/media/standard/${item.id}.jpg`, page.url()).href,
@@ -200,7 +203,7 @@ test.describe("static gallery", () => {
     for (const item of interiors) {
       const path = `/media/${item.id}.jpg`;
       await expect(
-        gallery.getByRole("link", { name: item.title }),
+        gallery.getByRole("link", { name: en.interiors[item.id].title }),
       ).toHaveAttribute("href", path);
       expect((await request.get(path)).ok()).toBe(true);
     }

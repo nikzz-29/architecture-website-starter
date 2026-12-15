@@ -1,5 +1,6 @@
 "use client";
 
+import { useLocale } from "../i18n/Locale";
 import Image from "next/image";
 import { useRef } from "react";
 import { usePinProgress } from "../components/usePinProgress";
@@ -36,6 +37,9 @@ function LandscapePhoto({ view, alt }: { view: View; alt: string }) {
 }
 
 export function Garden() {
+  const {
+    copy: { garden: t },
+  } = useLocale();
   const garden = usePinProgress<HTMLElement>(0.48);
   const canopy = useRef<HTMLDivElement>(null);
   usePhotoMotion(canopy, "canopy", "pan");
@@ -51,20 +55,14 @@ export function Garden() {
         <header className={styles.heading}>
           <div className={styles.line}>
             <h2 id="ground">
-              Architecture <span>&amp; nature</span>
+              {t.title} <span>{t.continuation}</span>
             </h2>
           </div>
-          <p>
-            Follow the line where building meets landscape, from the water’s
-            surface to the treetops.
-          </p>
+          <p>{t.lead}</p>
         </header>
         <figure className={styles.canopy} data-landscape="canopy">
           <div ref={canopy} className={styles.photo}>
-            <LandscapePhoto
-              view="canopy"
-              alt="A two-storey glazed house among trees with a wooden deck across dark water."
-            />
+            <LandscapePhoto view="canopy" alt={t.canopyAlt} />
           </div>
           <div className={styles.detail}>
             <picture>
@@ -74,58 +72,43 @@ export function Garden() {
               />
               <Image
                 src="/media/landscape/deck.jpg"
-                alt="The timber boards and dark water beneath the glazed volume."
+                alt={t.deckAlt}
                 width={1440}
                 height={480}
                 unoptimized
               />
             </picture>
-            <span>Deck detail</span>
+            <span>{t.deck}</span>
           </div>
           <figcaption className={styles.caption}>
-            <h3>Among the trees</h3>
-            <p>
-              Trunks and window frames share a rhythm. At their feet, a timber
-              walk separates the glass from its reflection.
-            </p>
+            <h3>{t.trees}</h3>
+            <p>{t.treesText}</p>
           </figcaption>
         </figure>
         <figure className={styles.steps} data-landscape="steps">
           <div className={styles.photo}>
-            <LandscapePhoto
-              view="steps"
-              alt="A long pale stair rising between a planted stone bank and a horizontal-clad wall."
-            />
+            <LandscapePhoto view="steps" alt={t.stepsAlt} />
           </div>
           <div className={styles.detail} aria-hidden="true">
             <LandscapePhoto view="steps" alt="" />
-            <span>Stone & planting</span>
+            <span>{t.stone}</span>
           </div>
           <figcaption className={styles.caption}>
-            <h3>A planted ascent</h3>
-            <p>
-              Pale courses in the wall mark the climb. Across the steps,
-              trailing branches almost cover the stone retaining edge.
-            </p>
+            <h3>{t.ascent}</h3>
+            <p>{t.ascentText}</p>
           </figcaption>
         </figure>
         <figure className={styles.roof} data-landscape="roof">
           <div className={styles.photo}>
-            <LandscapePhoto
-              view="roof"
-              alt="A long, low glazed cabin with an angled timber-framed roof and trees behind the deck."
-            />
+            <LandscapePhoto view="roof" alt={t.roofAlt} />
           </div>
           <div className={styles.detail} aria-hidden="true">
             <LandscapePhoto view="roof" alt="" />
-            <span>Timber eaves</span>
+            <span>{t.timber}</span>
           </div>
           <figcaption className={styles.caption}>
-            <h3>Below the pines</h3>
-            <p>
-              The roof drops towards the deck. A narrow line of timber traces
-              its slope against the upright pines.
-            </p>
+            <h3>{t.pines}</h3>
+            <p>{t.pinesText}</p>
           </figcaption>
         </figure>
       </div>

@@ -182,7 +182,7 @@
   outline-color: white;
   outline-offset: 1px;
 }
-@media (max-width: 940px) {
+@media (max-width: 1100px) {
   .links {
     display: none;
   }
@@ -246,5 +246,84 @@
 @media (scripting: none) {
   .bar {
     position: absolute;
+  }
+}
+.language {
+  display: flex;
+  align-items: center;
+  position: relative;
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: #f8f6f0;
+  font:
+    600 12px/1 "Manrope Variable",
+    sans-serif;
+  padding: 0;
+  min-height: 44px;
+}
+.language button {
+  font: inherit;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  color: inherit;
+  padding: 0;
+  height: 44px;
+  width: 34px;
+  position: relative;
+}
+.language::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 50%;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--paper);
+}
+.language[data-language="ru"]::before {
+  translate: 100% 0;
+}
+.language button[aria-pressed="true"] {
+  color: var(--graphite);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .language::before {
+    transition: translate var(--control) var(--settle);
+  }
+  .language button {
+    transition: color var(--feedback);
+  }
+  .language button[aria-pressed="false"]:hover {
+    color: #ff9977;
+  }
+}
+@media (max-width: 520px) {
+  .index {
+    padding: 0 6px;
+    gap: 4px;
+    font-size: 13px;
+  }
+  .identity {
+    gap: 4px;
+    font-size: 17px;
+  }
+  .identity svg {
+    width: 24px;
+  }
+}
+@media (max-width: 370px) {
+  .identity {
+    font-size: 0;
+  }
+  .bar:not([data-compact="true"]) .index {
+    font-size: 0;
+    min-width: 40px;
+  }
+}
+@media (scripting: none) {
+  .language {
+    display: none;
   }
 }

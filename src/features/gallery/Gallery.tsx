@@ -1,5 +1,6 @@
 "use client";
 
+import { useLocale } from "../../i18n/Locale";
 import { usePinProgress } from "../../components/usePinProgress";
 import { usePhotoMotion } from "../../components/usePhotoMotion";
 import Image from "next/image";
@@ -42,6 +43,9 @@ function Thumbnail({ id, index }: { id: string; index: number }) {
 }
 
 export function Gallery() {
+  const { copy } = useLocale();
+  const t = copy.gallery;
+  const photos = copy.interiors;
   const [state, dispatch] = useReducer(select, initialSelection);
   const { current, failed, pending, missing } = state;
   const sequence = usePinProgress<HTMLElement>(0.48);
@@ -113,13 +117,14 @@ export function Gallery() {
                 source={original}
                 variant={{ media: standardScreen, source: standard }}
                 state={state}
+                alt={(item) => photos[item.id].alt}
                 dispatch={dispatch}
               />
             </div>
           </div>
         </div>
         <div className={styles.shade} />
-        <aside className={styles.detail} aria-label="Photographic detail">
+        <aside className={styles.detail} aria-label={t.detail}>
           {!missing && (
             <div
               key={current.id}
@@ -133,7 +138,7 @@ export function Gallery() {
               }}
             />
           )}
-          <p key={current.id + "-note"}>{current.note}</p>
+          <p key={current.id + "-note"}>{photos[current.id].note}</p>
         </aside>
         <div className={styles.ribbon}>
           <div className={styles.track}>
@@ -142,7 +147,7 @@ export function Gallery() {
                 type="button"
                 key={item.id}
                 tabIndex={-1}
-                aria-label={"Select " + item.title}
+                aria-label={copy.actions.select(photos[item.id].title)}
                 data-selected={current === item}
                 onClick={() => dispatch({ type: "select", target: item })}
               >
@@ -170,25 +175,25 @@ export function Gallery() {
                   }}
                 />
                 <strong>{String(index + 1).padStart(2, "0")}</strong>
-                {item.title}
+                {photos[item.id].title}
               </button>
             ))}
           </div>
         </div>
         <header>
-          <h2 id="gallery-title">Interiors</h2>
+          <h2 id="gallery-title">{copy.nav.interiors}</h2>
           <span key={number}>
             {number} / {interiors.length}
           </span>
         </header>
         <div className={styles.copy} aria-live="polite" aria-atomic="true">
-          <h3 key={current.id}>{current.title}</h3>
-          <p key={current.id + "-copy"}>{current.caption}</p>
+          <h3 key={current.id}>{photos[current.id].title}</h3>
+          <p key={current.id + "-copy"}>{photos[current.id].caption}</p>
         </div>
         <div className={styles.status} role="status">
           {failed ? (
             <>
-              Couldn’t load {failed.title}.{" "}
+              {copy.actions.error(photos[failed.id].title)}{" "}
               <button
                 onClick={() => {
                   strip.current
@@ -197,11 +202,11 @@ export function Gallery() {
                   dispatch({ type: "select", target: failed });
                 }}
               >
-                Retry
+                {copy.common.retry}
               </button>
             </>
           ) : pending ? (
-            "Loading photograph…"
+            copy.common.loading
           ) : (
             ""
           )}
@@ -210,13 +215,13 @@ export function Gallery() {
           ref={strip}
           className={styles.strip}
           role="group"
-          aria-label="Choose an interior"
+          aria-label={t.choose}
         >
           {interiors.map((item, index) => (
             <button
               key={item.id}
-              title={item.title}
-              aria-label={item.title}
+              title={photos[item.id].title}
+              aria-label={photos[item.id].title}
               aria-pressed={current === item}
               onClick={() => dispatch({ type: "select", target: item })}
             >
@@ -225,17 +230,21 @@ export function Gallery() {
           ))}
         </div>
         <div className={styles.arrows}>
-          <button aria-label="Previous interior" onClick={() => step(-1)}>
+          <button
+            data-step="previous"
+            aria-label={t.previous}
+            onClick={() => step(-1)}
+          >
             <Arrow back />
           </button>
-          <button aria-label="Next interior" onClick={() => step(1)}>
+          <button data-step="next" aria-label={t.next} onClick={() => step(1)}>
             <Arrow />
           </button>
         </div>
         {!missing && (
           <button
             className={styles.expand}
-            aria-label={`View full photograph of ${current.title}`}
+            aria-label={copy.actions.view(photos[current.id].title)}
             aria-haspopup="dialog"
             onClick={() => {
               dispatch({ type: "select", target: current });
@@ -255,27 +264,24 @@ export function Gallery() {
             </svg>
           </button>
         )}
-        <dialog ref={viewer} aria-label={current.title}>
+        <dialog ref={viewer} aria-label={photos[current.id].title}>
           <picture>
             <source media={standardScreen} srcSet={standard(current.id)} />
             <Image
-              alt={current.alt}
+              alt={photos[current.id].alt}
               src={original(current.id)}
               fill
               unoptimized
             />
           </picture>
-          <button
-            aria-label="Close interior"
-            onClick={() => viewer.current?.close()}
-          >
+          <button aria-label={t.close} onClick={() => viewer.current?.close()}>
             ×
           </button>
         </dialog>
         <div className={styles.staticLinks}>
           {interiors.map((item) => (
             <a key={item.id} href={original(item.id)}>
-              {item.title}
+              {photos[item.id].title}
             </a>
           ))}
         </div>

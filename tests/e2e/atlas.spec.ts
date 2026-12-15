@@ -1,3 +1,4 @@
+import { en } from "../../src/i18n/en";
 import { expect, test } from "@playwright/test";
 import { residences } from "../../src/features/explorer/selection";
 
@@ -59,10 +60,15 @@ test("each detail follows its source and the modal locks the page", async ({
   const atlas = page.locator("#facades");
   for (const item of residences) {
     await atlas
-      .getByRole("button", { name: new RegExp("^" + item.name) })
+      .getByRole("button", {
+        name: new RegExp("^" + en.residences[item.id].name),
+      })
       .click();
-    const group = atlas.getByRole("group", { name: item.name + " details" });
-    for (const [name, position, note] of item.studies) {
+    const group = atlas.getByRole("group", {
+      name: en.residences[item.id].name + " details",
+    });
+    for (const { id, position } of item.studies) {
+      const { label: name, note } = en.features[id];
       const tab = group.getByRole("button", { name, exact: true });
       await tab.click();
       await expect(tab).toHaveAttribute("aria-current", "true");

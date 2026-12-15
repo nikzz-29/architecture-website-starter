@@ -57,10 +57,10 @@ html:has(dialog:modal) {
   button[aria-haspopup="dialog"]:is(:hover, :focus-visible) svg {
     scale: 1.16;
   }
-  button[aria-label^="Previous"]:is(:hover, :focus-visible) svg {
+  button[data-step="previous"]:is(:hover, :focus-visible) svg {
     translate: -3px 0;
   }
-  button[aria-label^="Next"]:is(:hover, :focus-visible) svg {
+  button[data-step="next"]:is(:hover, :focus-visible) svg {
     translate: 3px 0;
   }
   a[href="#top"]:is(:hover, :focus-visible) svg {

@@ -1,10 +1,14 @@
 "use client";
+import { useLocale } from "../i18n/Locale";
 import Image from "next/image";
 import { usePinProgress } from "../components/usePinProgress";
 import { Arrow } from "../components/Arrow";
 import styles from "./Closing.module.css";
 
 export function Closing() {
+  const {
+    copy: { closing: t },
+  } = useLocale();
   const closing = usePinProgress<HTMLElement>(0.48);
   return (
     <footer id="credits" className={styles.closing} ref={closing}>
@@ -27,39 +31,24 @@ export function Closing() {
               fill
               unoptimized
               src="/media/landscape/roof.jpg"
-              alt="Trees reflected in the glazing beneath a long timber roof."
+              alt={t.alt}
             />
           </picture>
           <div className={styles.signature}>
             <span>Forma</span>
           </div>
-          <p>
-            Back in the forest, the roof draws a single line across the trees.
-            The glass below it lets the forest appear twice.
-          </p>
+          <p>{t.end}</p>
         </div>
         <div className={styles.colophon}>
           <div className={styles.notes}>
-            <h2>Image credits</h2>
-            <p>
-              Exteriors drawn from the “Современные дома” Pinterest collection.
-              The cover is AI-expanded.
-            </p>
-            <p>
-              “Brick corner” bears the mark “Brickland Architecture”. Exterior
-              photographers are unconfirmed.
-            </p>
-            <p>
-              Interior photography by Lotus Design N Print, Franco Debartolo and
-              Peter Muniz via Unsplash.
-            </p>
-            <p>
-              Landscape photography by Amar Preciado and Max Vakhtbovych via
-              Pexels, and Nhi Ly via Unsplash.
-            </p>
+            <h2>{t.credits}</h2>
+            <p>{t.sources}</p>
+            <p>{t.exterior}</p>
+            <p>{t.interior}</p>
+            <p>{t.landscape}</p>
           </div>
           <a href="#top" className={styles.back}>
-            Back to top <Arrow />
+            {t.back} <Arrow />
           </a>
         </div>
       </div>

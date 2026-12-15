@@ -1,46 +1,44 @@
+"use client";
+import { useLocale } from "../i18n/Locale";
 import Image from "next/image";
 import styles from "./Introduction.module.css";
 
 export function Introduction() {
+  const {
+    copy: { introduction: t },
+  } = useLocale();
   return (
     <section id="reading" className={styles.intro} aria-labelledby="approach">
       <div className={styles.spread} data-pin-lock="">
         <div className={styles.primary}>
           <Image unoptimized src="/media/cover.webp" alt="" fill />
-          <span>Cover house</span>
+          <span>{t.cover}</span>
         </div>
         <figure>
-          <Image
-            unoptimized
-            src="/media/house-01.webp"
-            alt="A second house with a high canopy above a narrow porch roof and steps across the lawn."
-            fill
-          />
-          <figcaption>Second house</figcaption>
+          <Image unoptimized src="/media/house-01.webp" alt={t.alt} fill />
+          <figcaption>{t.second}</figcaption>
         </figure>
         <div className={styles.copy}>
-          <p>Two entrances</p>
+          <p>{t.kicker}</p>
           <h2 id="approach">
-            Shelter starts <em>at the street.</em>
+            {t.firstLine} <em>{t.secondLine}</em>
           </h2>
           <dl>
             <div>
-              <dt>Overhang</dt>
-              <dd>On the cover, a deep roof shades the upstairs windows.</dd>
+              <dt>{t.overhang}</dt>
+              <dd>{t.overhangText}</dd>
             </div>
             <div>
-              <dt>Canopy</dt>
-              <dd>
-                At the second house, a thin canopy echoes the high roofline.
-              </dd>
+              <dt>{t.canopy}</dt>
+              <dd>{t.canopyText}</dd>
             </div>
             <div>
-              <dt>Approach</dt>
-              <dd>Pale slabs cross both lawns, drawing the eye to the door.</dd>
+              <dt>{t.approach}</dt>
+              <dd>{t.approachText}</dd>
             </div>
           </dl>
           <a href="#facades">
-            Explore the facades <span aria-hidden="true">↘</span>
+            {t.link} <span aria-hidden="true">↘</span>
           </a>
         </div>
       </div>

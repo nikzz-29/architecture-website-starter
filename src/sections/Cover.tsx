@@ -1,30 +1,29 @@
+"use client";
 import { residences } from "../features/explorer/selection";
 import { interiors } from "../features/gallery/interiors";
+import { useLocale } from "../i18n/Locale";
 import Image from "next/image";
 import styles from "./Cover.module.css";
 
 export function Cover() {
+  const {
+    copy: { cover: t },
+  } = useLocale();
   return (
     <section className={styles.cover} aria-labelledby="title">
       <div className={styles.depth}>
         <div className={styles.scene}>
-          <Image
-            src="/media/cover.webp"
-            alt="Sunlit stone facade with stepped dark eaves and a garden path leading to the central entrance."
-            fill
-            unoptimized
-            preload
-          />
+          <Image src="/media/cover.webp" alt={t.alt} fill unoptimized preload />
           <h1 id="title" className={styles.title}>
-            <span>Residences</span>
+            <span>{t.title}</span>
           </h1>
           <div aria-hidden="true" className={styles.facade} />
         </div>
       </div>
       <div className={styles.caption}>
         <div>
-          <p>Forma photographic journal</p>
-          <p>Follow the line of the roof, from the street to the front door.</p>
+          <p>{t.journal}</p>
+          <p>{t.lead}</p>
         </div>
         <a href="#reading">
           <Image
@@ -35,9 +34,9 @@ export function Cover() {
             height={100}
           />
           <span>
-            Start the study
+            {t.start}{" "}
             <small>
-              {residences.length} facades · {interiors.length} interiors
+              {residences.length} {t.facades} · {interiors.length} {t.interiors}
             </small>
           </span>
           <span aria-hidden="true">↓</span>

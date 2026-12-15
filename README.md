@@ -47,11 +47,21 @@ Pages serves static English HTML. JavaScript restores the project-scoped languag
 
 ### Media and publication
 
-The repository includes only the 55 required production media files. Private references, original source archives, recordings and QA artifacts remain ignored. The owner confirmed authorization for public website use, portfolio use and public GitHub repository redistribution of the eleven exterior derivatives. Permission documents remain private and were not independently reviewed. Interior and landscape license records remain in the media manifest.
+The repository includes the required production media files and the delivery variants listed in the manifest. Private references, original source archives, recordings and QA artifacts remain ignored. The owner confirmed authorization for public website use, portfolio use and public GitHub repository redistribution of the eleven exterior derivatives. Permission documents remain private and were not independently reviewed. Interior and landscape license records remain in the media manifest.
 
 A clean checkout needs only Node, pnpm and the frozen dependencies to run `pnpm build:pages`. No external media storage, archive, custom secret or custom Actions variable is required. The workflow uses GitHub's automatic token.
 
 Choose **Settings → Pages → Build and deployment → Source → GitHub Actions**. Enable Actions and allow main in any github-pages environment protection rules. After publication approval, push the reviewed commits to the existing main branch. Every push triggers the complete static build and Pages deployment.
+
+## Image delivery
+
+Run `pnpm media:delivery` only when regenerating variants from the authorized private originals. Sharp produces quality-95 WebP files without enlargement. The manifest records their dimensions and paths. These files are committed, so a clean Pages checkout needs no originals or encoder step.
+
+The landscape and finale use width-based srcset candidates, with sizes allowing for portrait cropping and animation. Native JPEGs remain the largest candidates. Interiors retain original-resolution JPEGs on high-density screens and use dedicated 2560px WebP frames and 1920px WebP ribbon images on standard screens. Thumbnails remain separate.
+
+The hero remains preloaded. Atlas preview photography and gallery primary frames are prepared 1200px before their respective chapter enters. Pending selections decode before replacing the current frame. The first scroll toward an image still requires its network transfer, so very fast navigation on slow connections can outrun preparation.
+
+AVIF was evaluated locally at quality 75 against WebP 95 for three representative crops. It produced smaller files and faster Chromium bitmap decode in that sample. AVIF has not been enabled in production because that limited sample does not establish collection-wide visual and browser equivalence. Native original files and all crops remain preserved.
 
 ## Resolved toolchain
 

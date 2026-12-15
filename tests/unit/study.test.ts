@@ -50,3 +50,13 @@ test("quality tiers share deterministic origins and finite projection depths", (
     low.origins.every((v, i) => Number.isFinite(v) && (i % 4 !== 2 || v > 0.5)),
   ).toBe(true);
 });
+
+test("the low tier contains all structural groups", () => {
+  const { origins } = pavilion(16384);
+  const groups = new Set<number>();
+  for (let i = 3; i < origins.length; i += 4) {
+    const packed = origins[i] ?? -1;
+    groups.add(Math.floor(packed));
+  }
+  expect([...groups].sort()).toEqual([0, 1, 2, 3, 4, 5, 6, 7]);
+});

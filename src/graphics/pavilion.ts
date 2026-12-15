@@ -1,5 +1,21 @@
 type Triple = [number, number, number];
-type Block = { min: Triple; max: Triple; tint: Triple; weight: number };
+export const part = {
+  enclosure: 0,
+  terrace: 1,
+  lowerRoof: 2,
+  upperRoof: 3,
+  spine: 4,
+  screen: 5,
+  upper: 6,
+  upperScreen: 7,
+} as const;
+type Block = {
+  group: number;
+  min: Triple;
+  max: Triple;
+  tint: Triple;
+  weight: number;
+};
 
 const stone: Triple = [0.88, 0.86, 0.81];
 const silver: Triple = [0.76, 0.83, 0.88];
@@ -8,8 +24,14 @@ const glass: Triple = [0.49, 0.69, 0.84];
 
 function model() {
   const blocks: Block[] = [];
-  function box(min: Triple, max: Triple, tint: Triple, weight = 1.6) {
-    blocks.push({ min, max, tint, weight });
+  function box(
+    min: Triple,
+    max: Triple,
+    tint: Triple,
+    weight = 1.6,
+    group: number = part.enclosure,
+  ) {
+    blocks.push({ min, max, tint, weight, group });
   }
   function slab(
     x: number,
@@ -18,9 +40,16 @@ function model() {
     b: number,
     y: number,
     h: number,
+    group: number = part.terrace,
   ) {
-    box([x, y, z], [r, y + h, b], silver);
-    box([x - 0.01, y + h - 0.035, z], [r + 0.01, y + h, b + 0.015], stone, 23);
+    box([x, y, z], [r, y + h, b], silver, 1.6, group);
+    box(
+      [x - 0.01, y + h - 0.035, z],
+      [r + 0.01, y + h, b + 0.015],
+      stone,
+      23,
+      group,
+    );
   }
   slab(-7, -3, 7, 3.8, 0, 0.24);
   for (let i = 0; i < 5; i++) {
@@ -34,25 +63,25 @@ function model() {
   box([-5.95, 0.24, 1.9], [-3, 2.77, 2.68], stone, 1.45);
   for (let i = 0; i < 18; i++) {
     const x = -2.95 + i * 0.102;
-    box([x, 0.24, 2], [x + 0.038, 2.77, 2.13], amber, 5);
+    box([x, 0.24, 2], [x + 0.038, 2.77, 2.13], amber, 5, part.screen);
   }
   box([4.3, 0.24, 1.94], [4.74, 2.77, 2.8], stone, 1.6);
   box([-6, 2.69, 1.95], [5.85, 2.75, 2.05], amber, 26);
-  slab(-7.3, -3, 6.65, 3.05, 2.77, 0.23);
-  box([-3, 3, -2.7], [5.7, 5.14, 1.48], glass, 3.2);
+  slab(-7.3, -3, 6.65, 3.05, 2.77, 0.23, part.lowerRoof);
+  box([-3, 3, -2.7], [5.7, 5.14, 1.48], glass, 3.2, part.upper);
   for (let i = -3; i < 6; i++)
-    box([i, 3, 1.48], [i + 0.035, 5.14, 1.55], stone, 8);
+    box([i, 3, 1.48], [i + 0.035, 5.14, 1.55], stone, 8, part.upper);
   for (let i = 0; i < 27; i++) {
     const x = 2.15 + i * 0.14;
-    box([x, 3, 1.5], [x + 0.05, 5.14, 1.61], stone, 8);
+    box([x, 3, 1.5], [x + 0.05, 5.14, 1.61], stone, 8, part.upperScreen);
   }
   for (let i = 0; i < 27; i++) {
     const z = 1.84 - i * 0.157;
-    box([5.7, 3, z], [5.78, 5.14, z + 0.04], amber, 5);
+    box([5.7, 3, z], [5.78, 5.14, z + 0.04], amber, 5, part.upperScreen);
   }
-  box([-3, 3, 1.56], [2.15, 3.045, 1.62], amber, 20);
-  slab(-3.85, -3, 6.24, 2.23, 5.14, 0.2);
-  box([-4.78, 0.24, 0.3], [-3.48, 5.86, 2.76], stone, 3.8);
+  box([-3, 3, 1.56], [2.15, 3.045, 1.62], amber, 20, part.upper);
+  slab(-3.85, -3, 6.24, 2.23, 5.14, 0.2, part.upperRoof);
+  box([-4.78, 0.24, 0.3], [-3.48, 5.86, 2.76], stone, 3.8, part.spine);
   return blocks;
 }
 
@@ -112,7 +141,15 @@ export function pavilion(count: number) {
     const along = (12 * x + 23 * z) / Math.hypot(12, 23);
     const depth = 27 - along * 0.984 - (y - 1.72) * 0.205;
     const up = (y - 1.72) * 0.984 - along * 0.205;
-    origins.set([(side + 0.16) / 18.8, up / 20.5, depth / 27, random()], i * 4);
+    origins.set(
+      [
+        (side + 0.16) / 18.8,
+        up / 20.5,
+        depth / 27,
+        face.block.group + Math.min(random(), 0.999999),
+      ],
+      i * 4,
+    );
     const level = y > 3 ? 5.14 : 2.77;
     const shade =
       axis === 1

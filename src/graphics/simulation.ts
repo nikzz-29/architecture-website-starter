@@ -74,6 +74,7 @@ export function simulation(
       impulse: { value: new T.Vector2() },
       path: { value: new T.Vector4() },
       dt: { value: 0 },
+      section: { value: new T.Vector2() },
       orbit: { value: new T.Vector2() },
       gaze: { value: new T.Vector2() },
       pointSize: { value: 1 },
@@ -150,10 +151,14 @@ export function simulation(
       points.swap();
     }
     function frame(progress: number) {
-      const arc = Math.sin(progress * Math.PI * 2);
+      const ramp = (a: number, b: number) =>
+        T.MathUtils.smoothstep(progress, a, b);
+      const lift = ramp(0.23, 0.45) - ramp(0.57, 0.74);
+      const fins = ramp(0.44, 0.55) - ramp(0.62, 0.75);
+      uniforms.section.value.set(lift, fins);
       uniforms.orbit.value.set(
-        arc * 0.22,
-        0.085 * Math.sin(progress * Math.PI * 3),
+        0.15 * lift - 0.085 * (1 - ramp(0, 0.22)),
+        0.05 * lift,
       );
     }
     function draw() {

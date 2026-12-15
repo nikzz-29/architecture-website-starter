@@ -37,24 +37,31 @@ export function Study() {
         </header>
         <div className={styles.notes}>
           <article>
-            <h3>Weight &amp; air</h3>
+            <h3>The silhouette</h3>
             <p>
-              Two roofs reach past the glass. A tall stone spine cuts through
-              both planes, anchoring their thin edges.
+              Two thin roofs project past the glass. The upper room steps back,
+              leaving the lower roof visible at the left.
             </p>
           </article>
           <article>
-            <h3>Light through fins</h3>
+            <h3>Horizontal layers</h3>
             <p>
-              Amber lines wrap the corner. As the view turns, the gaps between
-              them narrow into a luminous wall.
+              Read the pavilion from the steps up. A broad terrace, a projecting
+              middle slab and a narrower roof give it three distinct edges.
+            </p>
+          </article>
+          <article>
+            <h3>Vertical rhythm</h3>
+            <p>
+              A solid spine rises through both levels. Fine screens repeat its
+              upright line around the corner.
             </p>
           </article>
           <article>
             <h3>A temporary trace</h3>
             <p>
-              Each point has a place in the form. A passing current scatters the
-              edges, then the lines gather again.
+              In the interactive view, a passing current scatters the edges.
+              Each point returns to its place as the current subsides.
             </p>
           </article>
         </div>

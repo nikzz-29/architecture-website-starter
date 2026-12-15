@@ -24,15 +24,16 @@ export function mount(
   let cameraFrame = 0;
   let followUntil = 0;
   let angleProgress = -1;
+  let framingEffect: AnimationEffect | null | undefined;
   function compose() {
-    const progress = framing
-      ?.getAnimations()[0]
-      ?.effect?.getComputedTiming().progress;
-    const next = progress ?? 0;
+    const next = Math.min(
+      0.75,
+      framingEffect?.getComputedTiming().progress ?? 0.75,
+    );
+    if (angleProgress === next) return false;
     sim?.frame(next);
-    const changed = angleProgress !== next;
     angleProgress = next;
-    return changed;
+    return true;
   }
   function follow(time: number) {
     cameraFrame = 0;
@@ -41,7 +42,7 @@ export function mount(
     if (time < followUntil) cameraFrame = requestAnimationFrame(follow);
   }
   function scroll() {
-    if (!active() || !framing?.getAnimations().length) return;
+    if (!active() || !framingEffect) return;
     followUntil = performance.now() + 500;
     if (!cameraFrame) cameraFrame = requestAnimationFrame(follow);
   }
@@ -112,6 +113,8 @@ export function mount(
     pause();
     if (!active()) return;
     try {
+      angleProgress = -1;
+      framingEffect = framing?.getAnimations()[0]?.effect;
       sim ??= simulation(renderer, model, quality.low);
       const width = Math.min(
         quality.low ? 1280 : 2560,

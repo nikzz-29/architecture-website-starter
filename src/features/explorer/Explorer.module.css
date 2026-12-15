@@ -711,7 +711,7 @@
           #14141444 55%,
           #141414ee 90%
         ),
-        url(/media/study/interior-2.jpg) 44% 34% / cover;
+        var(--interior-preview) 44% 34% / cover;
     }
     .focus {
       animation-name: aim;

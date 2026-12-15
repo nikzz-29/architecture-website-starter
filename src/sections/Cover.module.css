@@ -63,8 +63,8 @@
 .facade {
   position: absolute;
   inset: 0;
-  background: url(/media/cover.webp) center/100% 100% no-repeat;
-  mask: url(/media/facade.png) center/100% 100% no-repeat;
+  background: var(--cover-photo) center/100% 100% no-repeat;
+  mask: var(--cover-mask) center/100% 100% no-repeat;
   pointer-events: none;
 }
 .opening {

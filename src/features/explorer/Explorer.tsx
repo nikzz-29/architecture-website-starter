@@ -1,5 +1,6 @@
 "use client";
 
+import { basePath } from "../../lib/basePath";
 import { useLocale } from "../../i18n/Locale";
 import { usePinProgress } from "../../components/usePinProgress";
 import { usePhotoMotion } from "../../components/usePhotoMotion";
@@ -45,7 +46,7 @@ function Details({
           <span
             key={id}
             style={{
-              backgroundImage: "url(/media/" + house.id + ".webp)",
+              backgroundImage: `url(${basePath}/media/${house.id}.webp)`,
               backgroundPosition: position,
             }}
           />
@@ -105,7 +106,7 @@ export function Explorer() {
     "--x": x,
     "--y": y,
     "--camera": camera / 100,
-    "--source": `url(/media/${current.id}.webp)`,
+    "--source": `url(${basePath}/media/${current.id}.webp)`,
     "--region": position,
   };
   usePhotoMotion(photograph, current.id + feature, "lens");
@@ -248,7 +249,7 @@ export function Explorer() {
                   onClick={() => dispatch({ type: "select", target: item })}
                 >
                   <Image
-                    src={`/media/${item.id}-small.webp`}
+                    src={`${basePath}/media/${item.id}-small.webp`}
                     onError={({ currentTarget }) => {
                       currentTarget.hidden = true;
                     }}
@@ -276,7 +277,9 @@ export function Explorer() {
                   )}
                 </button>
 
-                <a href={`/media/${item.id}.webp`}>{photos[item.id].name}</a>
+                <a href={`${basePath}/media/${item.id}.webp`}>
+                  {photos[item.id].name}
+                </a>
               </li>
             ))}
           </ul>
@@ -293,7 +296,7 @@ export function Explorer() {
         <Image
           fill
           unoptimized
-          src={`/media/${current.id}.webp`}
+          src={`${basePath}/media/${current.id}.webp`}
           alt={photos[current.id].alt}
         />
         <button aria-label={t.close} onClick={() => dialog.current?.close()}>

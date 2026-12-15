@@ -1,5 +1,6 @@
 "use client";
 
+import { basePath } from "../../lib/basePath";
 import { useLocale } from "../../i18n/Locale";
 import { usePinProgress } from "../../components/usePinProgress";
 import { usePhotoMotion } from "../../components/usePhotoMotion";
@@ -15,11 +16,11 @@ const standardScreen =
   "(max-resolution: 1dppx) and (max-width: 2048px) and (max-height: 1365px)";
 
 function original(id: string) {
-  return `/media/${id}.jpg`;
+  return `${basePath}/media/${id}.jpg`;
 }
 
 function standard(id: string) {
-  return `/media/standard/${id}.jpg`;
+  return `${basePath}/media/standard/${id}.jpg`;
 }
 
 function Thumbnail({ id, index }: { id: string; index: number }) {
@@ -28,14 +29,14 @@ function Thumbnail({ id, index }: { id: string; index: number }) {
   return (
     <picture>
       <source
-        srcSet={`/media/${id}-small.webp 1x, /media/${id}-small@2x.webp 2x`}
+        srcSet={`${basePath}/media/${id}-small.webp 1x, ${basePath}/media/${id}-small@2x.webp 2x`}
       />
       <Image
         alt=""
         width={144}
         height={192}
         unoptimized
-        src={`/media/${id}-small.webp`}
+        src={`${basePath}/media/${id}-small.webp`}
         onError={() => setBroken(true)}
       />
     </picture>
@@ -170,7 +171,7 @@ export function Gallery() {
                   style={{
                     backgroundPosition: item.position,
                     backgroundImage: ribbonReady
-                      ? `url(/media/study/${item.id}.jpg)`
+                      ? `url(${basePath}/media/study/${item.id}.jpg)`
                       : undefined,
                   }}
                 />

@@ -1,5 +1,6 @@
 "use client";
 
+import { basePath } from "../../lib/basePath";
 import { Surface } from "./Surface";
 import { useLocale } from "../../i18n/Locale";
 import Image from "next/image";
@@ -24,7 +25,7 @@ export function Study() {
             unoptimized
             width={1800}
             height={900}
-            src="/pavilion.webp"
+            src={`${basePath}/pavilion.webp`}
             alt={t.alt}
           />
           <Surface />

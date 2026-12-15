@@ -1,4 +1,5 @@
 "use client";
+import { basePath } from "../lib/basePath";
 import { residences } from "../features/explorer/selection";
 import { interiors } from "../features/gallery/interiors";
 import { useLocale } from "../i18n/Locale";
@@ -13,7 +14,13 @@ export function Cover() {
     <section className={styles.cover} aria-labelledby="title">
       <div className={styles.depth}>
         <div className={styles.scene}>
-          <Image src="/media/cover.webp" alt={t.alt} fill unoptimized preload />
+          <Image
+            src={`${basePath}/media/cover.webp`}
+            alt={t.alt}
+            fill
+            unoptimized
+            preload
+          />
           <h1 id="title" className={styles.title}>
             <span>{t.title}</span>
           </h1>
@@ -28,7 +35,7 @@ export function Cover() {
         <a href="#reading">
           <Image
             unoptimized
-            src="/media/house-01.webp"
+            src={`${basePath}/media/house-01.webp`}
             alt=""
             width={100}
             height={100}

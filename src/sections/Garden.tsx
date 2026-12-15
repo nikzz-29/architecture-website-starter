@@ -1,5 +1,6 @@
 "use client";
 
+import { basePath } from "../lib/basePath";
 import { useLocale } from "../i18n/Locale";
 import Image from "next/image";
 import { useRef } from "react";
@@ -10,7 +11,7 @@ import styles from "./Garden.module.css";
 type View = "canopy" | "steps" | "roof";
 
 function LandscapePhoto({ view, alt }: { view: View; alt: string }) {
-  const path = `/media/landscape/${view}`;
+  const path = `${basePath}/media/landscape/${view}`;
   return (
     <picture>
       <source
@@ -68,10 +69,10 @@ export function Garden() {
             <picture>
               <source
                 media="(min-width: 901px) and (resolution > 1dppx)"
-                srcSet="/media/landscape/deck-2520.jpg"
+                srcSet={`${basePath}/media/landscape/deck-2520.jpg`}
               />
               <Image
-                src="/media/landscape/deck.jpg"
+                src={`${basePath}/media/landscape/deck.jpg`}
                 alt={t.deckAlt}
                 width={1440}
                 height={480}

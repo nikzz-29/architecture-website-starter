@@ -1,4 +1,5 @@
 "use client";
+import { basePath } from "../lib/basePath";
 import { useLocale } from "../i18n/Locale";
 import Image from "next/image";
 import styles from "./Introduction.module.css";
@@ -11,11 +12,16 @@ export function Introduction() {
     <section id="reading" className={styles.intro} aria-labelledby="approach">
       <div className={styles.spread} data-pin-lock="">
         <div className={styles.primary}>
-          <Image unoptimized src="/media/cover.webp" alt="" fill />
+          <Image unoptimized src={`${basePath}/media/cover.webp`} alt="" fill />
           <span>{t.cover}</span>
         </div>
         <figure>
-          <Image unoptimized src="/media/house-01.webp" alt={t.alt} fill />
+          <Image
+            unoptimized
+            src={`${basePath}/media/house-01.webp`}
+            alt={t.alt}
+            fill
+          />
           <figcaption>{t.second}</figcaption>
         </figure>
         <div className={styles.copy}>

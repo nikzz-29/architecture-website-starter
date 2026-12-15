@@ -1,3 +1,11 @@
+# GitHub Pages preparation · Awaiting publication approval
+
+- Authenticated API access through Git's macOS Keychain credential confirms nikzz-29/architecture-website-starter is public, default branch main, Pages disabled. gh itself is unauthenticated. Remote unchanged.
+- Static export uses /architecture-website-starter. All media URLs, CSS masks, fonts and worker resources were verified under that path. Static localization restores the scoped cookie after hydration. The server build retains cookie-based HTML.
+- Reused artifacts/qa/pages evidence. Clean checkout installed the frozen lockfile and exported twice with the 55-file media bundle. All 93 export files served with exact bytes. Desktop and mobile gallery selection, viewers, navigation, GPU medium quality and reduced-motion fallback completed with zero recorded errors. pnpm check passed 11 unit tests and 96 browser tests. actionlint passed.
+- Runtime media remains excluded from Git because exterior website permission does not explicitly establish public source redistribution. README identifies the bundle source, PAGES_MEDIA_URL secret and PAGES_MEDIA_SHA256 variable. The bundle is local in artifacts/pages-media.tar.gz. Export size measured 69,479,119 bytes, largest file 7,447,136 bytes. Gitleaks scanned 87 existing remote commits with no findings.
+- GitHub settings and the hosted Actions run remain unverified. No push or deployment performed. Next step is configure the media credentials and select GitHub Actions as the Pages source, then obtain approval to push.
+
 # Smooth section navigation · Awaiting final user review
 
 - Approval through Stage 11 recorded in d92d853. Implementation 21532e7 uses one interruptible document scroll for section links, native reduced-motion anchors and the existing credits offset. Timing follows distance in viewport heights, capped at 1.8 s with a 40 ms progress limit per frame. Pin damping yields during travel. Crossing the pavilion skips starting a new GPU session unless it is the destination or navigation stops there.

@@ -27,5 +27,5 @@
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts"
   ],
-  "exclude": ["node_modules", "assets", "references", "artifacts"]
+  "exclude": ["out", "node_modules", "assets", "references", "artifacts"]
 }

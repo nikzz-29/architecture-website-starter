@@ -1,19 +1,20 @@
 import "@fontsource-variable/manrope";
-import type { Metadata } from "next";
 import { cookies } from "next/headers";
-import type { ReactNode } from "react";
+import { basePath } from "../lib/basePath";
+import type { CSSProperties, ReactNode } from "react";
 import { LocaleProvider } from "../i18n/Locale";
-import { en } from "../i18n/en";
-import { ru } from "../i18n/ru";
 import "../styles/global.css";
 
 async function language() {
+  if (basePath) return "en";
   return (await cookies()).get("forma-lang")?.value === "ru" ? "ru" : "en";
 }
 
-export async function generateMetadata(): Promise<Metadata> {
-  return (await language()) === "ru" ? ru.meta : en.meta;
-}
+const photographs: CSSProperties & Record<`--${string}`, string> = {
+  "--cover-photo": `url(${basePath}/media/cover.webp)`,
+  "--cover-mask": `url(${basePath}/media/facade.png)`,
+  "--interior-preview": `url(${basePath}/media/study/interior-2.jpg)`,
+};
 
 export default async function RootLayout({
   children,
@@ -21,7 +22,7 @@ export default async function RootLayout({
   const initial = await language();
   return (
     <html lang={initial}>
-      <body>
+      <body style={photographs}>
         <LocaleProvider initial={initial}>{children}</LocaleProvider>
       </body>
     </html>

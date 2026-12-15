@@ -1,3 +1,4 @@
+import { basePath } from "../lib/basePath";
 import styles from "./PhotoLayers.module.css";
 import Image from "next/image";
 import { Fragment, useEffect, type Dispatch } from "react";
@@ -11,7 +12,7 @@ export function PhotoLayers<Item extends Photo>({
   dispatch,
   variant,
   framing = (photo) => photo.position,
-  source = (id) => `/media/${id}.webp`,
+  source = (id) => `${basePath}/media/${id}.webp`,
 }: {
   state: Selection<Item>;
   alt: (photo: Item) => string;

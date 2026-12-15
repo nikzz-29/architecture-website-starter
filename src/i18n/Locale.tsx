@@ -1,6 +1,14 @@
 "use client";
 
-import { createContext, useContext, useState, type ReactNode } from "react";
+import {
+  createContext,
+  useContext,
+  useSyncExternalStore,
+  useState,
+  useLayoutEffect,
+  type ReactNode,
+} from "react";
+import { basePath } from "../lib/basePath";
 import { en } from "./en";
 import { ru } from "./ru";
 
@@ -12,6 +20,14 @@ const Locale = createContext<{
   choose: (language: Language) => void;
 } | null>(null);
 
+function subscribe() {
+  return () => {};
+}
+
+function preference(): Language {
+  return document.cookie.split("; ").includes("forma-lang=ru") ? "ru" : "en";
+}
+
 export function LocaleProvider({
   initial,
   children,
@@ -19,21 +35,22 @@ export function LocaleProvider({
   initial: Language;
   children: ReactNode;
 }) {
-  const [language, setLanguage] = useState(initial);
+  const saved = useSyncExternalStore(subscribe, preference, () => initial);
+  const [selected, setSelected] = useState<Language>();
+  const language = selected ?? saved;
+  const copy = dictionaries[language];
   function choose(next: Language) {
     if (language === next) return;
-    document.cookie =
-      "forma-lang=" + next + "; Path=/; Max-Age=31536000; SameSite=Lax";
-    document.documentElement.lang = next;
-    const { title, description } = dictionaries[next].meta;
-    document.title = title;
-    document
-      .querySelector('meta[name="description"]')
-      ?.setAttribute("content", description);
-    setLanguage(next);
+    document.cookie = `forma-lang=${next}; Path=${basePath}/; Max-Age=31536000; SameSite=Lax`;
+    setSelected(next);
   }
+  useLayoutEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
   return (
-    <Locale.Provider value={{ language, copy: dictionaries[language], choose }}>
+    <Locale.Provider value={{ language, copy, choose }}>
+      <title>{copy.meta.title}</title>
+      <meta name="description" content={copy.meta.description} />
       {children}
     </Locale.Provider>
   );

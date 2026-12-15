@@ -1,5 +1,6 @@
 "use client";
 
+import { basePath } from "../lib/basePath";
 import { sectionNavigation } from "../components/sectionNavigation";
 import { useLocale } from "../i18n/Locale";
 import Image from "next/image";
@@ -226,7 +227,7 @@ export function Chapters() {
       </nav>
       <dialog id="photograph" className={styles.viewer} aria-label={t.full}>
         <Image
-          src="/media/cover.webp"
+          src={`${basePath}/media/cover.webp`}
           alt={t.alt}
           fill
           unoptimized

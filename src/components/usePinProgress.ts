@@ -94,6 +94,11 @@ export function usePinProgress<T extends HTMLElement>(scrubSeconds: number) {
     }
 
     function scroll() {
+      if (document.documentElement.dataset.navigating) {
+        if (frame || lag) clear();
+        previous = scrollY;
+        return;
+      }
       if (travel && !frame) frame = requestAnimationFrame(advance);
     }
 

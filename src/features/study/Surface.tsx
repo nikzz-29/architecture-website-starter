@@ -56,6 +56,9 @@ export function Surface() {
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
     let near = false;
     function update() {
+      const destination = document.documentElement.dataset.navigating;
+      if (near && !motion.matches && destination && destination !== "study")
+        return;
       setEnabled(near && !motion.matches);
     }
     const observer = new IntersectionObserver(
@@ -66,9 +69,11 @@ export function Surface() {
       { rootMargin: "300px" },
     );
     observer.observe(host);
+    document.addEventListener("sectionnavigationend", update);
     motion.addEventListener("change", update);
     return () => {
       observer.disconnect();
+      document.removeEventListener("sectionnavigationend", update);
       motion.removeEventListener("change", update);
     };
   }, []);

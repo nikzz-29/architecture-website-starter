@@ -1,5 +1,6 @@
 "use client";
 
+import { sectionNavigation } from "../components/sectionNavigation";
 import { useLocale } from "../i18n/Locale";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
@@ -29,6 +30,7 @@ export function Chapters() {
     targets.push(document.getElementById("credits"));
     const cover = document.querySelector("section[aria-labelledby=title]");
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const disconnect = sectionNavigation(targets, motion);
     let reduced = motion.matches;
     let openingProgress = 0;
     let resume: { position: number; progress: number } | undefined;
@@ -141,6 +143,7 @@ export function Chapters() {
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", resize);
     return () => {
+      disconnect();
       layout.disconnect();
       motion.removeEventListener("change", changeMotion);
       window.removeEventListener("scroll", update);

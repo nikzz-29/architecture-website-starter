@@ -93,9 +93,11 @@ export function simulation(
     }
     const plane = own(new T.PlaneGeometry(2, 2));
     const camera = new T.Camera();
+    const programs = new T.Group();
     function pass(shader: string) {
       const mesh = new T.Mesh(plane, material(shader));
       mesh.frustumCulled = false;
+      programs.add(mesh);
       return (out: Target, source: Target, aux = source.texture) => {
         uniforms.source.value = source.texture;
         uniforms.aux.value = aux;
@@ -122,6 +124,12 @@ export function simulation(
     dots.blending = T.AdditiveBlending;
     const cloud = new T.Points(geometry, dots);
     cloud.frustumCulled = false;
+    function prepare() {
+      renderer.setRenderTarget(points.write);
+      const fields = renderer.compileAsync(programs, camera);
+      renderer.setRenderTarget(null);
+      return Promise.all([fields, renderer.compileAsync(cloud, camera)]);
+    }
     function step(dt: number, move?: Movement) {
       const gaze = uniforms.gaze.value;
       const response = 1 - Math.exp(-dt * (move ? 10 : 4));
@@ -175,7 +183,7 @@ export function simulation(
         renderer.clear();
       }
     }
-    return { frame, step, draw, clear, dispose };
+    return { prepare, frame, step, draw, clear, dispose };
   } catch (error) {
     dispose();
     throw error;

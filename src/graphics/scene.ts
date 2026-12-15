@@ -54,6 +54,7 @@ export function mount(
   const events = new AbortController();
   const options = { signal: events.signal, passive: true };
   let sim: ReturnType<typeof simulation> | undefined;
+  let preparing = false;
   let firstFrame: WebGLSync | null = null;
   let readyFrame = 0;
   let frame = 0,
@@ -80,7 +81,7 @@ export function mount(
       return;
     }
     cancelPresentation();
-    if (status === gl.WAIT_FAILED) {
+    if (status === gl.WAIT_FAILED || gl.getError() !== gl.NO_ERROR) {
       dispose();
       return;
     }
@@ -107,7 +108,7 @@ export function mount(
     if (!gl.isContextLost()) renderer.forceContextLoss();
   }
   function active() {
-    return visible && !document.hidden && !disposed;
+    return visible && !document.hidden && !disposed && !preparing;
   }
   function refresh() {
     pause();
@@ -115,7 +116,15 @@ export function mount(
     try {
       angleProgress = -1;
       framingEffect = framing?.getAnimations()[0]?.effect;
-      sim ??= simulation(renderer, model, quality.low);
+      if (!sim) {
+        sim = simulation(renderer, model, quality.low);
+        preparing = true;
+        void sim.prepare().then(() => {
+          preparing = false;
+          if (active()) readyFrame = requestAnimationFrame(refresh);
+        }, dispose);
+        return;
+      }
       const width = Math.min(
         quality.low ? 1280 : 2560,
         Math.round(
@@ -129,7 +138,7 @@ export function mount(
       compose();
       sim.step(1 / 60);
       sim.draw();
-      if (shaderError || gl.isContextLost() || gl.getError() !== gl.NO_ERROR) {
+      if (shaderError || gl.isContextLost()) {
         dispose();
         return;
       }

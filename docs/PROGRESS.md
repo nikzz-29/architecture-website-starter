@@ -1,3 +1,10 @@
+# Self-contained GitHub Pages · Ready for publication review
+
+- Owner explicitly confirmed public website, portfolio and public GitHub repository redistribution of all eleven exterior derivatives. Recorded in the manifest as owner-confirmed authorization, with private documents not independently verified. This supersedes the earlier permission blocker.
+- Tracked exactly 55 required production media files. Removed archive generation and external media restoration from Actions, including PAGES_MEDIA_URL and PAGES_MEDIA_SHA256. Private originals, references, archives and QA evidence remain ignored.
+- A clean checkout from the staged repository installed frozen dependencies and completed pnpm build:pages without custom credentials. All 55 exported photographs and derivatives matched existing runtime bytes. actionlint, targeted formatting and diff checks passed. Reused the prior static browser and full regression results because runtime imagery and application source are unchanged.
+- Evidence in /tmp/forma-self-contained.log and /tmp/forma-install.log, with checkout location recorded locally in artifacts/qa/pages/self-contained-path. Hosted Linux Actions execution remains unverified. Next step is select GitHub Actions in Pages settings and obtain approval to push. Nothing pushed or deployed.
+
 # Self-contained Pages request · Blocked on media permission scope
 
 - Rechecked the manifest and private MEDIA_SOURCES.csv. Eleven exterior runtime files derive from six supplied sources whose attestation covers website and public portfolio use, without explicit public repository redistribution scope. README lists every affected file.

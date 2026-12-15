@@ -1,13 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import {
-  copyFile,
-  lstat,
-  mkdir,
-  readFile,
-  readdir,
-  unlink,
-} from "node:fs/promises";
+import { copyFile, lstat, readFile, readdir, unlink } from "node:fs/promises";
 import manifest from "../docs/assets-manifest.json" with { type: "json" };
 
 const files = new Set();
@@ -48,14 +41,7 @@ for (const file of files) {
 }
 console.log(`Verified ${files.size} required media files`);
 
-if (process.argv[2] === "bundle") {
-  await mkdir("artifacts", { recursive: true });
-  const archive = "artifacts/pages-media.tar.gz";
-  execFileSync("tar", ["-czf", archive, "-C", "public", ...files], {
-    env: { ...process.env, COPYFILE_DISABLE: "1" },
-  });
-  console.log(archive, await hash(archive));
-} else if (process.argv[2] === "export") {
+if (process.argv[2] === "export") {
   execFileSync(process.execPath, ["node_modules/next/dist/bin/next", "build"], {
     stdio: "inherit",
     env: { ...process.env, PAGES_EXPORT: "1" },

@@ -24,21 +24,6 @@ jobs:
           package-manager-cache: false
       - uses: pnpm/action-setup@f40ffcd9367d9f12939873eb1018b921a783ffaa
       - run: pnpm install --frozen-lockfile
-      - name: Restore verified website media
-        env:
-          MEDIA_URL: ${{ secrets.PAGES_MEDIA_URL }}
-          MEDIA_SHA256: ${{ vars.PAGES_MEDIA_SHA256 }}
-        run: |
-          set -euo pipefail
-          if [[ "$MEDIA_URL" != https://* || ! "$MEDIA_SHA256" =~ ^[0-9a-f]{64}$ ]]; then
-            echo "::error::Set PAGES_MEDIA_URL and PAGES_MEDIA_SHA256 as described in README.md"
-            exit 1
-          fi
-          archive="$RUNNER_TEMP/pages-media.tar.gz"
-          curl --proto '=https' --proto-redir '=https' --fail --silent --show-error --location --retry 3 "$MEDIA_URL" --output "$archive"
-          printf '%s  %s\n' "$MEDIA_SHA256" "$archive" | sha256sum --check
-          mkdir -p public
-          tar --extract --gzip --no-same-owner --file="$archive" --directory=public
       - run: pnpm build:pages
       - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
         with:

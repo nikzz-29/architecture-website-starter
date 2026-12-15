@@ -20,7 +20,6 @@
     "media:landscape": "node scripts/prepare-photos.mjs landscape",
     "media:exteriors": "node scripts/prepare-photos.mjs exteriors",
     "media:interiors": "node scripts/prepare-photos.mjs interiors",
-    "media:pages": "node scripts/pages-media.mjs bundle",
     "build:pages": "node scripts/pages-media.mjs export"
   },
   "dependencies": {

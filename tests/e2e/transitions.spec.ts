@@ -86,6 +86,18 @@ test("resize and fast gallery changes keep the last selection through a reversal
     "currentSrc",
     new URL("/media/standard/interior-6.jpg", page.url()).href,
   );
+  const end = await page.evaluateHandle(() => ({
+    settled: new Promise<number>((resolve) => {
+      function onEnd() {
+        const remaining =
+          document.documentElement.scrollHeight - innerHeight - scrollY;
+        if (remaining > 1) return;
+        document.removeEventListener("scrollend", onEnd);
+        resolve(remaining);
+      }
+      document.addEventListener("scrollend", onEnd);
+    }),
+  }));
   await page.keyboard.press("End");
   await expect(
     page.getByRole("link", { name: "Back to top" }),
@@ -97,6 +109,8 @@ test("resize and fast gallery changes keep the last selection through a reversal
       ),
     )
     .toBeLessThanOrEqual(1);
+  expect(await end.evaluate(({ settled }) => settled)).toBeLessThanOrEqual(1);
+  await end.dispose();
   await page.keyboard.press("Home");
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
   await expect(page.getByRole("heading", { level: 1 })).toBeInViewport();

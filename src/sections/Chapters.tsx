@@ -20,6 +20,7 @@ export function Chapters() {
   const menu = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const targets = chapters.map(([id]) => document.getElementById(id));
+    targets.push(document.getElementById("credits"));
     const cover = document.querySelector("section[aria-labelledby=title]");
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let reduced = motion.matches;
@@ -56,20 +57,20 @@ export function Chapters() {
       if (resume && Math.abs(scrollY - resume.position) >= 1)
         resume = undefined;
       let index = 0;
+      let compact = false;
       anchor = undefined;
       targets.forEach((element, i) => {
         if (!element) return;
         const top = element.getBoundingClientRect().top;
         if (i >= 2 && top < innerHeight) anchor = { element, top };
+        if (i === 1) compact = top < -innerHeight * 0.06;
         if (i === 1 && pinned) {
           openingProgress = scrollY / (top + scrollY);
           if (openingProgress >= 0.5) index = i;
         } else if (top <= innerHeight * 0.34) index = i;
       });
       setChapter(index);
-      setCompact(
-        (targets[1]?.getBoundingClientRect().top ?? 0) < -innerHeight * 0.06,
-      );
+      setCompact(compact);
     }
     const layout = new ResizeObserver(() => {
       if (reduced !== motion.matches) changeMotion();
@@ -134,7 +135,7 @@ export function Chapters() {
           popoverTarget="chapters"
           aria-label="Chapter index"
         >
-          {chapters[chapter]?.[1]}
+          {chapters[chapter]?.[1] ?? "Credits"}
           <svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true">
             <path stroke="currentColor" d="M0 4h18M0 10h18" />
           </svg>

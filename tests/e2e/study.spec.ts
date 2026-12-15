@@ -100,6 +100,10 @@ test.describe("pavilion choreography", () => {
     await expect(
       page.getByRole("heading", { name: "Image credits" }),
     ).toBeInViewport();
+    await expect(
+      page.getByRole("button", { name: "Chapter index" }),
+    ).toHaveText("Credits");
+    await expect(page.locator('nav [aria-current="location"]')).toHaveCount(0);
     await page.keyboard.press("Tab");
     const back = page.getByRole("link", { name: "Back to top" });
     await expect(back).toBeFocused();

@@ -1,3 +1,11 @@
+# Stage 11 · Responsive QA · Awaiting user approval
+
+- R1–R5 · 4bfca91 fits the gallery controls on small phones, clears the Russian counter in landscape and reveals the detail vertically before mid-pin. Compact touch controls have larger targets. Garden, pavilion framing and finale use shorter entry timelines on narrow screens. 25d5ff7 retains reading progress through resize, including the gallery’s unpinned landscape state. The new rotation test covers both Chromium profiles.
+- R6 · 7133983 reduced measured landscape transfers at 390×844 DPR 3 from 18,668,119 to 7,281,356 bytes. Ten width changes now produce ten canvas width writes instead of twenty. Isolated forward wheel runs measured p95 / max intervals of 16.7 / 33.3 ms on the emulated phone and 16.7 / 33.4 ms at 1440×900. A separate trace found a 30 ms image decode. The 1672×941 cover and 240×192 facade thumbnails still limit high-DPI detail.
+- R7–R8 · Captured seven sections in EN/RU at all eleven requested CSS sizes plus five intermediate or short layouts. Sampled Chromium and WebKit 27.2 pins, language switches, touch, reduced motion and live canvas. One of five WebKit ribbon runs lagged. Firefox startup blocked. Chrome for Testing zoom covered 80/90/100/125/200%. Physical displays, phone toolbars and hardware performance remain unverified.
+- Final format, lint, typecheck, 11 unit tests, production build and all 90 Playwright tests passed with two workers. Earlier five-worker runs had resize failures corrected during development and intermittent GPU readiness timeouts that remain unresolved under load. A concurrent recording/benchmark workload produced a 3733 ms frame gap.
+- Local evidence in `artifacts/qa/11/` includes before, after and final captures, compare.jpg, bilingual.jpg, browser.jpg, zoomcheck.jpg, desktop.mp4 and mobile.mp4 (reviewed frame samples), adaptive.log, m2.log, quality.log, preperf.log, isolated.log, postperf.log, trace.log and final-check.log. Next step is user review only.
+
 # Stage 10 · English and Russian · Awaiting user approval
 
 - R1–R3 · c9a0468 adds typed dictionaries, localized metadata and an in-place EN/RU control. The App Router reads a one-year preference cookie per request and defaults to English. Photo IDs, framing and selection remain language independent. No new dependencies.

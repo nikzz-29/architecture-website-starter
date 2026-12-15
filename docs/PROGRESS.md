@@ -2,6 +2,15 @@
 
 The user approved 09A at c349ded as the current visual baseline. The 09B atlas is c081429 with chapter anchoring and regressions at ba49577. The user approved 09B and its motion pacing refinement at ac862e4 (documented in a7cc06c). The subsequent Facade Studies timing pass is awaiting review. The user approved the replacement interior photographs. The user approved Stage 09C including the final landscape motion refinement.
 
+## Motion correction · awaiting approval
+
+- R1 · 22a072a batches pin updates, caches layout on resize and removes interleaved playback reads. Matched Chrome traces before the final stair adjustment across landscape and pavilion recorded 6,700 → 173 script-triggered style updates, 1,421 → 2 script-triggered layouts and 11,417 → 3,505 raster tasks. Total paint time fell from 166 to 101 ms. Commit time rose from 91 to 115 ms. Decode times varied between runs.
+- R2–R4 · 6f4d7db keeps the landscape title anchored while deck, planted stair and roofline crops follow the photographs. 4b4bb15 separates existing pavilion groups in both projection passes, highlights the spine and fins, and restores a fixed frame for the final quarter. Fluid displacement stays independent. Retained 460/380svh native travel and 0.48s damping. da1600e splits shader preparation from first draw after a 104.5 ms intersection callback and an intermittent 233.4 ms startup gap.
+- R5 · Actual Chrome 90%, 1900×949 DPR 1.8, local full-window iframe, scripted 120px per 125ms. Whole-page rAF p95 changed from 17.6 to 17.2 ms, worst 17.8 → 17.7 ms. An earlier replay peaked at 34.3 ms in Facades. Both revised chapters peaked at 17.7 ms on the last foreground pass. Timing is browser scheduling, not hardware GPU time or human input.
+- 4ee60a7 removes a redundant initial stair mask behind the house. Separate headless Chrome wheel runs from Interiors (120px/125ms) improved p99 from 33.3 to 16.8 ms and intervals over 25 ms from 13 to 4 and 2. Worst gap worsened from 50.1 to 133.4 and 150 ms around the planting detail. Cause unresolved. Alternate decode and mask experiments gave inconsistent results. See performance.txt (approach 3173 baseline, release 3172 final).
+- Local evidence in `artifacts/qa/09D-correction/`. Reviewed frames from before/after and pointer recordings, including reversals, the structural split and fluid recovery. Final scroll recording review.mp4 follows both optimizations. Pointer recording precedes startup optimization, replayed after it in live.log. Rest and recovery images matched byte-for-byte, canvas count zero on exit. Mobile and reduced motion checked in emulation.
+- Full pnpm check passed (11 unit, 78 browser) including the final build. Two earlier runs hit the intermittent immediate End → Home failure, also observed on the baseline. 09E remains gated on user approval.
+
 ## Floating planes and finale · 9809a68
 
 - R1 · Partial. Inspected both Stage 08 review sheets, the saved 22s and 23.8s reference frames, tracked reference notes and current rendering code. Neither `references/technical/axon.txt` nor `references/technical/embers-foundry.txt` was available for direct review.

@@ -287,12 +287,13 @@
     clip-path: inset(-10%);
   }
 }
-@media (prefers-reduced-motion: no-preference) and (min-height: 680px) and (max-aspect-ratio: 2/1) and (scripting: enabled) {
+@media (prefers-reduced-motion: no-preference) and (min-height: 680px) and (scripting: enabled) {
   @supports (animation-timeline: view()) and (animation-range: contain 100%) {
     .opening {
       view-timeline-name: --opening;
     }
     .cover {
+      --height: 100svh;
       position: sticky;
       top: 0;
       height: 100svh;

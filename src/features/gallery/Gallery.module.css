@@ -439,7 +439,7 @@
       animation-name: focusRoom;
       animation-range: entry 0% entry 98%;
     }
-    @media (min-width: 901px) and (min-height: 650px) and (max-aspect-ratio: 2/1) and (scripting: enabled) {
+    @media (min-width: 901px) and (min-height: 650px) and (scripting: enabled) {
       .sequence {
         height: 440svh;
       }

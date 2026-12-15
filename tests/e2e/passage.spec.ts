@@ -147,3 +147,32 @@ test("wide laptop windows keep the landscape sequence across the 2:1 boundary", 
   await page.setViewportSize({ width: 1900, height: 951 });
   expect((await pose(garden, 0.75)).travel).toBeGreaterThan(3800);
 });
+
+test("wide desktop resizing keeps the opening, facades and horizontal gallery pinned", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.evaluate(() => document.fonts.ready);
+  const opening = page.locator("section[aria-labelledby=title]").locator("..");
+  const interiors = page.locator("#interiors");
+  const first = interiors.locator("[data-selected]").first();
+  for (const viewport of [
+    { width: 1900, height: 951 },
+    { width: 1900, height: 949 },
+    { width: 2240, height: 900 },
+  ]) {
+    await page.setViewportSize(viewport);
+    for (const scene of [opening, page.locator("#facades"), interiors]) {
+      const middle = await pose(scene, 0.5);
+      expect(middle.travel).toBeGreaterThan(3 * viewport.height);
+      expect(Math.abs(middle.top)).toBeLessThan(1);
+    }
+    await pose(interiors, 0.31);
+    await expect(first).toBeInViewport({ ratio: 1 });
+    await pose(interiors, 0.65);
+    await expect(first).not.toBeInViewport();
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(viewport.width);
+  }
+});

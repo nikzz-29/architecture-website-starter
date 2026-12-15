@@ -187,6 +187,7 @@
     }
     .notes {
       top: 52%;
+      overflow: clip;
       width: 23vw;
       display: grid;
       grid-template-columns: 1fr;
@@ -224,6 +225,9 @@
       animation-timeline: --pavilion;
       animation-range: contain 0% contain 100%;
     }
+    .notes article {
+      animation-timing-function: var(--settle);
+    }
   }
 }
 @keyframes form {
@@ -240,49 +244,49 @@
 @keyframes silhouette {
   0%,
   23% {
-    clip-path: inset(0);
+    transform: translateY(0);
   }
-  29%,
+  30%,
   100% {
-    clip-path: inset(0 0 100%);
+    transform: translateY(-100%);
   }
 }
 @keyframes layers {
   0%,
-  26% {
-    clip-path: inset(100% 0 0);
+  23% {
+    transform: translateY(100%);
   }
-  32%,
+  30%,
   45% {
-    clip-path: inset(0);
+    transform: translateY(0);
   }
-  51%,
+  52%,
   100% {
-    clip-path: inset(0 100% 0 0);
+    transform: translateY(-100%);
   }
 }
 @keyframes verticals {
   0%,
-  48% {
-    clip-path: inset(0 0 0 100%);
+  45% {
+    transform: translateY(100%);
   }
-  54%,
+  52%,
   68% {
-    clip-path: inset(0);
+    transform: translateY(0);
   }
-  74%,
+  75%,
   100% {
-    clip-path: inset(0 0 100%);
+    transform: translateY(-100%);
   }
 }
 @keyframes current {
   0%,
-  71% {
-    clip-path: inset(100% 0 0);
+  68% {
+    transform: translateY(100%);
   }
-  77%,
+  75%,
   100% {
-    clip-path: inset(0);
+    transform: translateY(0);
   }
 }
 @keyframes invite {

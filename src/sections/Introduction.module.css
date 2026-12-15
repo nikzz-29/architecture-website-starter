@@ -184,7 +184,7 @@
       color var(--control);
   }
 }
-@media (prefers-reduced-motion: no-preference) and (min-height: 680px) and (max-aspect-ratio: 2/1) and (scripting: enabled) {
+@media (prefers-reduced-motion: no-preference) and (min-height: 680px) and (scripting: enabled) {
   @supports (animation-timeline: view()) and (animation-range: contain 100%) {
     .intro {
       margin-top: calc(var(--travel) - 100svh);

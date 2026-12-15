@@ -593,7 +593,7 @@
     clip-path: inset(0);
   }
 }
-@media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (min-width: 1101px) and (min-height: 740px) and (max-aspect-ratio: 21/10) {
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (min-width: 1101px) and (min-height: 740px) {
   @supports (animation-timeline: view()) and (animation-range: contain 100%) {
     .explorer {
       height: 580svh;

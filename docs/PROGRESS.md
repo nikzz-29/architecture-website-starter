@@ -2,6 +2,12 @@
 
 The user approved 09A at c349ded as the current visual baseline. The 09B atlas is c081429 with chapter anchoring and regressions at ba49577. The user approved 09B and its motion pacing refinement at ac862e4 (documented in a7cc06c). The subsequent Facade Studies timing pass is awaiting review. The user approved the replacement interior photographs. The user approved Stage 09C including the final landscape motion refinement.
 
+## Facade reading · 8d0b467 · awaiting visual approval
+
+- R1–R6 · Preserved 480svh travel (4320px at 1440×900), 0.5s damping, manual selection, lens and strip. The photograph now frames the selected feature. A measured outline and connecting line show where the crop comes from as the introductory prompt gives way to the observation. Each residence remembers its last detail. Browsers without CSS anchor sizing retain the photo, crop and text.
+- R7 · Compared frame samples from matched Chromium recordings in `artifacts/qa/facade-reading/` (comparison.mp4, original left, revised right). Checked forward and reverse wheel travel, all four residences and both details per house. Reviewed compare.jpg, wide.jpg and mobile.jpg. Settled source geometry differed from the crop calculation by under 0.02 CSS px across 24 samples at 1440×900, 1900×949 and reduced-motion 390×844. Emulation only. Used saved 09B reference frames. Original recording unavailable.
+- Production build, typecheck, scoped ESLint and Prettier, three selection unit tests and 20 atlas, explorer and pacing browser tests passed. An initial reversal failure exposed a changing outer frame width. Moved framing inside the shared bounds and reran unchanged tests. Awaiting user review. 09E has not started.
+
 ## Motion correction · awaiting approval
 
 - R1 · 22a072a batches pin updates, caches layout on resize and removes interleaved playback reads. Matched Chrome traces before the final stair adjustment across landscape and pavilion recorded 6,700 → 173 script-triggered style updates, 1,421 → 2 script-triggered layouts and 11,417 → 3,505 raster tasks. Total paint time fell from 166 to 101 ms. Commit time rose from 91 to 115 ms. Decode times varied between runs.

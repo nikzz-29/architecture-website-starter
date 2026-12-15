@@ -54,24 +54,77 @@ export function Chapters() {
       resize();
     }
     let pinned = false;
+    let lastScroll = scrollY;
+    let width = innerWidth;
+    let height = innerHeight;
+    let readingPosition:
+      { element: HTMLElement; fraction: number; release: number } | undefined;
     function resize() {
+      if (
+        (width !== innerWidth || height !== innerHeight) &&
+        readingPosition &&
+        reduced === motion.matches
+      ) {
+        const { element, fraction, release } = readingPosition;
+        const bounds = element.getBoundingClientRect();
+        const travel = Math.max(0, bounds.height - innerHeight);
+        const offset =
+          fraction * travel + release * Math.min(innerHeight, bounds.height);
+        const clamped = Math.min(
+          lastScroll,
+          document.documentElement.scrollHeight - innerHeight,
+        );
+        const anchored =
+          width !== innerWidth && bounds.top < innerHeight && bounds.bottom > 0;
+        if (anchored || Math.abs(scrollY - clamped) <= 1)
+          window.scrollBy(0, bounds.top + offset);
+      }
+      width = innerWidth;
+      height = innerHeight;
       pinned = !!cover && getComputedStyle(cover).position === "sticky";
       update();
     }
     function update() {
-      if (motion.matches !== reduced) return;
+      if (
+        motion.matches !== reduced ||
+        width !== innerWidth ||
+        height !== innerHeight
+      )
+        return;
+      lastScroll = scrollY;
       if (resume && Math.abs(scrollY - resume.position) >= 1)
         resume = undefined;
       let index = 0;
       let compact = false;
       anchor = undefined;
+      const previous = readingPosition;
+      readingPosition = undefined;
       targets.forEach((element, i) => {
         if (!element) return;
-        const top = element.getBoundingClientRect().top;
+        const { top, height: extent } = element.getBoundingClientRect();
+        if (i >= 1 && top <= 0.5 && top + extent > 0) {
+          const travel = Math.max(0, extent - height);
+          readingPosition = {
+            element,
+            fraction:
+              travel > 1
+                ? Math.max(0, Math.min(1, -top / travel))
+                : previous?.element === element && Math.abs(top) <= 0.5
+                  ? previous.fraction
+                  : 0,
+            release: Math.max(0, -top - travel) / Math.min(height, extent),
+          };
+        }
         if (i >= 2 && top < innerHeight) anchor = { element, top };
         if (i === 1) compact = top < -innerHeight * 0.06;
         if (i === 1 && pinned) {
           openingProgress = scrollY / (top + scrollY);
+          if (top > 0 && cover?.parentElement)
+            readingPosition = {
+              element: cover.parentElement,
+              fraction: openingProgress,
+              release: 0,
+            };
           if (openingProgress >= 0.5) index = i;
         } else if (top <= innerHeight * 0.34) index = i;
       });
